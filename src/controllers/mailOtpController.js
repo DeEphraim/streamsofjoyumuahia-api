@@ -21,7 +21,8 @@ function generateOtp() {
 // POST /api/send-mail-otp
 exports.sendMailOtp = async (req, res) => {
   try {
-    let { email } = req.body || {};
+    let { email , changePassword} = req.body || {};
+   let changePasswordFlag = changePassword || false;
     if (!email || typeof email !== 'string') return res.status(400).json({ ok: false, message: 'Email required.' });
 
     email = email.trim().toLowerCase().replace(/[\s]+/g, '').replace(/[\.,;:]+$/, '');
@@ -45,11 +46,11 @@ exports.sendMailOtp = async (req, res) => {
     }
 
     // If user exists and has completed registration, don't issue a new OTP for a new registration.
-    if (user && user.registrationCompleted) {
+    if (user && user.registrationCompleted && !changePasswordFlag) {
       return res.status(400).json({ ok: false, message: 'This email is already registered. Please log in.' });
     }
 
-    if (user && user.isVerified) {
+    if (user && user.isVerified && !changePasswordFlag) {
       return res.status(200).json({
         ok: true,
         status: 'verified',
