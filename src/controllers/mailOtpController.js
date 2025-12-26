@@ -69,15 +69,15 @@ exports.sendMailOtp = async (req, res) => {
       { upsert: true }
     );
 
+    // Build email and send
+    const html = buildOtpEmail({ code: otp, minutesValid: 10, supportEmail: process.env.EMAIL_FROM || "Streams of Joy Umuahia <Streamsofjoyu@gmail.com>" });
+    await sendEmail(email, 'Your Streams of Joy Verification Code', html);
+
     // Dev bypass
     const expiresInSeconds = 600;
     if (process.env.ALLOW_FAKE_OTP === 'true' && process.env.NODE_ENV !== 'production') {
       return res.json({ ok: true, status: 'sentDev', message: 'OTP (dev) generated', devOtp: otp, userId: user?._id, role: user?.activeRole, expiresInSeconds });
     }
-
-    // Build email and send
-    const html = buildOtpEmail({ code: otp, minutesValid: 10, supportEmail: process.env.EMAIL_FROM || "Streams of Joy Umuahia <Streamsofjoyu@gmail.com>" });
-    await sendEmail(email, 'Your Streams of Joy Verification Code', html);
 
     return res.json({ ok: true, status: 'sent', message: 'OTP sent to email.', userId: user?._id, role: user?.activeRole, expiresInSeconds });
   } catch (err) {
