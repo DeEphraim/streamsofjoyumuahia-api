@@ -4,7 +4,7 @@ const User = require("../models/User");
 const mongoose = require("mongoose");
 const { sendPushToUsers } = require("../utils/push");
 
-// Utility to push version history
+// Utility to push version history why
 function pushHistory(doc, action, userId, meta = {}) {
   doc.versionHistory.push({ action, user: userId, meta });
 }
