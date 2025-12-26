@@ -1,0 +1,3678 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+ 
+  <title>SOJ Admin Console</title>
+  
+  <link rel="icon" href="/images/streamsofjoy.png" type="image/png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+   <meta name="theme-color" content="#349DC5">
+  <meta name="msapplication-navbutton-color" content="#349DC5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <style>
+    :root {
+      --primary: #349DC5;
+      /* app primary */
+      --ink: #0E2433;
+      --muted: #b9b9b9;
+      --bg: #eeeeee;
+      --card: #ffffff;
+      --danger: #D64541;
+      --success: #93bde0;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      padding-bottom: 12%;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: linear-gradient(135deg, rgba(52, 157, 197, 0.95), rgba(58, 171, 214, 0.95), rgba(52, 157, 197, 0.9));
+      border-radius: 0;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(52, 157, 197, 0.3);
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      color: #fff;
+      transition: all 0.3s ease;
+      height: 56px;
+      overflow-x: hidden;
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+      height: 100%
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: .5px;
+      flex-shrink: 0
+    }
+
+    .brand img {
+      height: 28px;
+      background: linear-gradient(135deg, #fff, #f8fafc);
+      border-radius: 50%;
+      padding: 5px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1)
+    }
+
+    .brand span {
+      font-size: 16px;
+      background: linear-gradient(135deg, #fff, #f0f4f8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text
+    }
+
+    .user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fff, #f8fafc);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15)
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .logout-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .logout-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: scale(1.05)
+    }
+
+    /* Navigation Mode Switch */
+    .nav-mode-switch {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      margin-right: 12px;
+      padding: 6px 12px;
+      background: rgba(52, 157, 197, 0.1);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(52, 157, 197, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .nav-mode-switch:hover {
+      background: rgba(52, 157, 197, 0.15);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(52, 157, 197, 0.15);
+    }
+
+    .nav-mode-switch label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, #e0e6ed, #c8d0e7);
+      border-radius: 24px;
+      transition: all 0.3s ease;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: linear-gradient(135deg, #fff, #f8fafc);
+      border-radius: 50%;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    input:checked + .slider {
+      background: linear-gradient(135deg, #349DC5, #2CA6FF);
+      box-shadow: 0 0 10px rgba(52, 157, 197, 0.3);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(20px);
+      background: linear-gradient(135deg, #fff, #f0f4f8);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .switch-icons {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-right: 8px;
+    }
+
+    .switch-icons i {
+      font-size: 14px;
+      color: #fff;
+      opacity: 0.7;
+      transition: all 0.3s ease;
+    }
+
+    .switch input:checked ~ .switch-icons .desktop-icon {
+      opacity: 0.4;
+    }
+
+    .switch input:checked ~ .switch-icons .mobile-icon {
+      opacity: 1;
+    }
+
+    .switch input:not(:checked) ~ .switch-icons .desktop-icon {
+      opacity: 1;
+    }
+
+    .switch input:not(:checked) ~ .switch-icons .mobile-icon {
+      opacity: 0.4;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px;
+      overflow-y: hidden
+    }
+
+    @media (min-width: 1201px) {
+      .wrap {
+        padding: 24px 32px
+      }
+    }
+
+    /* Responsive Navigation */
+    .nav-container {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid #e6e9ef;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 100;
+      display: none;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .nav-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Desktop side navigation (vertical bottom tabs on right) */
+    .nav-container.desktop-side {
+      position: fixed;
+      top: 50%;
+      right: 20px;
+      bottom: auto;
+      left: auto;
+      width: auto;
+      height: auto;
+      transform: translateY(-50%);
+      background: rgba(52, 157, 197, 0.1);
+      border: 1px solid rgba(52, 157, 197, 0.3);
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 4px 12px rgba(52, 157, 197, 0.15);
+    }
+
+    .nav-container.desktop-side .nav-tabs {
+      flex-direction: column;
+      padding: 8px;
+      gap: 4px;
+    }
+
+    .nav-container.desktop-side .nav-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 8px;
+      min-width: 60px;
+      border-radius: 8px;
+      background: transparent;
+      color: #fff;
+      text-decoration: none;
+      font-size: 10px;
+      transition: all 0.2s ease;
+      margin: 0;
+    }
+
+    .nav-container.desktop-side .nav-tab:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: scale(1.05);
+    }
+
+    .nav-container.desktop-side .nav-tab.active {
+      background: rgba(52, 157, 197, 0.8);
+      color: #fff;
+    }
+
+    .nav-container.desktop-side .nav-tab i {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0
+    }
+
+    .nav-tab {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 4px;
+      text-decoration: none;
+      color: #6b7280;
+      font-size: 10px;
+      transition: all 0.2s
+    }
+
+    .nav-tab.active {
+      color: #349DC5
+    }
+
+    .nav-tab i {
+      font-size: 16px;
+      margin-bottom: 2px
+    }
+
+    .nav-tab.active i {
+      transform: scale(1.1)
+    }
+
+    .main-content {
+      padding-bottom: 80px
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab {
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #e8f4fb;
+      color: #0c3042;
+      cursor: pointer;
+      border: 1px solid #bfe2f2
+    }
+
+    .tab.active {
+      background: #fff;
+      border-color: #89cde4;
+      box-shadow: 0 4px 16px rgba(13, 38, 76, .08)
+    }
+
+    .panel {
+      background: #fff;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(13, 38, 76, .08)
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px
+    }
+
+    @media (min-width: 1200px) {
+      .grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (min-width: 768px) and (max-width: 1199px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 767px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e6e9ef;
+      border-radius: 12px;
+      padding: 14px
+    }
+
+    .kpi {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px
+    }
+
+    .kpi>div:first-child {
+      min-width: 0;
+      flex: 1
+    }
+
+    .kpi>div:last-child {
+      font-size: 18px;
+      font-weight: 800;
+      white-space: nowrap
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 12px
+    }
+
+    .btn {
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid #bfe2f2;
+      background: #e8f4fb;
+      color: #0c3042;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.2s ease
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, #349DC5, #2CA6FF);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(52, 157, 197, 0.3)
+    }
+
+    .btn.primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(52, 157, 197, 0.4)
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap
+    }
+
+    .input {
+      padding: 14px 16px;
+      border: 1px solid #d4dce1;
+      border-radius: 12px;
+      font-size: 16px;
+      transition: border-color 0.2s ease
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: #349DC5;
+      box-shadow: 0 0 0 3px rgba(52, 157, 197, 0.1)
+    }
+
+    .login {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: linear-gradient(135deg, #349DC5, #2CA6FF);
+    }
+
+    .login .panel {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .note {
+      font-size: 12px;
+      color: #5d7281
+    }
+
+    .login-msg {
+      font-size: 14px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-top: 16px;
+      text-align: center;
+      min-height: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .login-msg.error {
+      background: #fee2e2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+    }
+
+    .login-msg.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .login-msg.info {
+      background: #e8f4fb;
+      color: #0c3042;
+      border: 1px solid #bfe2f2;
+    }
+
+    /* Fixed Bottom Navigation for Mobile and Tablet */
+    .nav-container {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid #e6e9ef;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 100;
+      display: none;
+      padding: 8px 0;
+    }
+
+    .nav-tabs {
+      display: flex;
+      justify-content: space-around;
+      padding: 0;
+    }
+
+    .nav-tab {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 4px;
+      text-decoration: none;
+      color: #6b7280;
+      font-size: 10px;
+      transition: all 0.2s;
+      border-radius: 8px;
+      margin: 0 2px;
+    }
+
+    .nav-tab.active {
+      color: #349DC5;
+      background: #e8f4fb;
+    }
+
+    .nav-tab i {
+      font-size: 16px;
+      margin-bottom: 2px
+    }
+
+    .nav-tab.active i {
+      transform: scale(1.1)
+    }
+
+    .main-content {
+      padding-bottom: 80px;
+      padding-top: 64px
+    }
+
+    /* Floating Tab Switcher Button */
+    .tab-switcher-btn {
+      position: fixed;
+      top: 50%;
+      right: 20px;
+      transform: translateY(-50%);
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #349DC5;
+      color: #fff;
+      border: none;
+      box-shadow: 0 6px 16px rgba(52, 157, 197, 0.4);
+      z-index: 101;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 20px;
+    }
+
+    .tab-switcher-btn:hover {
+      background: #2c87a7;
+      transform: translateY(-50%) scale(1.08);
+      box-shadow: 0 8px 20px rgba(52, 157, 197, 0.5)
+    }
+
+    .tab-switcher-btn i {
+      font-size: 22px
+    }
+
+    /* Tab Switcher Modal */
+    .tab-switcher-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 102;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .tab-switcher-modal.active {
+      opacity: 1;
+      visibility: visible
+    }
+
+    .tab-switcher-content {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+    }
+
+    .tab-switcher-modal.active .tab-switcher-content {
+      transform: scale(1)
+    }
+
+    .tab-switcher-header {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #0e2433
+    }
+
+    .tab-switcher-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px
+    }
+
+    .tab-switcher-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      border: 1px solid #e6e9ef;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-switcher-item:hover {
+      background: #f8fafc;
+      border-color: #349DC5
+    }
+
+    .tab-switcher-item.active {
+      background: #e8f4fb;
+      border-color: #349DC5;
+      color: #349DC5
+    }
+
+    .tab-switcher-item i {
+      font-size: 20px;
+      width: 24px;
+      text-align: center
+    }
+
+    .tab-switcher-item span {
+      font-weight: 500
+    }
+
+    /* Navigation Mode Switch Responsiveness */
+    @media (min-width: 769px) {
+      .nav-mode-switch {
+        display: flex;
+      }
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+      header {
+        height: 48px
+      }
+
+      .top {
+        padding: 0 12px;
+        height: 100%
+      }
+
+      .brand img {
+        height: 20px;
+        padding: 3px
+      }
+
+      .brand span {
+        font-size: 13px
+      }
+
+      .avatar {
+        width: 28px;
+        height: 28px
+      }
+
+      .logout-btn {
+        font-size: 13px;
+        padding: 4px
+      }
+
+      .wrap {
+        padding: 8px;
+        overflow-y: hidden
+      }
+
+      .desktop-tabs {
+        display: none
+      }
+
+      .mobile-nav {
+        display: block
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 8px
+      }
+
+      .card {
+        padding: 10px
+      }
+
+      .kpi {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px
+      }
+
+      .kpi>div:first-child {
+        flex-direction: row;
+        align-items: center;
+        gap: 4px
+      }
+
+      .kpi>div:first-child>div {
+        font-size: 10px
+      }
+
+      .kpi>div:last-child {
+        font-size: 18px;
+        align-self: flex-end
+      }
+
+      .row {
+        flex-direction: column;
+        gap: 6px
+      }
+
+      .input {
+        font-size: 14px;
+        padding: 10px 12px
+      }
+
+      .btn {
+        padding: 10px 14px;
+        font-size: 14px
+      }
+
+      .panel {
+        padding: 10px
+      }
+
+      .muted {
+        font-size: 10px
+      }
+
+      #performancePeriod,
+      #userAnalyticsPeriod {
+        width: 90px;
+        font-size: 11px;
+        padding: 6px 8px
+      }
+
+      #newAdminUsername {
+        width: 100%
+      }
+
+      #newAdminRole {
+        width: 100%
+      }
+
+      .main-content {
+        padding-top: 56px;
+        padding-bottom: 70px
+      }
+
+      .tabs {
+        margin-bottom: 8px
+      }
+
+      .tab {
+        padding: 6px 10px;
+        font-size: 12px
+      }
+
+      /* Keep charts larger on mobile */
+      #performanceChart,
+      #userAnalyticsChart {
+        height: 300px !important;
+      }
+
+      /* Performance chart spans full width on mobile */
+      .card[style*="grid-column: span 2"] {
+        grid-column: span 1 !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .top {
+        padding: 10px 12px
+      }
+
+      .brand {
+        font-size: 14px
+      }
+
+      .card {
+        padding: 10px
+      }
+
+      .kpi>div:last-child {
+        font-size: 18px
+      }
+
+      .panel {
+        padding: 10px
+      }
+
+      .grid {
+        gap: 10px
+      }
+
+      .input {
+        padding: 10px 12px
+      }
+
+      .btn {
+        padding: 10px 14px;
+        font-size: 13px
+      }
+
+      #performancePeriod,
+      #userAnalyticsPeriod {
+        width: 90px;
+        font-size: 10px
+      }
+
+      .nav-tab {
+        font-size: 9px;
+        padding: 6px 2px
+      }
+
+      .nav-tab i {
+        font-size: 14px
+      }
+    }
+
+    /* Loading spinner animation */
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Tablet Responsiveness */
+    @media (min-width: 769px) and (max-width: 1024px) {
+      header {
+        height: 52px
+      }
+
+      .top {
+        padding: 0 16px;
+        height: 100%
+      }
+
+      .brand img {
+        height: 24px;
+        padding: 3px
+      }
+
+      .brand span {
+        font-size: 14px
+      }
+
+      .avatar {
+        width: 32px;
+        height: 32px
+      }
+
+      .logout-btn {
+        font-size: 14px;
+        padding: 4px
+      }
+
+      .wrap {
+        padding: 12px;
+        overflow-y: hidden;
+      }
+
+      .tabs {
+        gap: 6px;
+        margin-bottom: 12px
+      }
+
+      .tab {
+        padding: 6px 10px;
+        font-size: 12px
+      }
+
+      .tab i {
+        margin-right: 4px
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px
+      }
+
+      .card {
+        padding: 12px
+      }
+
+      .kpi {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between
+      }
+
+      .kpi>div:first-child {
+        flex-direction: row;
+        align-items: center;
+        gap: 6px
+      }
+
+      .kpi>div:first-child>div {
+        font-size: 11px
+      }
+
+      .kpi>div:last-child {
+        font-size: 20px
+      }
+
+      .panel {
+        padding: 12px
+      }
+
+      .mobile-nav {
+        display: block
+      }
+
+      .main-content {
+        padding-bottom: 75px;
+        padding-top: 60px
+      }
+
+      /* Performance chart spans full width on tablet */
+      .card[style*="grid-column: span 2"] {
+        grid-column: span 2 !important;
+      }
+    }
+
+    /* Enhanced Support Ticket Styles */
+    .support-ticket-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #ffffff, #f8fafc);
+      border: 1px solid #e6e9ef;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(52, 157, 197, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .support-ticket-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(135deg, #349DC5, #2CA6FF);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .support-ticket-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(52, 157, 197, 0.15);
+      border-color: #349DC5;
+    }
+
+    .support-ticket-card:hover::before {
+      opacity: 1;
+    }
+
+    .support-ticket-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 3px solid #349DC5;
+      box-shadow: 0 4px 12px rgba(52, 157, 197, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .support-ticket-card:hover .support-ticket-avatar {
+      transform: scale(1.05);
+    }
+
+    .support-ticket-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .support-ticket-content {
+      flex-grow: 1;
+      min-width: 0;
+    }
+
+    .support-ticket-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .support-ticket-user {
+      font-weight: 700;
+      font-size: 18px;
+      color: #0e2433;
+      margin: 0;
+    }
+
+    .support-ticket-category {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #349DC5, #2CA6FF);
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 8px rgba(52, 157, 197, 0.3);
+    }
+
+    .support-ticket-description {
+      font-size: 15px;
+      color: #5d7281;
+      line-height: 1.5;
+      margin-bottom: 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .support-ticket-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .support-ticket-time {
+      font-size: 13px;
+      color: #9aa5b1;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .support-ticket-time i {
+      color: #349DC5;
+    }
+
+    .support-ticket-screenshot {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #27ae60;
+      font-weight: 500;
+    }
+
+    .support-ticket-screenshot i {
+      font-size: 16px;
+    }
+
+    .support-ticket-status {
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .support-ticket-status.open {
+      background: linear-gradient(135deg, #f39c12, #e67e22);
+      color: #fff;
+    }
+
+    .support-ticket-status.in_progress {
+      background: linear-gradient(135deg, #3498db, #2980b9);
+      color: #fff;
+    }
+
+    .support-ticket-status.resolved {
+      background: linear-gradient(135deg, #27ae60, #229954);
+      color: #fff;
+    }
+
+    .support-ticket-status.closed {
+      background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+      color: #fff;
+    }
+
+    /* Enhanced Support Modal Styles */
+    .support-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1050;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s ease;
+    }
+
+    .support-modal.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .support-modal-content {
+      background: linear-gradient(135deg, #ffffff, #f8fafc);
+      border-radius: 20px;
+      padding: 0;
+      width: 95%;
+      max-width: 700px;
+      max-height: 90vh;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+      transform: scale(0.9) translateY(20px);
+      transition: all 0.4s ease;
+      overflow: hidden;
+      border: 1px solid rgba(52, 157, 197, 0.2);
+    }
+
+    .support-modal.active .support-modal-content {
+      transform: scale(1) translateY(0);
+    }
+
+    .support-modal-header {
+      background: linear-gradient(135deg, #349DC5, #2CA6FF);
+      color: #fff;
+      padding: 24px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+    }
+
+    .support-modal-header::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .support-modal-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .support-modal-title i {
+      font-size: 24px;
+      opacity: 0.9;
+    }
+
+    .support-modal-close {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      font-size: 20px;
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .support-modal-close:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.1);
+    }
+
+    .support-modal-body {
+      padding: 28px;
+      max-height: calc(90vh - 120px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #349DC5 #f1f1f1;
+    }
+
+    .support-modal-body::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .support-modal-body::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 3px;
+    }
+
+    .support-modal-body::-webkit-scrollbar-thumb {
+      background: #349DC5;
+      border-radius: 3px;
+    }
+
+    .support-modal-body::-webkit-scrollbar-thumb:hover {
+      background: #2c87a7;
+    }
+
+    .support-detail-section {
+      margin-bottom: 24px;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid #e6e9ef;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .support-detail-label {
+      font-weight: 600;
+      color: #0e2433;
+      margin-bottom: 8px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .support-detail-value {
+      color: #5d7281;
+      line-height: 1.5;
+      font-size: 15px;
+    }
+
+    .support-detail-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .support-detail-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      background: linear-gradient(135deg, #f8fafc, #e8f4fb);
+      border-radius: 10px;
+      border: 1px solid #bfe2f2;
+    }
+
+    .support-detail-meta-item i {
+      color: #349DC5;
+      font-size: 16px;
+    }
+
+    .support-detail-meta-item span {
+      font-weight: 500;
+      color: #0e2433;
+    }
+
+    .support-modal-screenshot {
+      width: 100%;
+      max-height: 500px;
+      object-fit: contain;
+      border-radius: 12px;
+      margin-top: 16px;
+      border: 2px solid #e6e9ef;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .support-modal-screenshot:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .support-screenshot-container {
+      position: relative;
+      text-align: center;
+    }
+
+    .support-screenshot-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: linear-gradient(135deg, #27ae60, #229954);
+      color: #fff;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(39, 174, 96, 0.3);
+    }
+
+    .support-screenshot-label i {
+      font-size: 14px;
+    }
+
+    .support-status-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .support-status-badge.open {
+      background: linear-gradient(135deg, #f39c12, #e67e22);
+      color: #fff;
+    }
+
+    .support-status-badge.in_progress {
+      background: linear-gradient(135deg, #3498db, #2980b9);
+      color: #fff;
+    }
+
+    .support-status-badge.resolved {
+      background: linear-gradient(135deg, #27ae60, #229954);
+      color: #fff;
+    }
+
+    .support-status-badge.closed {
+      background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+      color: #fff;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="login" class="login">
+    <div class="panel">
+      <div style="text-align:center; margin-bottom:24px">
+        <img src="/images/streamsofjoy.png" alt="logo" style="height:48px; margin-bottom:12px" />
+        <h1 style="margin:0; font-size:28px; font-weight:700; color:#0E2433; letter-spacing:-0.5px">SOJ Admin Console
+        </h1>
+      </div>
+      <div style="margin-bottom:20px">
+        <label style="display:block; font-weight:600; margin-bottom:8px; color:#344054">Username</label>
+        <input id="user" class="input" style="width:100%; padding:14px 16px; border-radius:12px; font-size:16px"
+          placeholder="Enter username" />
+      </div>
+      <div style="margin-bottom:20px">
+        <label style="display:block; font-weight:600; margin-bottom:8px; color:#344054">Role</label>
+        <select id="role" class="input" style="width:100%; padding:14px 16px; border-radius:12px; font-size:16px; background-color: white;">
+            <option value="developer">Developer</option>
+            <option value="admin">Administrator</option>
+        </select>
+      </div>
+      <div style="margin-bottom:24px">
+        <label style="display:block; font-weight:600; margin-bottom:8px; color:#344054">Password</label>
+        <input id="pass" type="password" class="input"
+          style="width:100%; padding:14px 16px; border-radius:12px; font-size:16px" placeholder="Enter password" />
+      </div>
+      <button class="btn primary" id="loginBtn"
+        style="width:100%; padding:16px; border-radius:12px; font-size:16px; font-weight:600; position:relative">
+        <span id="loginBtnText">Login</span>
+        <div id="loginSpinner" style="display:none; position:absolute; right:16px; top:50%; transform:translateY(-50%); width:20px; height:20px; border:2px solid rgba(255,255,255,0.3); border-top:2px solid #fff; border-radius:50%; animation:spin 1s linear infinite"></div>
+      </button>
+      <div id="loginMsg" style="margin-top:16px; text-align:center; font-size:14px; min-height:20px; padding:8px; border-radius:6px; transition:all 0.3s ease"></div>
+    </div>
+  </div>
+
+  <header id="appHeader" style="display:none">
+    <div class="top wrap">
+      <div class="brand"><img src="/images/streamsofjoy.png" alt="logo" /> <span>SOJ Admin Console</span></div>
+      <div class="user">
+        <div class="nav-mode-switch">
+          <div class="switch-icons">
+            <i class="fas fa-desktop desktop-icon"></i>
+            <i class="fas fa-mobile-alt mobile-icon"></i>
+          </div>
+          <label for="navModeToggle">Tab Mode</label>
+          <label class="switch">
+            <input type="checkbox" id="navModeToggle" onchange="toggleNavigationMode()">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="avatar"><img id="profImg"
+            src="https://ui-avatars.com/api/?name=Admin&background=fff&color=349DC5&size=40" alt="" /></div>
+        <div class="user-info" style="display:flex; flex-direction:column; align-items:flex-end; margin-right:12px">
+          <div id="profName" style="font-size:8px; font-weight:600; color:#fff">Administrator</div>
+          <div id="profRole" style="font-size:6px; color:#fff; opacity:0.8">Administrator</div>
+        </div>
+        <button class="logout-btn" onclick="logout()" title="Logout">
+          <i class="fas fa-sign-out-alt"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" style="display:none">
+    <div class="wrap main-content" style="padding-top:72px">
+      <div class="tabs desktop-tabs">
+        <div class="tab active" data-tab="overview"><i class="fas fa-chart-line"></i> Overview</div>
+        <div class="tab" data-tab="support"><i class="fas fa-headset"></i> Support</div>
+        <div class="tab" data-tab="access"><i class="fas fa-key"></i> Access Codes</div>
+        <div class="tab" data-tab="admins"><i class="fas fa-users-cog"></i> Super Admins</div>
+        <div class="tab" data-tab="control"><i class="fas fa-shield-alt"></i> App Control</div>
+        <div class="tab" data-tab="push"><i class="fas fa-bell"></i> Push Updates</div>
+        <div class="tab" data-tab="logs"><i class="fas fa-exclamation-triangle"></i> Error Logs</div>
+        <div class="tab" data-tab="reload"><i class="fas fa-sync-alt"></i> Reload</div>
+      </div>
+
+      <!-- Mobile Bottom Navigation -->
+      <nav class="nav-container mobile-nav">
+        <div class="nav-tabs">
+          <a href="#" class="nav-tab active" data-tab="overview">
+            <i class="fas fa-chart-line"></i>
+            <span>Overview</span>
+          </a>
+          <a href="#" class="nav-tab" data-tab="support">
+            <i class="fas fa-headset"></i>
+            <span>Support</span>
+          </a>
+          <a href="#" class="nav-tab" data-tab="access">
+            <i class="fas fa-key"></i>
+            <span>Access</span>
+          </a>
+          <a href="#" class="nav-tab" data-tab="more">
+            <i class="fas fa-ellipsis-h"></i>
+            <span>More</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Desktop Side Navigation -->
+      <nav class="nav-container desktop-side-nav" id="desktopSideNav" style="display: none;">
+        <div class="nav-tabs">
+          <a href="#" class="nav-tab active" data-tab="overview">
+            <i class="fas fa-chart-line"></i>
+            <span>Overview</span>
+          </a>
+          <a href="#" class="nav-tab" data-tab="support">
+            <i class="fas fa-headset"></i>
+            <span>Support</span>
+          </a>
+          <a href="#" class="nav-tab" data-tab="access">
+            <i class="fas fa-key"></i>
+            <span>Access</span>
+          </a>
+          <a href="#" class="nav-tab" data-tab="admins">
+            <i class="fas fa-users-cog"></i>
+            <span>Admins</span>
+          </a>
+          <a href="#" class="nav-tab" data-tab="control">
+            <i class="fas fa-shield-alt"></i>
+            <span>Control</span>
+          </a>
+          <a href="#" class="nav-tab" data-tab="push">
+            <i class="fas fa-bell"></i>
+            <span>Push</span>
+          </a>
+          <a href="#" class="nav-tab" data-tab="logs">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span>Logs</span>
+          </a>
+          <a href="#" class="nav-tab" data-tab="reload">
+            <i class="fas fa-sync-alt"></i>
+            <span>Reload</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Floating Tab Switcher Button -->
+      <button class="tab-switcher-btn" onclick="openTabSwitcher()">
+        <i class="fas fa-th-large"></i>
+      </button>
+
+      <!-- Tab Switcher Modal -->
+      <div class="tab-switcher-modal" id="tabSwitcherModal">
+        <div class="tab-switcher-content">
+          <div class="tab-switcher-header">Switch Tabs</div>
+          <div class="tab-switcher-grid">
+            <div class="tab-switcher-item active" data-tab="overview" onclick="switchToTab('overview')">
+              <i class="fas fa-chart-line"></i>
+              <span>Overview</span>
+            </div>
+            <div class="tab-switcher-item" data-tab="support" onclick="switchToTab('support')">
+              <i class="fas fa-headset"></i>
+              <span>Support</span>
+            </div>
+            <div class="tab-switcher-item" data-tab="access" onclick="switchToTab('access')">
+              <i class="fas fa-key"></i>
+              <span>Access Codes</span>
+            </div>
+            <div class="tab-switcher-item" data-tab="admins" onclick="switchToTab('admins')">
+              <i class="fas fa-users-cog"></i>
+              <span>Super Admins</span>
+            </div>
+            <div class="tab-switcher-item" data-tab="control" onclick="switchToTab('control')">
+              <i class="fas fa-shield-alt"></i>
+              <span>App Control</span>
+            </div>
+            <div class="tab-switcher-item" data-tab="push" onclick="switchToTab('push')">
+              <i class="fas fa-bell"></i>
+              <span>Push Updates</span>
+            </div>
+            <div class="tab-switcher-item" data-tab="logs" onclick="switchToTab('logs')">
+              <i class="fas fa-exclamation-triangle"></i>
+              <span>Error Logs</span>
+            </div>
+            <div class="tab-switcher-item" data-tab="reload" onclick="location.reload()">
+              <i class="fas fa-sync-alt"></i>
+              <span>Reload Page</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <section class="panel" id="panel-overview">
+        <div class="grid">
+          <div class="card">
+            <div class="kpi">
+              <div style="display:flex; align-items:center; gap:8px">
+                <i class="fas fa-users" style="color:#349DC5; font-size:20px"></i>
+                <div><b>Total Users</b>
+                  <div class="muted">All registered</div>
+                </div>
+              </div>
+              <div id="kpiUsers" style="font-size:15px; font-weight:800; color:#349DC5">—</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="kpi">
+              <div style="display:flex; align-items:center; gap:8px">
+                <i class="fas fa-user-check" style="color:#27ae60; font-size:20px"></i>
+                <div><b>Active Users</b>
+                  <div class="muted">Last 7 days</div>
+                </div>
+              </div>
+              <div id="kpiActiveUsers" style="font-size:15px; font-weight:800; color:#27ae60">—</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="kpi">
+              <div style="display:flex; align-items:center; gap:8px">
+                <i class="fas fa-church" style="color:#9b59b6; font-size:20px"></i>
+                <div><b>Total Churches</b>
+                  <div class="muted">All locations</div>
+                </div>
+              </div>
+              <div id="kpiChurches" style="font-size:15px; font-weight:800; color:#9b59b6">—</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="kpi">
+              <div style="display:flex; align-items:center; gap:8px">
+                <i class="fas fa-users-cog" style="color:#e74c3c; font-size:20px"></i>
+                <div><b>Total Units</b>
+                  <div class="muted">All ministries</div>
+                </div>
+              </div>
+              <div id="kpiUnits" style="font-size:15px; font-weight:800; color:#e74c3c">—</div>
+            </div>
+          </div>
+        </div>
+        <div class="grid" style="margin-top:20px">
+          <div class="card">
+            <div class="kpi">
+              <div style="display:flex; align-items:center; gap:8px">
+                <i class="fas fa-headset" style="color:#f39c12; font-size:20px"></i>
+                <div><b>Support Tickets</b>
+                  <div class="muted">Open / Total</div>
+                </div>
+              </div>
+              <div id="kpiTickets" style="font-size:15px; font-weight:800; color:#f39c12">—</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="kpi">
+              <div style="display:flex; align-items:center; gap:8px">
+                <i class="fas fa-clock" style="color:#3498db; font-size:20px"></i>
+                <div><b>Pending Users</b>
+                  <div class="muted">Awaiting approval</div>
+                </div>
+              </div>
+              <div id="kpiPending" style="font-size:15px; font-weight:800; color:#3498db">—</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="kpi">
+              <div style="display:flex; align-items:center; gap:8px">
+                <i class="fas fa-chart-line" style="color:#2ecc71; font-size:20px"></i>
+                <div><b>Performance Score</b>
+                  <div class="muted">System health</div>
+                </div>
+              </div>
+              <div id="kpiPerformance" style="font-size:15px; font-weight:800; color:#2ecc71">—%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid" style="margin-top:20px">
+          <div class="card" style="grid-column: span 2;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px">
+              <div style="display:flex; align-items:center; gap:8px">
+                <i class="fas fa-chart-pie" style="color:#349DC5; font-size:18px"></i>
+                <b>App Performance Overview</b>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap">
+                <select id="performancePeriod" class="input" style="width:110px; font-size:12px; padding:6px 8px"
+                  onchange="updateCharts()">
+                  <option value="7d">Last 7 days</option>
+                  <option value="30d">Last 30 days</option>
+                  <option value="90d">Last 90 days</option>
+                  <option value="1y">Last year</option>
+                </select>
+                <div class="muted" style="font-size:11px">Real-time metrics</div>
+              </div>
+            </div>
+            <div style="position:relative; height:350px; width:100%">
+              <canvas id="performanceChart" style="width:100%; height:100%"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px">
+              <div style="display:flex; align-items:center; gap:8px">
+                <i class="fas fa-users-cog" style="color:#27ae60; font-size:18px"></i>
+                <b>User Analytics</b>
+              </div>
+              <select id="userAnalyticsPeriod" class="input" style="width:110px; font-size:12px; padding:6px 8px"
+                onchange="updateUserAnalytics()">
+                <option value="7d">Last 7 days</option>
+                <option value="30d">Last 30 days</option>
+                <option value="90d">Last 90 days</option>
+                <option value="1y">Last year</option>
+              </select>
+            </div>
+            <div style="position:relative; height:350px; width:100%">
+              <canvas id="userAnalyticsChart" style="width:100%; height:100%"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:20px">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px">
+            <div style="display:flex; align-items:center; gap:8px">
+              <i class="fas fa-clock" style="color:#9b59b6; font-size:18px"></i>
+              <b>Recent Activity</b>
+            </div>
+            <button class="btn" onclick="loadRecentActivity()" style="padding:6px 12px; font-size:12px">
+              <i class="fas fa-sync"></i> Refresh
+            </button>
+          </div>
+          <div id="recentActivity" class="muted">Loading recent activity...</div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-support" style="display:none">
+        <div class="row" style="justify-content:space-between; align-items: center;">
+          <div>
+            <h2 style="margin: 0; color: #0e2433; font-size: 24px; font-weight: 700;">
+              <i class="fas fa-headset" style="color: #349DC5; margin-right: 8px;"></i>
+              Support Reports
+            </h2>
+            <div class="muted" style="margin-top: 4px;">View and organize support reports submitted from the app.</div>
+          </div>
+          <button class="btn primary" onclick="loadSupportReports()" style="display: flex; align-items: center; gap: 8px;">
+            <i class="fas fa-sync"></i>
+            <span>Refresh</span>
+          </button>
+        </div>
+
+        <div id="supportList" style="margin-top: 20px;">
+          <div class="muted" style="text-align: center; padding: 40px; background: linear-gradient(135deg, #f8fafc, #e8f4fb); border-radius: 12px; border: 2px dashed #349DC5;">
+            <i class="fas fa-spinner fa-spin" style="font-size: 24px; color: #349DC5; margin-bottom: 12px;"></i>
+            <div>Loading support reports...</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-access" style="display:none">
+        <div class="row" style="justify-content:space-between">
+          <b><i class="fas fa-key"></i> Access Code & Link Generation</b>
+          <button class="btn primary" onclick="loadAccessCodes()"><i class="fas fa-sync"></i> Refresh</button>
+        </div>
+        <div class="muted" style="margin-top:10px">Generate access codes and shareable links for superadmin
+          registration.</div>
+
+        <div class="card" style="margin-top:14px">
+          <div
+            style="display:grid; grid-template-columns: 1fr 1fr 1fr auto; gap:12px; align-items:end; margin-bottom:16px">
+            <div>
+              <label style="display:block; font-weight:600; margin-bottom:6px; font-size:12px">Code Type</label>
+              <select id="codeType" class="input">
+                <option value="superadmin">SuperAdmin</option>
+              </select>
+            </div>
+            <div>
+              <label style="display:block; font-weight:600; margin-bottom:6px; font-size:12px">Expires In</label>
+              <select id="expiresIn" class="input">
+                <option value="15m">15 Minutes</option>
+                <option value="30m">30 Minutes</option>
+                <option value="1h">1 Hour</option>
+                <option value="24h">24 Hours</option>
+                <option value="7d">7 Days</option>
+                <option value="30d">30 Days</option>
+              </select>
+            </div>
+            <div>
+              <label style="display:block; font-weight:600; margin-bottom:6px; font-size:12px">Generate</label>
+              <div style="display:flex; gap:8px">
+                <button class="btn" onclick="generateAccessCode()" style="flex:1"><i class="fas fa-key"></i>
+                  Code</button>
+                <button class="btn primary" onclick="generateAccessLink()" style="flex:1"><i class="fas fa-link"></i>
+                  Link</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="generatedResult" style="display:none">
+            <div class="success" style="padding:16px; border-radius:8px; margin-bottom:12px">
+              <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px">
+                <i class="fas fa-check-circle" style="color:#27ae60; font-size:20px"></i>
+                <b>Generated Successfully!</b>
+              </div>
+              <div id="generatedContent"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:16px">
+            <i class="fas fa-list" style="color:#349DC5; font-size:18px"></i>
+            <b>Generated Access Codes & Links</b>
+          </div>
+          <div id="accessCodesList">
+            <div class="muted">Loading access codes...</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-admins" style="display:none">
+        <div class="row" style="justify-content:space-between">
+          <b><i class="fas fa-users-cog"></i> All SuperAdmins</b>
+          <button class="btn primary" onclick="loadSuperAdmins()"><i class="fas fa-sync"></i> Refresh</button>
+        </div>
+        <div class="muted" style="margin-top:10px">Manage superadmin accounts and permissions.</div>
+        <div class="card" style="margin-top:14px">
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px">
+            <i class="fas fa-magic" style="color:#349DC5; font-size:20px"></i>
+            <div>
+              <b>Auto-Approve Super Admins</b>
+              <div class="muted">Automatically approve new superadmin registrations</div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px">
+            <label class="switch">
+              <input type="checkbox" id="autoApproveToggle" onchange="toggleAutoApprove()">
+              <span class="slider"></span>
+            </label>
+            <span id="autoApproveStatus" class="muted">Loading...</span>
+          </div>
+        </div>
+        <div id="superadminList" class="card" style="margin-top:14px">
+          <div class="muted">Loading superadmins...</div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-control" style="display:none">
+        <div class="row" style="justify-content:space-between">
+          <b><i class="fas fa-shield-alt"></i> App Control Admins</b>
+          <button class="btn primary" onclick="loadControlAdmins()"><i class="fas fa-sync"></i> Refresh</button>
+        </div>
+        <div class="muted" style="margin-top:10px">Manage dashboard access for developers and administrators.</div>
+        <div class="card" style="margin-top:14px; padding:16px">
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px">
+            <i class="fas fa-user-plus" style="color:#349DC5; font-size:20px"></i>
+            <div>
+              <b>Add New Admin</b>
+              <div class="muted">Grant dashboard access to a developer</div>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns: 2fr 1fr auto; gap:12px; align-items:end">
+            <div>
+              <label style="display:block; font-weight:600; margin-bottom:6px; font-size:12px">Username</label>
+              <input id="newAdminUsername" class="input" placeholder="e.g. admin.john" />
+            </div>
+            <div>
+              <label style="display:block; font-weight:600; margin-bottom:6px; font-size:12px">Role</label>
+              <select id="newAdminRole" class="input">
+                <option value="admin">Administrator</option>
+                <option value="developer">Developer</option>
+                <option value="viewer">Viewer</option>
+              </select>
+            </div>
+            <button class="btn primary" onclick="addControlAdmin()"><i class="fas fa-plus"></i> Add</button>
+          </div>
+        </div>
+        <div id="controlAdminList" class="card" style="margin-top:14px">
+          <div class="muted">Loading control admins...</div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-push" style="display:none">
+        <b><i class="fas fa-bell"></i> Broadcast Notification</b>
+        <div class="muted" style="margin-top:10px">Send push notifications to all users or specific groups.</div>
+        <div class="card" style="margin-top:14px">
+          <div style="margin-bottom:14px">
+            <label style="display:block; font-weight:600; margin-bottom:6px">Title</label>
+            <input id="pushTitle" class="input" style="width:100%; padding:12px 14px"
+              placeholder="Notification title" />
+          </div>
+          <div style="margin-bottom:14px">
+            <label style="display:block; font-weight:600; margin-bottom:6px">Message</label>
+            <textarea id="pushBody" class="input"
+              style="width:100%; min-height:120px; padding:12px 14px; resize:vertical; font-family:inherit"
+              placeholder="Notification message"></textarea>
+          </div>
+          <div style="margin-bottom:14px">
+            <label style="display:block; font-weight:600; margin-bottom:6px">Target Audience</label>
+            <select id="pushTarget" class="input" style="width:100%; padding:12px 14px">
+              <option value="all">All Users</option>
+              <option value="members">Unit Members</option>
+              <option value="leaders">Unit Leaders</option>
+              <option value="ministry">Ministry Admins</option>
+              <option value="superadmins">Super Admins Only</option>
+              <option value="active">Active Users (Last 7 days)</option>
+            </select>
+          </div>
+          <div style="margin-bottom:14px">
+            <label style="display:block; font-weight:600; margin-bottom:6px">Notification Type</label>
+            <select id="pushType" class="input" style="width:100%; padding:12px 14px">
+              <option value="announcement">Announcement</option>
+              <option value="event">Event</option>
+              <option value="message">Message</option>
+              <option value="achievement">Achievement</option>
+              <option value="reminder">Reminder</option>
+              <option value="alert">Alert</option>
+            </select>
+          </div>
+          <div style="margin-bottom:14px">
+            <label style="display:block; font-weight:600; margin-bottom:6px">Priority</label>
+            <select id="pushPriority" class="input" style="width:100%; padding:12px 14px">
+              <option value="high">High (Instant Delivery)</option>
+              <option value="normal">Normal</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+          <div style="margin-bottom:14px">
+            <label style="display:block; font-weight:600; margin-bottom:6px">Schedule (Optional)</label>
+            <input id="pushSchedule" type="datetime-local" class="input" style="width:100%; padding:12px 14px" placeholder="Leave empty for immediate send" />
+          </div>
+          <button id="sendPush" class="btn primary" onclick="sendPushNotification()" style="width:100%; padding:14px"><i
+              class="fas fa-paper-plane"></i> Send Notification</button>
+          <div id="pushMsg" class="muted" style="margin-top:8px"></div>
+        </div>
+      </section>
+
+
+      <section class="panel" id="panel-logs" style="display:none">
+        <div class="row" style="justify-content:space-between">
+          <b><i class="fas fa-exclamation-triangle"></i> Error Logs</b>
+          <button class="btn" onclick="loadErrorLogs()"><i class="fas fa-sync"></i> Refresh</button>
+        </div>
+        <div class="muted" style="margin-top:10px">Display server/client errors with filters and grouping.</div>
+        <div class="card" style="margin-top:14px">
+          <div class="row" style="gap:10px; margin-bottom:14px">
+            <select id="logLevel" class="input" style="width:120px">
+              <option value="all">All Levels</option>
+              <option value="error">Errors</option>
+              <option value="warn">Warnings</option>
+              <option value="info">Info</option>
+            </select>
+            <input id="logSearch" class="input" placeholder="Search logs..." style="flex:1" />
+            <button class="btn" onclick="filterLogs()"><i class="fas fa-search"></i> Filter</button>
+          </div>
+          <div id="errorLogsList" style="max-height:400px; overflow-y:auto">
+            <div class="muted">Loading error logs...</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="support-modal" id="supportModal">
+    <div class="support-modal-content">
+      <div class="support-modal-header">
+        <h2 class="support-modal-title" id="supportModalTitle">Support Ticket Details</h2>
+        <button class="support-modal-close" onclick="closeSupportModal()">&times;</button>
+      </div>
+      <div class="support-modal-body" id="supportModalBody">
+        <!-- Dynamic content will be injected here -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let userRole = ''; // Global variable to store user role
+
+    function disableFeaturesForViewer() {
+      if (userRole.toLowerCase() !== 'viewer') return;
+
+      // Disable all buttons except logout and tab navigation
+      document.querySelectorAll('button').forEach(btn => {
+        if (!btn.classList.contains('logout-btn') && !btn.closest('.nav-tabs') && !btn.closest('.tab-switcher-grid')) {
+          btn.disabled = true;
+          btn.style.cursor = 'not-allowed';
+          btn.style.opacity = '0.6';
+        }
+      });
+
+      // Disable all inputs, selects, and textareas
+      document.querySelectorAll('input, select, textarea').forEach(input => {
+        if (input.id !== 'navModeToggle') { // Don't disable the nav mode toggle
+          input.disabled = true;
+          input.style.cursor = 'not-allowed';
+        }
+      });
+
+      showToast('Logged in as Viewer. Controls are disabled.', false);
+    }
+
+    const loginBtn = document.getElementById('loginBtn');
+    const loginMsg = document.getElementById('loginMsg');
+    let sessionPass = '';
+    // Check for existing session on page load
+    const checkExistingSession = async () => {
+      const token = localStorage.getItem('adminSession');
+      if (token) {
+        // Show loading state
+        showLoginMessage('Verifying session...', 'info');
+        try {
+          // Verify token with backend
+          const response = await fetch('/admin-api/verify-session', {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+          }
+
+          const result = await response.json();
+
+          if (result.ok) {
+            // Auto-login with stored session
+            document.getElementById('login').style.display = 'none';
+            document.getElementById('appHeader').style.display = 'block';
+            document.getElementById('app').style.display = 'block';
+            document.getElementById('profName').textContent = result.username || 'Administrator';
+            document.getElementById('profRole').textContent = result.role || 'Administrator';
+            userRole = result.role || ''; // Store role
+            loadDashboardData();
+            disableFeaturesForViewer(); // Disable controls if viewer
+            return true;
+          } else {
+            localStorage.removeItem('adminSession');
+            showLoginMessage('Session expired. Please login again.', 'error');
+            return false;
+          }
+        } catch (error) {
+          console.error('Session verification error:', error);
+          localStorage.removeItem('adminSession');
+          showLoginMessage('Session verification failed. Please login again.', 'error');
+          return false;
+        }
+      }
+      return false;
+    };
+
+    // Enhanced login message display
+    function showLoginMessage(message, type = 'error') {
+      const msgEl = document.getElementById('loginMsg');
+      msgEl.textContent = message;
+      msgEl.className = `login-msg ${type}`;
+      msgEl.style.display = message ? 'block' : 'none';
+    }
+
+    // Check session on page load
+    window.addEventListener('load', async () => {
+      const hasSession = await checkExistingSession();
+      if (!hasSession) { // Only attach listener if no session found
+        loginBtn.addEventListener('click', async () => {
+          const u = (document.getElementById('user').value || '').trim();
+          const p = (document.getElementById('pass').value || '').trim();
+          const r = (document.getElementById('role').value || '').trim();
+
+          // Clear previous messages
+          showLoginMessage('');
+
+          // Validation
+          if (!u) {
+            showLoginMessage('Please enter a username.', 'error');
+            return;
+          }
+          if (!p) {
+            showLoginMessage('Please enter a password.', 'error');
+            return;
+          }
+
+          // Show loading state
+          loginBtn.disabled = true;
+          document.getElementById('loginBtnText').innerText = 'Logging in...';
+          document.getElementById('loginSpinner').style.display = 'block';
+          showLoginMessage('Authenticating...', 'info');
+
+          try {
+            const response = await fetch('/admin-api/login', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ username: u, password: p, role: r })
+            });
+
+            if (!response.ok) {
+              throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+            }
+
+            const result = await response.json();
+
+            if (result.ok && result.token) {
+              // Store session token in localStorage
+              localStorage.setItem('adminSession', result.token);
+
+              // Show success message
+              showLoginMessage('Login successful! Loading dashboard...', 'success');
+
+              // Small delay for UX
+              setTimeout(() => {
+                // Show dashboard
+                document.getElementById('login').style.display = 'none';
+                document.getElementById('appHeader').style.display = 'block';
+                document.getElementById('app').style.display = 'block';
+                document.getElementById('profName').textContent = u;
+                document.getElementById('profRole').textContent = result.role || 'Administrator';
+                userRole = result.role || ''; // Store role
+
+                // Load initial data
+                loadDashboardData();
+                disableFeaturesForViewer(); // Disable controls if viewer
+              }, 500);
+
+            } else {
+              showLoginMessage(result.error || 'Invalid credentials. Please check your username and password.', 'error');
+            }
+          } catch (error) {
+            console.error('Login error:', error);
+            if (error.message.includes('fetch')) {
+              showLoginMessage('Network error. Please check your connection and try again.', 'error');
+            } else {
+              showLoginMessage('Login failed. Please try again.', 'error');
+            }
+          } finally {
+            // Reset button state
+            loginBtn.disabled = false;
+            document.getElementById('loginBtnText').textContent = 'Login';
+            document.getElementById('loginSpinner').style.display = 'none';
+          }
+        }); // End of loginBtn.addEventListener
+      }
+    });
+
+    // Tabs - Handle desktop, mobile, and side navigation
+    const desktopTabs = Array.from(document.querySelectorAll('.desktop-tabs .tab'));
+    const mobileTabs = Array.from(document.querySelectorAll('.mobile-nav .nav-tab'));
+    const sideNavTabs = Array.from(document.querySelectorAll('.desktop-side-nav .nav-tab'));
+    const panels = {
+      overview: document.getElementById('panel-overview'),
+      support: document.getElementById('panel-support'),
+      access: document.getElementById('panel-access'),
+      admins: document.getElementById('panel-admins'),
+      control: document.getElementById('panel-control'),
+      push: document.getElementById('panel-push'),
+      logs: document.getElementById('panel-logs'),
+    };
+
+    function switchTab(tabKey) {
+      // Handle reload tab specially
+      if (tabKey === 'reload') {
+        location.reload();
+        return;
+      }
+
+      // Update desktop tabs
+      desktopTabs.forEach(t => {
+        t.classList.toggle('active', t.getAttribute('data-tab') === tabKey);
+      });
+      // Update mobile tabs (only first 4)
+      mobileTabs.forEach(t => {
+        const tabData = t.getAttribute('data-tab');
+        if (tabData !== 'more') {
+          t.classList.toggle('active', tabData === tabKey);
+        }
+      });
+      // Update side navigation tabs
+      sideNavTabs.forEach(t => {
+        t.classList.toggle('active', t.getAttribute('data-tab') === tabKey);
+      });
+      // Update tab switcher items
+      document.querySelectorAll('.tab-switcher-item').forEach(item => {
+        item.classList.toggle('active', item.getAttribute('data-tab') === tabKey);
+      });
+      // Show/hide panels
+      Object.keys(panels).forEach(k => {
+        panels[k].style.display = (k === tabKey ? 'block' : 'none');
+      });
+    }
+
+    // Tab switcher functions
+    function openTabSwitcher() {
+      document.getElementById('tabSwitcherModal').classList.add('active');
+    }
+
+    function switchToTab(tabKey) {
+      switchTab(tabKey);
+      document.getElementById('tabSwitcherModal').classList.remove('active');
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('tabSwitcherModal').addEventListener('click', (e) => {
+      if (e.target.id === 'tabSwitcherModal') {
+        document.getElementById('tabSwitcherModal').classList.remove('active');
+      }
+    });
+
+    // Desktop tab clicks
+    desktopTabs.forEach(t => t.addEventListener('click', (e) => {
+      e.preventDefault();
+      switchTab(t.getAttribute('data-tab'));
+    }));
+
+    // Mobile tab clicks
+    mobileTabs.forEach(t => t.addEventListener('click', (e) => {
+      e.preventDefault();
+      const tabData = t.getAttribute('data-tab');
+      if (tabData === 'more') {
+        openTabSwitcher();
+      } else {
+        switchTab(tabData);
+      }
+    }));
+
+    // Side navigation tab clicks
+    sideNavTabs.forEach(t => t.addEventListener('click', (e) => {
+      e.preventDefault();
+      const tabData = t.getAttribute('data-tab');
+      switchTab(tabData);
+    }));
+
+    // Check for existing session on page load
+    window.addEventListener('load', async () => {
+      const hasSession = await checkExistingSession();
+      if (!hasSession) {
+        // Initialize login event listener only if no session
+        const loginBtn = document.getElementById('loginBtn');
+        loginBtn.addEventListener('click', async () => {
+          const u = (document.getElementById('user').value || '').trim();
+          const p = (document.getElementById('pass').value || '').trim();
+
+          // Clear previous messages
+          showLoginMessage('');
+
+          // Validation
+          if (!u) {
+            showLoginMessage('Please enter a username.', 'error');
+            return;
+          }
+          if (!p) {
+            showLoginMessage('Please enter a password.', 'error');
+            return;
+          }
+
+          // Show loading state
+          loginBtn.disabled = true;
+          document.getElementById('loginBtnText').innerText = 'Logging in...';
+          document.getElementById('loginSpinner').style.display = 'block';
+          showLoginMessage('Authenticating...', 'info');
+
+          try {
+            const response = await fetch('/admin-api/login', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ username: u, password: p })
+            });
+
+            if (!response.ok) {
+              throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+            }
+
+            const result = await response.json();
+
+            if (result.ok && result.token) {
+              // Store session token in localStorage
+              localStorage.setItem('adminSession', result.token);
+
+              // Show success message
+              showLoginMessage('Login successful! Loading dashboard...', 'success');
+
+              // Small delay for UX
+              setTimeout(() => {
+                // Show dashboard
+                document.getElementById('login').style.display = 'none';
+                document.getElementById('appHeader').style.display = 'block';
+                document.getElementById('app').style.display = 'block';
+                document.getElementById('profName').textContent = u;
+                document.getElementById('profRole').textContent = result.role || 'Administrator';
+
+                // Load initial data
+                loadDashboardData();
+              }, 500);
+
+            } else {
+              showLoginMessage(result.error || 'Invalid credentials. Please check your username and password.', 'error');
+            }
+          } catch (error) {
+            console.error('Login error:', error);
+            if (error.message.includes('fetch')) {
+              showLoginMessage('Network error. Please check your connection and try again.', 'error');
+            } else {
+              showLoginMessage('Login failed. Please try again.', 'error');
+            }
+          } finally {
+            // Reset button state
+            loginBtn.disabled = false;
+            document.getElementById('loginBtnText').textContent = 'Login';
+            document.getElementById('loginSpinner').style.display = 'none';
+          }
+        });
+      }
+    });
+
+    // Load dashboard metrics and charts
+    function loadDashboardData() {
+      const token = localStorage.getItem('adminSession');
+      if (!token) {
+        showToast('Authentication required. Please login again.', true);
+        return;
+      }
+
+      // Show loading state
+      document.getElementById('kpiUsers').textContent = '...';
+      document.getElementById('kpiActiveUsers').textContent = '...';
+      document.getElementById('kpiChurches').textContent = '...';
+      document.getElementById('kpiUnits').textContent = '...';
+      document.getElementById('kpiTickets').textContent = '...';
+      document.getElementById('kpiPending').textContent = '...';
+      document.getElementById('kpiPerformance').textContent = '...%';
+
+      const performancePeriod = document.getElementById('performancePeriod').value;
+      const userAnalyticsPeriod = document.getElementById('userAnalyticsPeriod').value;
+
+      fetch(`/admin-api/dashboard-metrics?period=${performancePeriod}&userPeriod=${userAnalyticsPeriod}`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      })
+        .then(r => {
+          if (!r.ok) {
+            throw new Error(`HTTP ${r.status}: ${r.statusText}`);
+          }
+          return r.json();
+        })
+        .then(j => {
+          if (j.ok) {
+            // Update KPIs with animation
+            animateNumber('kpiUsers', j.metrics.totalUsers || 0);
+            animateNumber('kpiActiveUsers', j.metrics.activeUsers || 0);
+            animateNumber('kpiChurches', j.metrics.totalChurches || 0);
+            animateNumber('kpiUnits', j.metrics.totalUnits || 0);
+            animateNumber('kpiTickets', `${j.metrics.openTickets || 0} / ${j.metrics.totalTickets || 0}`);
+            animateNumber('kpiPending', j.metrics.pendingUsers || 0);
+            animateNumber('kpiPerformance', j.metrics.performanceScore || 0, '%');
+
+            // Load charts
+            loadPerformanceChart(j.metrics.performanceData);
+            loadUserAnalyticsChart(j.metrics.userAnalytics);
+
+            // Load recent activity
+            loadRecentActivity(j.metrics.recentActivity);
+          } else {
+            // Show error state
+            document.getElementById('kpiUsers').textContent = '—';
+            document.getElementById('kpiActiveUsers').textContent = '—';
+            document.getElementById('kpiChurches').textContent = '—';
+            document.getElementById('kpiUnits').textContent = '—';
+            document.getElementById('kpiTickets').textContent = '—';
+            document.getElementById('kpiPending').textContent = '—';
+            document.getElementById('kpiPerformance').textContent = '—%';
+            console.error('Dashboard API error:', j.error);
+            showToast('Failed to load dashboard metrics.', true);
+          }
+        }).catch((error) => {
+          console.error('Dashboard data load error:', error);
+          // Show error state
+          document.getElementById('kpiUsers').textContent = '—';
+          document.getElementById('kpiActiveUsers').textContent = '—';
+          document.getElementById('kpiChurches').textContent = '—';
+          document.getElementById('kpiUnits').textContent = '—';
+          document.getElementById('kpiTickets').textContent = '—';
+          document.getElementById('kpiPending').textContent = '—';
+          document.getElementById('kpiPerformance').textContent = '—%';
+          // Show user-friendly error message
+          showToast('Failed to load dashboard data. Please check your connection and try again.', true);
+        });
+    }
+
+    // Update charts when period changes
+    function updateCharts() {
+      loadDashboardData();
+    }
+
+    function updateUserAnalytics() {
+      loadDashboardData();
+    }
+
+    // Format numbers with K/M abbreviations for large values
+    function formatNumber(num) {
+      if (num >= 1000000) {
+        return (num / 1000000).toFixed(1) + 'M';
+      } else if (num >= 1000) {
+        return (num / 1000).toFixed(1) + 'K';
+      }
+      return num.toString();
+    }
+
+    // Animate number changes
+    function animateNumber(elementId, targetValue, suffix = '') {
+      const element = document.getElementById(elementId);
+      if (!element) return;
+
+      const startValue = parseInt(element.textContent.replace(/[^\d]/g, '')) || 0;
+      const duration = 1000; // 1 second
+      const startTime = performance.now();
+
+      function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+
+        // Easing function for smooth animation
+        const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+        const currentValue = Math.floor(startValue + (targetValue - startValue) * easeOutQuart);
+
+        element.textContent = formatNumber(currentValue) + suffix;
+
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        }
+      }
+
+      requestAnimationFrame(update);
+    }
+
+    function loadPerformanceChart(data) {
+      // Destroy existing chart if it exists
+      const canvas = document.getElementById('performanceChart');
+      const existingChart = Chart.getChart(canvas);
+      if (existingChart) {
+        existingChart.destroy();
+      }
+
+      const ctx = canvas.getContext('2d');
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: data?.labels || ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+          datasets: [{
+            label: 'Performance Score',
+            data: data?.scores || [85, 88, 92, 87, 95, 89, 93],
+            borderColor: '#349DC5',
+            backgroundColor: 'rgba(52, 157, 197, 0.1)',
+            tension: 0.4,
+            fill: true,
+            pointRadius: window.innerWidth < 768 ? 3 : 5,
+            pointHoverRadius: window.innerWidth < 768 ? 5 : 7
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              min: 0,
+              max: 100,
+              ticks: {
+                callback: value => value + '%',
+                font: { size: window.innerWidth < 768 ? 10 : 12 }
+              }
+            },
+            x: {
+              ticks: {
+                font: { size: window.innerWidth < 768 ? 10 : 12 },
+                maxRotation: 0,
+                minRotation: 0
+              },
+              grid: {
+                display: false
+              }
+            }
+          },
+          layout: {
+            padding: {
+              left: 10,
+              right: 10,
+              top: 10,
+              bottom: 10
+            }
+          }
+        }
+      });
+    }
+
+    function loadUserAnalyticsChart(data) {
+      // Destroy existing chart if it exists
+      const canvas = document.getElementById('userAnalyticsChart');
+      const existingChart = Chart.getChart(canvas);
+      if (existingChart) {
+        existingChart.destroy();
+      }
+
+      const ctx = canvas.getContext('2d');
+      new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Active Users', 'Inactive Users', 'Deleted Users'],
+          datasets: [{
+            data: [
+              data?.active || 450,
+              data?.inactive || 120,
+              data?.deleted || 30
+            ],
+            backgroundColor: ['#27ae60', '#f39c12', '#e74c3c'],
+            borderWidth: window.innerWidth < 768 ? 1 : 2,
+            hoverBorderWidth: window.innerWidth < 768 ? 2 : 3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: window.innerWidth < 768 ? 'bottom' : 'right',
+              labels: {
+                padding: window.innerWidth < 768 ? 10 : 20,
+                usePointStyle: true,
+                font: { size: window.innerWidth < 768 ? 11 : 12 }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function loadRecentActivity(activities) {
+      const container = document.getElementById('recentActivity');
+      if (!activities || activities.length === 0) {
+        container.innerHTML = '<div class="muted">No recent activity</div>';
+        return;
+      }
+
+      container.innerHTML = activities.map(activity => `
+        <div style="display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid #f0f0f0; transition:background 0.2s">
+          <div style="width:10px; height:10px; border-radius:50%; background:${activity.type === 'user' ? '#27ae60' : activity.type === 'error' ? '#e74c3c' : '#349DC5'}; flex-shrink:0"></div>
+          <div style="flex:1; min-width:0">
+            <div style="font-weight:600; color:#0e2433; margin-bottom:2px">${activity.title}</div>
+            <div style="color:#6b7280; font-size:13px; line-height:1.4">${activity.description}</div>
+            <div style="color:#9ca3af; font-size:11px; margin-top:4px">${new Date(activity.timestamp).toLocaleString()}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Function to refresh recent activity
+    function refreshRecentActivity() {
+      const token = localStorage.getItem('adminSession');
+      if (!token) return;
+
+      fetch('/admin-api/dashboard-metrics?period=7d&userPeriod=7d', {
+        headers: { 'Authorization': `Bearer ${token}` }
+      })
+        .then(r => r.json()).then(j => {
+          if (j.ok && j.metrics.recentActivity) {
+            loadRecentActivity(j.metrics.recentActivity);
+            showToast('Recent activity refreshed', false);
+          }
+        }).catch(() => {
+          showToast('Failed to refresh activity', true);
+        });
+    }
+
+    // Support reports
+    function loadSupportReports() {
+      const supportList = document.getElementById('supportList');
+      const token = localStorage.getItem('adminSession');
+
+      if (!token) {
+        supportList.innerHTML = '<div class="muted" style="text-align: center; padding: 40px; color: #dc2626;"><i class="fas fa-exclamation-triangle" style="font-size: 24px; margin-bottom: 12px;"></i><br>Authentication required. Please login again.</div>';
+        return;
+      }
+
+      supportList.innerHTML = '<div class="muted" style="text-align: center; padding: 40px; background: linear-gradient(135deg, #f8fafc, #e8f4fb); border-radius: 12px; border: 2px dashed #349DC5;"><i class="fas fa-spinner fa-spin" style="font-size: 24px; color: #349DC5; margin-bottom: 12px;"></i><div>Loading support reports...</div></div>';
+
+      fetch('/admin-api/support-reports', {
+        headers: { 'Authorization': `Bearer ${token}` }
+      })
+      .then(r => {
+        if (!r.ok) {
+          throw new Error(`HTTP ${r.status}: ${r.statusText}`);
+        }
+        return r.json();
+      })
+      .then(j => {
+        if (j.ok) {
+          renderSupportTickets(j.reports || j.tickets || []);
+        } else {
+          supportList.innerHTML = '<div class="muted" style="text-align: center; padding: 40px; color: #dc2626;"><i class="fas fa-exclamation-triangle" style="font-size: 24px; margin-bottom: 12px;"></i><br>Failed to load reports: ' + (j.error || 'Unknown error') + '</div>';
+        }
+      }).catch(e => {
+        console.error('loadSupportReports error', e);
+        supportList.innerHTML = '<div class="muted" style="text-align: center; padding: 40px; color: #dc2626;"><i class="fas fa-exclamation-triangle" style="font-size: 24px; margin-bottom: 12px;"></i><br>An error occurred while loading support reports.<br><small>' + e.message + '</small></div>';
+      });
+    }
+
+    function renderSupportTickets(tickets) {
+      const supportList = document.getElementById('supportList');
+      supportList.innerHTML = ''; // Clear loading message
+
+      if (tickets.length === 0) {
+        supportList.innerHTML = '<div class="muted">No support reports found.</div>';
+        return;
+      }
+
+      tickets.forEach(ticket => {
+        const card = document.createElement('div');
+        card.className = 'support-ticket-card';
+        card.onclick = () => openSupportModal(ticket);
+
+        const avatarUrl = ticket.userAvatar || `https://ui-avatars.com/api/?name=${ticket.userName.split(' ')[0] || 'A'}+${ticket.userName.split(' ')[1] || 'N'}&background=random`;
+
+        card.innerHTML = `
+          <div class="support-ticket-avatar">
+            <img src="${avatarUrl}" alt="User Avatar">
+          </div>
+          <div class="support-ticket-content">
+            <div class="support-ticket-header">
+              <div class="support-ticket-user">${ticket.userName}</div>
+              <div class="support-ticket-category">${ticket.subject}</div>
+            </div>
+            <div class="support-ticket-description">
+              ${ticket.message.substring(0, 100)}${ticket.message.length > 100 ? '...' : ''}
+            </div>
+            <div class="support-ticket-meta">
+              <div class="support-ticket-time">
+                <i class="fas fa-clock"></i> ${new Date(ticket.createdAt).toLocaleString()}
+              </div>
+              ${ticket.screenshotUrl ? '<div class="support-ticket-screenshot"><i class="fas fa-image"></i> Screenshot</div>' : ''}
+              <div class="support-ticket-status ${ticket.status.toLowerCase()}">${ticket.status.replace('_', ' ').toUpperCase()}</div>
+            </div>
+          </div>
+        `;
+        supportList.appendChild(card);
+      });
+    }
+
+    function openSupportModal(ticket) {
+      const modal = document.getElementById('supportModal');
+      const modalTitle = document.getElementById('supportModalTitle');
+      const modalBody = document.getElementById('supportModalBody');
+
+      modalTitle.textContent = `Ticket from ${ticket.userName}`;
+
+      let screenshotHTML = '';
+      if (ticket.screenshotUrl) {
+        screenshotHTML = `
+          <div class="support-screenshot-container">
+            <div class="support-screenshot-label">
+              <i class="fas fa-image"></i>
+              Screenshot Attached
+            </div>
+            <img src="${ticket.screenshotUrl}" alt="Screenshot" class="support-modal-screenshot">
+          </div>
+        `;
+      }
+
+      modalBody.innerHTML = `
+        <div class="support-detail-section">
+          <div class="support-detail-label">User Information</div>
+          <div class="support-detail-value">
+            <div class="support-detail-meta">
+              <div class="support-detail-meta-item">
+                <i class="fas fa-user"></i>
+                <span><strong>${ticket.userName}</strong></span>
+              </div>
+              <div class="support-detail-meta-item">
+                <i class="fas fa-envelope"></i>
+                <span>${ticket.email}</span>
+              </div>
+              ${ticket.phone ? `
+                <div class="support-detail-meta-item">
+                  <i class="fas fa-phone"></i>
+                  <span>${ticket.phone}</span>
+                </div>
+              ` : ''}
+              <div class="support-detail-meta-item">
+                <i class="fas fa-tag"></i>
+                <span>${ticket.subject}</span>
+              </div>
+              <div class="support-detail-meta-item">
+                <i class="fas fa-calendar"></i>
+                <span>${new Date(ticket.createdAt).toLocaleString()}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="support-detail-section">
+          <div class="support-detail-label">Status</div>
+          <div class="support-detail-value">
+            <span class="support-status-badge ${ticket.status.toLowerCase()}">${ticket.status.replace('_', ' ').toUpperCase()}</span>
+          </div>
+        </div>
+
+        <div class="support-detail-section">
+          <div class="support-detail-label">Description</div>
+          <div class="support-detail-value">${ticket.message}</div>
+        </div>
+
+        ${screenshotHTML}
+      `;
+
+      modal.classList.add('active');
+    }
+
+    function closeSupportModal() {
+      const modal = document.getElementById('supportModal');
+      modal.classList.remove('active');
+    }
+
+
+
+    // Access code generation
+    function generateAccessCode() {
+      showLoadingModal('Generating access code...');
+      const token = localStorage.getItem('adminSession');
+      if (!token) {
+        hideLoadingModal();
+        showToast('Authentication required. Please login again.', true);
+        return;
+      }
+      const type = document.getElementById('codeType').value;
+      const expires = document.getElementById('expiresIn').value;
+
+      if (!type || !expires) {
+        hideLoadingModal();
+        showToast('Please select both type and expiration time.', true);
+        return;
+      }
+
+      fetch('/admin-api/generate-access-code', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: JSON.stringify({ type, expiresIn: expires })
+      }).then(r => {
+        if (!r.ok) {
+          throw new Error(`HTTP ${r.status}: ${r.statusText}`);
+        }
+        return r.json();
+      }).then(j => {
+        hideLoadingModal();
+        if (j.ok && j.code) {
+          showGeneratedResult('code', j.code, j.expiresAt);
+          loadAccessCodes();
+          showToast('Access code generated successfully!', false);
+        } else {
+          showToast('Failed to generate code: ' + (j.error || 'Unknown error'), true);
+        }
+      }).catch(e => {
+        hideLoadingModal();
+        console.error('Access code generation error:', e);
+        showToast('Network error while generating access code.', true);
+      });
+    }
+
+    // Generate access link
+    function generateAccessLink() {
+      showLoadingModal('Generating access link...');
+      const token = localStorage.getItem('adminSession');
+      if (!token) {
+        hideLoadingModal();
+        showToast('Authentication required. Please login again.', true);
+        return;
+      }
+      const type = document.getElementById('codeType').value;
+      const expires = document.getElementById('expiresIn').value;
+
+      if (!type || !expires) {
+        hideLoadingModal();
+        showToast('Please select both type and expiration time.', true);
+        return;
+      }
+
+      fetch('/admin-api/generate-access-link', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: JSON.stringify({ type, expiresIn: expires })
+      }).then(r => {
+        if (!r.ok) {
+          throw new Error(`HTTP ${r.status}: ${r.statusText}`);
+        }
+        return r.json();
+      }).then(j => {
+        hideLoadingModal();
+        if (j.ok && j.link) {
+          showGeneratedResult('link', j.link, j.expiresAt);
+          loadAccessCodes();
+          showToast('Access link generated successfully!', false);
+        } else {
+          showToast('Failed to generate link: ' + (j.error || 'Unknown error'), true);
+        }
+      }).catch(e => {
+        hideLoadingModal();
+        console.error('Access link generation error:', e);
+        showToast('Network error while generating access link.', true);
+      });
+    }
+
+    function showGeneratedResult(type, value, expiresAt) {
+      const content = document.getElementById('generatedContent');
+      const result = document.getElementById('generatedResult');
+
+      if (type === 'code') {
+        content.innerHTML = `
+          <div style="margin-bottom:12px">
+            <strong>Access Code:</strong>
+            <div style="display:flex; align-items:center; gap:8px; margin-top:4px">
+              <code style="background:#e8f4fb; padding:8px 12px; border-radius:6px; font-family:monospace; font-size:14px; border:1px solid #bfe2f2">${value}</code>
+              <button class="btn" onclick="copyToClipboard('${value}')" style="padding:6px 10px"><i class="fas fa-copy"></i></button>
+            </div>
+          </div>
+          <div style="color:#6b7280; font-size:12px">
+            <i class="fas fa-clock"></i> Expires: ${new Date(expiresAt).toLocaleString()}
+          </div>
+        `;
+      } else {
+        content.innerHTML = `
+          <div style="margin-bottom:12px">
+            <strong>Shareable Link:</strong>
+            <div style="display:flex; align-items:center; gap:8px; margin-top:4px">
+              <input type="text" value="${value}" readonly style="flex:1; padding:8px 12px; border:1px solid #d4dce1; border-radius:6px; font-size:12px; background:#f9fafb" id="linkInput">
+              <button class="btn" onclick="copyToClipboard('${value}')" style="padding:6px 10px"><i class="fas fa-copy"></i></button>
+            </div>
+          </div>
+          <div style="color:#6b7280; font-size:12px">
+            <i class="fas fa-clock"></i> Expires: ${new Date(expiresAt).toLocaleString()}
+          </div>
+        `;
+      }
+
+      result.style.display = 'block';
+      setTimeout(() => result.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
+    }
+
+    function copyToClipboard(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        // Show temporary success message
+        const btn = event.target.closest('button');
+        const original = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check"></i>';
+        btn.style.background = '#27ae60';
+        btn.style.color = '#fff';
+        setTimeout(() => {
+          btn.innerHTML = original;
+          btn.style.background = '';
+          btn.style.color = '';
+        }, 1000);
+      });
+    }
+
+    // Loading modal functions
+    function showLoadingModal(message = 'Loading...') {
+      let modal = document.getElementById('loadingModal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'loadingModal';
+        modal.style.cssText = `
+          position:fixed; inset:0; background:rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center; z-index:9999;
+        `;
+        modal.innerHTML = `
+          <div style="background:#fff; padding:24px; border-radius:12px; text-align:center; box-shadow:0 20px 40px rgba(0,0,0,0.3)">
+            <div style="width:40px; height:40px; border:4px solid #f3f3f3; border-top:4px solid #349DC5; border-radius:50%; animation:spin 1s linear infinite; margin:0 auto 16px"></div>
+            <div id="loadingMessage">${message}</div>
+          </div>
+        `;
+        document.body.appendChild(modal);
+      } else {
+        document.getElementById('loadingMessage').textContent = message;
+        modal.style.display = 'flex';
+      }
+    }
+
+    function hideLoadingModal() {
+      const modal = document.getElementById('loadingModal');
+      if (modal) {
+        modal.style.display = 'none';
+      }
+    }
+
+    // Load access codes list
+    function loadAccessCodes() {
+      const token = localStorage.getItem('adminSession');
+      if (!token) {
+        showToast('Authentication required. Please login again.', true);
+        return;
+      }
+      const list = document.getElementById('accessCodesList');
+      list.innerHTML = '<div class="muted">Loading access codes...</div>';
+      fetch('/admin-api/access-codes', { headers: { 'Authorization': `Bearer ${token}` } })
+        .then(r => {
+          if (!r.ok) {
+            throw new Error(`HTTP ${r.status}: ${r.statusText}`);
+          }
+          return r.json();
+        }).then(j => {
+          if (j.ok && Array.isArray(j.codes)) {
+            if (j.codes.length === 0) {
+              list.innerHTML = '<div class="muted">No access codes generated yet.</div>';
+            } else {
+              list.innerHTML = j.codes.map(code => {
+                const statusColor = code.status === 'Used' ? '#27ae60' : code.status === 'Expired' ? '#e74c3c' : '#f39c12';
+                const statusIcon = code.status === 'Used' ? 'fa-check-circle' : code.status === 'Expired' ? 'fa-times-circle' : 'fa-clock';
+
+                return `
+                  <div style="border:1px solid #e6e9ef; border-radius:8px; padding:16px; margin-bottom:12px; background:#fff">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px">
+                      <div style="flex:1">
+                        <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px">
+                          <code style="background:#f8f9fa; padding:4px 8px; border-radius:4px; font-family:monospace; font-size:13px">${code.code}</code>
+                          <span style="color:${statusColor}; font-size:11px; font-weight:600">
+                            <i class="fas ${statusIcon}"></i> ${code.status}
+                          </span>
+                        </div>
+                        <div style="color:#6b7280; font-size:12px; margin-bottom:8px">
+                          <i class="fas fa-calendar-plus"></i> Created: ${new Date(code.createdAt).toLocaleString()}
+                          <br>
+                          <i class="fas fa-clock"></i> Expires: ${new Date(code.expiresAt).toLocaleString()}
+                        </div>
+                        ${code.usedBy ? `<div style="color:#27ae60; font-size:12px"><i class="fas fa-user"></i> Used by: ${code.usedBy}${code.usedAt ? ' at ' + new Date(code.usedAt).toLocaleString() : ''}</div>` : ''}
+                      </div>
+                      <button class="btn" style="background:#fee2e2; color:#dc2626; padding:6px 10px" onclick="deleteAccessCode('${code.id}')">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:8px">
+                      <span style="color:#6b7280; font-size:12px">Shareable Link:</span>
+                      <input type="text" value="https://streamsofjoyumuahia-api-x4t9.onrender.com/register-superadmin?accessCode=${code.code}" readonly
+                             style="flex:1; padding:6px 8px; border:1px solid #d4dce1; border-radius:4px; font-size:11px; background:#f9fafb">
+                      <button class="btn" onclick="copyToClipboard('https://streamsofjoyumuahia-api-x4t9.onrender.com/register-superadmin?accessCode=${code.code}')" style="padding:6px 8px">
+                        <i class="fas fa-copy"></i>
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('');
+            }
+          } else {
+            list.innerHTML = '<div class="muted">Failed to load access codes.</div>';
+            showToast('Failed to load access codes.', true);
+          }
+        }).catch((error) => {
+          console.error('Access codes error:', error);
+          list.innerHTML = '<div class="muted">Error loading access codes.</div>';
+          showToast('Network error while loading access codes.', true);
+        });
+    }
+
+    function deleteAccessCode(id) {
+      if (!confirm('Are you sure you want to delete this access code? This action cannot be undone.')) return;
+      const token = localStorage.getItem('adminSession');
+      if (!token) {
+        showToast('Authentication required. Please login again.', true);
+        return;
+      }
+      fetch('/admin-api/access-codes/' + id, {
+        method: 'DELETE',
+        headers: { 'Authorization': `Bearer ${token}` }
+      }).then(r => {
+        if (!r.ok) {
+          throw new Error(`HTTP ${r.status}: ${r.statusText}`);
+        }
+        return r.json();
+      }).then(j => {
+        if (j.ok) {
+          loadAccessCodes();
+          showToast('Access code deleted successfully!', false);
+        } else {
+          showToast('Failed to delete: ' + (j.error || 'Unknown error'), true);
+        }
+      }).catch(e => {
+        console.error('Delete access code error:', e);
+        showToast('Network error while deleting access code.', true);
+      });
+    }
+
+    // Superadmin management
+    function loadSuperAdmins() {
+      const token = localStorage.getItem('adminSession');
+      if (!token) {
+        showToast('Authentication required. Please login again.', true);
+        return;
+      }
+      const list = document.getElementById('superadminList');
+      list.innerHTML = '<div class="muted">Loading superadmins...</div>';
+      fetch('/admin-api/superadmins', { headers: { 'Authorization': `Bearer ${token}` } })
+        .then(r => {
+          if (!r.ok) {
+            throw new Error(`HTTP ${r.status}: ${r.statusText}`);
+          }
+          return r.json();
+        }).then(j => {
+          if (j.ok && Array.isArray(j.admins)) {
+            if (j.admins.length === 0) {
+              list.innerHTML = '<div class="muted">No superadmins found.</div>';
+            } else {
+              list.innerHTML = j.admins.map(a => `
+                <div style="border-bottom:1px solid #e6e9ef; padding:12px 0; display:flex; align-items:center; justify-content:space-between">
+                  <div style="display:flex; align-items:center; gap:12px">
+                    <div class="avatar" style="width:40px; height:40px"><img src="${a.avatar || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(a.firstName + ' ' + a.surname) + '&background=349DC5&color=fff&size=40'}" alt="" /></div>
+                    <div>
+                      <b>${a.firstName} ${a.surname}</b>
+                      <div class="muted" style="font-size:12px">${a.email}</div>
+                    </div>
+                  </div>
+                  <button class="btn" style="background:#fee2e2; color:#dc2626" onclick="deleteSuperAdmin('${a._id}')"><i class="fas fa-trash"></i> Delete</button>
+                </div>
+              `).join('');
+            }
+          } else {
+            list.innerHTML = '<div class="muted">Failed to load superadmins.</div>';
+            showToast('Failed to load superadmins.', true);
+          }
+        }).catch((error) => {
+          console.error('Superadmins error:', error);
+          list.innerHTML = '<div class="muted">Error loading superadmins.</div>';
+          showToast('Network error while loading superadmins.', true);
+        });
+      loadAutoApprove();
+    }
+
+    function loadAutoApprove() {
+      const token = localStorage.getItem('adminSession');
+      if (!token) return;
+      fetch('/admin-api/superadmins/auto-approve', {
+        headers: { 'Authorization': `Bearer ${token}` }
+      })
+      .then(r => r.json())
+      .then(j => {
+        if (j.ok) {
+          document.getElementById('autoApproveToggle').checked = j.autoApprove;
+          document.getElementById('autoApproveStatus').textContent = j.autoApprove ? 'Enabled' : 'Disabled';
+        }
+      })
+      .catch(() => {
+        document.getElementById('autoApproveStatus').textContent = 'Error loading';
+      });
+    }
+
+    function toggleAutoApprove() {
+      const token = localStorage.getItem('adminSession');
+      if (!token) {
+        showToast('Authentication required. Please login again.', true);
+        return;
+      }
+      const checked = document.getElementById('autoApproveToggle').checked;
+      fetch('/admin-api/superadmins/auto-approve', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: JSON.stringify({ autoApprove: checked })
+      })
+      .then(r => r.json())
+      .then(j => {
+        if (j.ok) {
+          document.getElementById('autoApproveStatus').textContent = checked ? 'Enabled' : 'Disabled';
+          showToast(`Auto-approve ${checked ? 'enabled' : 'disabled'}`, false);
+        } else {
+          showToast('Failed to update setting', true);
+          document.getElementById('autoApproveToggle').checked = !checked; // revert
+        }
+      })
+      .catch(() => {
+        showToast('Network error', true);
+        document.getElementById('autoApproveToggle').checked = !checked; // revert
+      });
+    }
+
+    function deleteSuperAdmin(id) {
+      if (!confirm('Are you sure you want to delete this superadmin? This action cannot be undone.')) return;
+      const token = localStorage.getItem('adminSession');
+      if (!token) {
+        showToast('Authentication required. Please login again.', true);
+        return;
+      }
+      fetch('/admin-api/superadmins/' + id, {
+        method: 'DELETE',
+        headers: { 'Authorization': `Bearer ${token}` }
+      }).then(r => {
+        if (!r.ok) {
+          throw new Error(`HTTP ${r.status}: ${r.statusText}`);
+        }
+        return r.json();
+      }).then(j => {
+        if (j.ok) {
+          loadSuperAdmins();
+          showToast('Superadmin deleted successfully!', false);
+        } else {
+          showToast('Failed to delete: ' + (j.error || 'Unknown error'), true);
+        }
+      }).catch(e => {
+        console.error('Delete superadmin error:', e);
+        showToast('Network error while deleting superadmin.', true);
+      });
+    }
+
+    // Push notifications
+    function sendPushNotification() {
+      const t = document.getElementById('pushTitle').value.trim();
+      const b = document.getElementById('pushBody').value.trim();
+      const target = document.getElementById('pushTarget').value;
+      const type = document.getElementById('pushType').value;
+      const priority = document.getElementById('pushPriority').value;
+      const schedule = document.getElementById('pushSchedule').value;
+      const msg = document.getElementById('pushMsg');
+
+      // Clear previous messages
+      msg.textContent = '';
+
+      // Validation
+      if (!t) {
+        msg.textContent = 'Please enter a notification title.';
+        msg.style.color = '#dc2626';
+        return;
+      }
+      if (!b) {
+        msg.textContent = 'Please enter a notification message.';
+        msg.style.color = '#dc2626';
+        return;
+      }
+
+      const token = localStorage.getItem('adminSession');
+      if (!token) {
+        msg.textContent = 'Authentication required. Please login again.';
+        msg.style.color = '#dc2626';
+        return;
+      }
+
+      // Show sending state
+      const isScheduled = schedule ? 'Scheduling notification...' : 'Sending notification...';
+      msg.textContent = isScheduled;
+      msg.style.color = '#349DC5';
+
+      const payload = {
+        title: t,
+        body: b,
+        target,
+        notificationType: type,
+        priority,
+        data: { type }
+      };
+
+      if (schedule) {
+        payload.scheduledFor = new Date(schedule).toISOString();
+      }
+
+      fetch('/admin-api/push', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: JSON.stringify(payload)
+      }).then(r => {
+        if (!r.ok) {
+          throw new Error(`HTTP ${r.status}: ${r.statusText}`);
+        }
+        return r.json();
+      }).then(j => {
+        if (j.ok) {
+          const successMsg = schedule ? 'Notification scheduled successfully!' : 'Notification sent successfully!';
+          msg.textContent = successMsg;
+          msg.style.color = '#27ae60';
+          // Clear form on success
+          document.getElementById('pushTitle').value = '';
+          document.getElementById('pushBody').value = '';
+          document.getElementById('pushTarget').value = 'all';
+          document.getElementById('pushType').value = 'announcement';
+          document.getElementById('pushPriority').value = 'high';
+          document.getElementById('pushSchedule').value = '';
+          showToast(successMsg, false);
+          // Add success animation
+          showSuccessAnimation();
+        } else {
+          msg.textContent = 'Failed to send notification: ' + (j.error || 'Unknown error');
+          msg.style.color = '#dc2626';
+          showToast('Failed to send push notification.', true);
+        }
+      }).catch(e => {
+        console.error('Push notification error:', e);
+        msg.textContent = 'Network error while sending notification.';
+        msg.style.color = '#dc2626';
+        showToast('Network error while sending notification.', true);
+      });
+    }
+
+    // Error logs with enhanced display
+    function loadErrorLogs() {
+      const token = localStorage.getItem('adminSession');
+      if (!token) {
+        showToast('Authentication required. Please login again.', true);
+        return;
+      }
+      const list = document.getElementById('errorLogsList');
+      list.innerHTML = '<div class="muted">Loading error logs...</div>';
+      fetch('/admin-api/error-logs', { headers: { 'Authorization': `Bearer ${token}` } })
+        .then(r => {
+          if (!r.ok) {
+            throw new Error(`HTTP ${r.status}: ${r.statusText}`);
+          }
+          return r.json();
+        }).then(j => {
+          if (j.ok && Array.isArray(j.logs)) {
+            if (j.logs.length === 0) {
+              list.innerHTML = '<div class="muted">No error logs found.</div>';
+            } else {
+              list.innerHTML = j.logs.map(l => `
+                <div style="border-bottom:1px solid #e6e9ef; padding:12px 0; display:flex; align-items:flex-start; gap:12px">
+                  <div style="flex-shrink:0; margin-top:2px">
+                    <i class="fas ${l.level === 'error' ? 'fa-exclamation-circle' : l.level === 'warn' ? 'fa-exclamation-triangle' : 'fa-info-circle'}"
+                       style="color:${l.level === 'error' ? '#dc2626' : l.level === 'warn' ? '#d97706' : '#349DC5'}; font-size:16px"></i>
+                  </div>
+                  <div style="flex:1; min-width:0">
+                    <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px">
+                      <span style="font-weight:600; color:${l.level === 'error' ? '#dc2626' : l.level === 'warn' ? '#d97706' : '#349DC5'}">
+                        ${l.level.toUpperCase()}
+                      </span>
+                      <span class="muted" style="font-size:11px; font-family:monospace">
+                        ${new Date(l.timestamp).toLocaleString()}
+                      </span>
+                    </div>
+                    <div style="color:#374151; line-height:1.4; margin-bottom:4px">${l.message}</div>
+                    ${l.stack ? `<div style="color:#6b7280; font-size:11px; font-family:monospace; margin-top:8px; padding:8px; background:#f9fafb; border-radius:4px; white-space:pre-wrap; overflow-x:auto">${l.stack}</div>` : ''}
+                    ${l.metadata ? `<div class="muted" style="font-size:11px; margin-top:4px">Source: ${l.metadata.source || 'Unknown'} • User: ${l.metadata.userId || 'N/A'}</div>` : ''}
+                  </div>
+                </div>
+              `).join('');
+            }
+          } else {
+            list.innerHTML = '<div class="muted">Failed to load error logs.</div>';
+            showToast('Failed to load error logs.', true);
+          }
+        }).catch((error) => {
+          console.error('Error logs error:', error);
+          list.innerHTML = '<div class="muted">Error loading error logs.</div>';
+          showToast('Network error while loading error logs.', true);
+        });
+    }
+
+    function filterLogs() {
+      const level = document.getElementById('logLevel').value;
+      const search = document.getElementById('logSearch').value.toLowerCase();
+      const items = document.querySelectorAll('#errorLogsList > div');
+      items.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        const matchesLevel = level === 'all' || text.includes(level);
+        const matchesSearch = !search || text.includes(search);
+        item.style.display = matchesLevel && matchesSearch ? 'block' : 'none';
+      });
+    }
+
+    // Control admins management
+    function loadControlAdmins() {
+      const token = localStorage.getItem('adminSession');
+      if (!token) {
+        showToast('Authentication required. Please login again.', true);
+        return;
+      }
+      const list = document.getElementById('controlAdminList');
+      list.innerHTML = '<div class="muted">Loading control admins...</div>';
+      fetch('/admin-api/control-admins', { headers: { 'Authorization': `Bearer ${token}` } })
+        .then(r => {
+          if (!r.ok) {
+            throw new Error(`HTTP ${r.status}: ${r.statusText}`);
+          }
+          return r.json();
+        }).then(j => {
+          if (j.ok && Array.isArray(j.admins)) {
+            if (j.admins.length === 0) {
+              list.innerHTML = '<div class="muted">No control admins found.</div>';
+            } else {
+              list.innerHTML = j.admins.map(a => `
+                <div style="border-bottom:1px solid #e6e9ef; padding:12px 0; display:flex; align-items:center; justify-content:space-between">
+                  <div style="display:flex; align-items:center; gap:12px">
+                    <div class="avatar" style="width:40px; height:40px"><img src="https://ui-avatars.com/api/?name=${encodeURIComponent(a.username)}&background=349DC5&color=fff&size=40" alt="" /></div>
+                    <div>
+                      <b>${a.username}</b>
+                      <div class="muted" style="font-size:12px">${a.role}</div>
+                      <div class="muted" style="font-size:11px">
+                        ${a.lastLogin ? `Last login: ${new Date(a.lastLogin).toLocaleString()}` : 'Never logged in'}
+                        ${a.active ? ' <span style="color:#27ae60">● Active</span>' : ' <span style="color:#e74c3c">● Offline</span>'}
+                      </div>
+                    </div>
+                  </div>
+                  <button class="btn" style="background:#fee2e2; color:#dc2626" onclick="deleteControlAdmin(${a.id})"><i class="fas fa-trash"></i> Remove</button>
+                </div>
+              `).join('');
+            }
+          } else {
+            list.innerHTML = '<div class="muted">Failed to load control admins.</div>';
+            showToast('Failed to load control admins.', true);
+          }
+        }).catch((error) => {
+          console.error('Control admins error:', error);
+          list.innerHTML = '<div class="muted">Error loading control admins.</div>';
+          showToast('Network error while loading control admins.', true);
+        });
+    }
+
+    function addControlAdmin() {
+      const token = localStorage.getItem('adminSession');
+      if (!token) {
+        showToast('Authentication required. Please login again.', true);
+        return;
+      }
+      const username = document.getElementById('newAdminUsername').value.trim();
+      const role = document.getElementById('newAdminRole').value;
+
+      if (!username) {
+        showToast('Please enter a username.', true);
+        return;
+      }
+
+      fetch('/admin-api/control-admins', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: JSON.stringify({ username, role })
+      }).then(r => {
+        if (!r.ok) {
+          throw new Error(`HTTP ${r.status}: ${r.statusText}`);
+        }
+        return r.json();
+      }).then(j => {
+        if (j.ok) {
+          document.getElementById('newAdminUsername').value = '';
+          loadControlAdmins();
+          showToast('Control admin added successfully!', false);
+        } else {
+          showToast('Failed to add admin: ' + (j.error || 'Unknown error'), true);
+        }
+      }).catch(e => {
+        console.error('Add control admin error:', e);
+        showToast('Network error while adding admin.', true);
+      });
+    }
+
+    function deleteControlAdmin(id) {
+      if (!confirm('Are you sure you want to remove this admin? This action cannot be undone.')) return;
+      const token = localStorage.getItem('adminSession');
+      if (!token) {
+        showToast('Authentication required. Please login again.', true);
+        return;
+      }
+      fetch('/admin-api/control-admins/' + id, {
+        method: 'DELETE',
+        headers: { 'Authorization': `Bearer ${token}` }
+      }).then(r => {
+        if (!r.ok) {
+          throw new Error(`HTTP ${r.status}: ${r.statusText}`);
+        }
+        return r.json();
+      }).then(j => {
+        if (j.ok) {
+          loadControlAdmins();
+          showToast('Control admin removed successfully!', false);
+        } else {
+          showToast('Failed to remove admin: ' + (j.error || 'Unknown error'), true);
+        }
+      }).catch(e => {
+        console.error('Delete control admin error:', e);
+        showToast('Network error while removing admin.', true);
+      });
+    }
+
+    // Success animation for push notification
+    function showSuccessAnimation() {
+      const animation = document.createElement('div');
+      animation.style.cssText = `
+        position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 10001;
+        width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, #27ae60, #2ecc71);
+        display: flex; align-items: center; justify-content: center; color: white; font-size: 48px;
+        box-shadow: 0 10px 30px rgba(39, 174, 96, 0.4); animation: successPulse 0.6s ease-out;
+      `;
+      animation.innerHTML = '<i class="fas fa-check"></i>';
+
+      // Add keyframes if not exist
+      if (!document.getElementById('successAnimationKeyframes')) {
+        const style = document.createElement('style');
+        style.id = 'successAnimationKeyframes';
+        style.textContent = `
+          @keyframes successPulse {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+          }
+        `;
+        document.head.appendChild(style);
+      }
+
+      document.body.appendChild(animation);
+
+      setTimeout(() => {
+        animation.style.animation = 'successPulse 0.3s ease-out reverse';
+        setTimeout(() => animation.remove(), 300);
+      }, 1000);
+    }
+
+    // Toast notification system
+    function showToast(message, isError = false) {
+      // Remove existing toasts
+      const existingToasts = document.querySelectorAll('.toast-notification');
+      existingToasts.forEach(toast => toast.remove());
+
+      // Create new toast
+      const toast = document.createElement('div');
+      toast.className = `toast-notification ${isError ? 'error' : 'success'}`;
+      toast.innerHTML = `
+        <div style="display:flex; align-items:center; gap:8px;">
+          <i class="fas ${isError ? 'fa-exclamation-triangle' : 'fa-check-circle'}"></i>
+          <span>${message}</span>
+        </div>
+      `;
+      toast.style.cssText = `
+        position:fixed; top:20px; right:20px; z-index:10000;
+        background:${isError ? '#fee2e2' : '#d4edda'}; color:${isError ? '#dc2626' : '#155724'};
+        border:1px solid ${isError ? '#f5c6cb' : '#c3e6cb'}; border-radius:8px;
+        padding:12px 16px; box-shadow:0 4px 12px rgba(0,0,0,0.15);
+        font-size:14px; max-width:400px; word-wrap:break-word;
+      `;
+
+      document.body.appendChild(toast);
+
+      // Auto remove after 5 seconds
+      setTimeout(() => {
+        if (toast.parentNode) {
+          toast.style.opacity = '0';
+          toast.style.transition = 'opacity 0.3s ease';
+          setTimeout(() => toast.remove(), 300);
+        }
+      }, 5000);
+    }
+
+    // Logout functionality
+    function logout() {
+      localStorage.removeItem('adminSession');
+      location.reload();
+    }
+
+    // Add scroll effect to header
+    let lastScrollTop = 0;
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('appHeader');
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+      if (scrollTop > lastScrollTop && scrollTop > 50) {
+        // Scrolling down - add scrolled class for more opaque background
+        header.classList.add('scrolled');
+      } else if (scrollTop < lastScrollTop && scrollTop < 50) {
+        // Scrolling up - remove scrolled class
+        header.classList.remove('scrolled');
+      }
+
+      lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+    });
+
+    // Initialize responsive features
+    function initResponsiveFeatures() {
+      // Show/hide navigation based on screen size
+      const desktopTabs = document.querySelector('.desktop-tabs');
+      const mobileNav = document.querySelector('.mobile-nav');
+      const sideNav = document.getElementById('desktopSideNav');
+      const navModeSwitch = document.querySelector('.nav-mode-switch');
+      const mainContent = document.querySelector('.main-content');
+
+      function updateNavigation() {
+        const isMobile = window.innerWidth < 768;
+        const isTablet = window.innerWidth >= 768 && window.innerWidth < 1024;
+        const isDesktop = window.innerWidth >= 1024;
+
+        if (isMobile) {
+          // Always show mobile nav on mobile (bottom)
+          desktopTabs.style.display = 'none';
+          mobileNav.style.display = 'block';
+          sideNav.style.display = 'none';
+          navModeSwitch.style.display = 'none';
+          mainContent.style.paddingBottom = '80px';
+        } else if (isTablet) {
+          // Tablet: default to bottom nav, can switch to side nav
+          const toggle = document.getElementById('navModeToggle');
+          const savedMode = localStorage.getItem('navMode');
+
+          if (savedMode === 'mobile' || (toggle && toggle.checked)) {
+            // Mobile mode on tablet - show side navigation
+            desktopTabs.style.display = 'none';
+            mobileNav.style.display = 'none';
+            sideNav.style.display = 'block';
+            mainContent.style.paddingBottom = '0';
+          } else {
+            // Default tablet mode - show bottom navigation
+            desktopTabs.style.display = 'none';
+            mobileNav.style.display = 'block';
+            sideNav.style.display = 'none';
+            mainContent.style.paddingBottom = '80px';
+          }
+
+          // Show switch on tablet
+          navModeSwitch.style.display = 'flex';
+        } else if (isDesktop) {
+          // Desktop: default to top tabs, can switch to side nav
+          const toggle = document.getElementById('navModeToggle');
+          const savedMode = localStorage.getItem('navMode');
+
+          if (savedMode === 'mobile' || (toggle && toggle.checked)) {
+            // Mobile mode on desktop - show side navigation
+            desktopTabs.style.display = 'none';
+            mobileNav.style.display = 'none';
+            sideNav.style.display = 'block';
+            mainContent.style.paddingBottom = '0';
+          } else {
+            // Default desktop mode - show top tabs
+            desktopTabs.style.display = 'flex';
+            mobileNav.style.display = 'none';
+            sideNav.style.display = 'none';
+            mainContent.style.paddingBottom = '0';
+          }
+
+          // Show switch on desktop
+          navModeSwitch.style.display = 'flex';
+        }
+      }
+
+      updateNavigation();
+      window.addEventListener('resize', updateNavigation);
+    }
+
+    // Navigation mode toggle functionality
+    function toggleNavigationMode() {
+      const toggle = document.getElementById('navModeToggle');
+      const desktopTabs = document.querySelector('.desktop-tabs');
+      const mobileNav = document.querySelector('.mobile-nav');
+      const sideNav = document.getElementById('desktopSideNav');
+      const mainContent = document.querySelector('.main-content');
+
+      if (toggle.checked) {
+        // Switch to mobile/side tab mode
+        desktopTabs.style.display = 'none';
+        mobileNav.style.display = 'none';
+        sideNav.style.display = 'block';
+        mainContent.style.paddingBottom = '0';
+        showToast('Switched to side navigation mode', false);
+      } else {
+        // Switch back to desktop mode
+        desktopTabs.style.display = 'flex';
+        mobileNav.style.display = 'none';
+        sideNav.style.display = 'none';
+        mainContent.style.paddingBottom = '0';
+        showToast('Switched to top navigation mode', false);
+      }
+
+      // Save preference to localStorage
+      localStorage.setItem('navMode', toggle.checked ? 'mobile' : 'desktop');
+    }
+
+    // Load navigation mode preference on page load
+    function loadNavigationMode() {
+      const savedMode = localStorage.getItem('navMode');
+      const toggle = document.getElementById('navModeToggle');
+      const desktopTabs = document.querySelector('.desktop-tabs');
+      const mobileNav = document.querySelector('.mobile-nav');
+      const sideNav = document.getElementById('desktopSideNav');
+      const mainContent = document.querySelector('.main-content');
+
+      const isMobile = window.innerWidth < 768;
+      const isTablet = window.innerWidth >= 768 && window.innerWidth < 1024;
+      const isDesktop = window.innerWidth >= 1024;
+
+      if (isMobile) {
+        // Mobile always uses bottom nav
+        toggle.checked = false;
+        desktopTabs.style.display = 'none';
+        mobileNav.style.display = 'block';
+        sideNav.style.display = 'none';
+        mainContent.style.paddingBottom = '80px';
+      } else if (isTablet) {
+        // Tablet: default to bottom nav, but can switch to side
+        if (savedMode === 'mobile') {
+          toggle.checked = true;
+          desktopTabs.style.display = 'none';
+          mobileNav.style.display = 'none';
+          sideNav.style.display = 'block';
+          mainContent.style.paddingBottom = '0';
+        } else {
+          toggle.checked = false;
+          desktopTabs.style.display = 'none';
+          mobileNav.style.display = 'block';
+          sideNav.style.display = 'none';
+          mainContent.style.paddingBottom = '80px';
+        }
+      } else if (isDesktop) {
+        // Desktop: default to top tabs, but can switch to side
+        if (savedMode === 'mobile') {
+          toggle.checked = true;
+          desktopTabs.style.display = 'none';
+          mobileNav.style.display = 'none';
+          sideNav.style.display = 'block';
+          mainContent.style.paddingBottom = '0';
+        } else {
+          toggle.checked = false;
+          desktopTabs.style.display = 'flex';
+          mobileNav.style.display = 'none';
+          sideNav.style.display = 'none';
+          mainContent.style.paddingBottom = '0';
+        }
+      }
+    }
+
+    // Initialize responsive features
+    window.addEventListener('load', () => {
+      initResponsiveFeatures();
+      loadNavigationMode();
+    });
+
+    // Add error monitoring for app failures
+    window.addEventListener('error', function (e) {
+      console.error('JavaScript Error:', e.error);
+      // Could send to error logging endpoint
+    });
+
+    window.addEventListener('unhandledrejection', function (e) {
+      console.error('Unhandled Promise Rejection:', e.reason);
+      // Could send to error logging endpoint
+    });
+//     document.onkeydown = function (e) {
+//     // Check for Ctrl+E 
+//     if (e.ctrlKey && e.keyCode === 69) {
+//         e.preventDefault(); // Prevents browser default for Ctrl+E (if any)
+        
+//         // **Your Custom Ctrl+E Functionality Goes Here**
+//         console.log("Ctrl+E pressed! Executing custom action.");
+//         // **********************************************
+        
+//         return false; // Stop further event processing
+//     }
+
+//     // --- Block Developer Tools Shortcuts (as above) ---
+
+//     // F12
+//     // if (e.keyCode === 123) {
+//     //     e.preventDefault();
+//     //     return true;
+//     // }
+//     // Ctrl+Shift+I
+//     if (e.ctrlKey && e.shiftKey && e.keyCode === 73) {
+//         e.preventDefault();
+//         return false;
+//     }
+//     // Ctrl+U
+//     if (e.ctrlKey && e.keyCode === 85) {
+//         e.preventDefault();
+//         return false;
+//     }
+// };
+
+// // Also disable right-click context menu (optional)
+// document.addEventListener('contextmenu', (e) => {
+//     e.preventDefault();
+// });
+  </script>
+</body>
+
+</html>

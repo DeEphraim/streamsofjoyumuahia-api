@@ -1,0 +1,7 @@
+resend.local.json
+node_modules
+.env
+.env.local
+.env.example
+.DS_Store
+v10

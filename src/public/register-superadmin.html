@@ -1,0 +1,727 @@
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Streams of Joy • SuperAdmin Onboarding</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#ffffff">
+  <meta name="msapplication-navbutton-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="/images/streamsofjoy.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/images/streamsofjoy.png" />
+  <link rel="stylesheet" href="register-superadmin.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Poppins:wght@600;700&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <div class="logo">
+          <div class="pop"> <img src="/images/streamsofjoy.png" alt="Streams of Joy logo" /></div><span
+            class="brand">Streams of
+            Joy International</span>
+        </div>
+        <!-- <div class="intro">
+          <p>Register your administrative account for the Church Management System. This account is reserved for Senior
+            Leadership or other authorized Administrative Personnel responsible for system oversight and data
+            management.
+            Please use a strong, unique password and maintain confidentiality to ensure security.</p>
+        </div> -->
+      </div>
+      <div class="art">
+        <div class="blob">
+          <div class="blobLayer"></div>
+          <div class="blobOverlay"></div>
+          <div class="shield">
+            <!-- Simple shield-check inline SVG for a professional security/approval feel -->
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 3l7 3v5c0 5-3.5 9.5-7 10-3.5-.5-7-5-7-10V6l7-3z" fill="#ffffff" fill-opacity="0.92" />
+              <path d="M9.2 12.3l2.1 2.1 4.5-4.5" stroke="#0E5F87" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </header>
+    <section class="pane">
+      <form class="card" id="regForm">
+        <h2>Create your Super Admin account</h2>
+        <div class="row">
+          <label>First Name<input name="firstName" required placeholder="First name" /></label>
+          <label>Surname<input name="surname" required placeholder="Surname" /></label>
+
+          <label>Middle Name<input name="middleName" placeholder="Middle name" /></label>
+          <label>Title
+            <select name="title" id="titleSelect" required>
+              <option value="">Select title…</option>
+              <option>Pastor</option>
+              <option>Dr.</option>
+              <option>Prof.</option>
+              <option>Mr.</option>
+              <option>Mrs.</option>
+              <option>Miss</option>
+              <option>Bro.</option>
+              <option>Sis.</option>
+              <option>Deacon</option>
+              <option>Deaconess</option>
+              <option>Elder</option>
+              <option value="Other">Other…</option>
+            </select>
+          </label>
+          <label>Phone<input name="phone" required placeholder="e.g +2340102002020" /></label>
+          <div class="row">
+            <div class="inline">
+              <label style="flex:2">Email
+                <input type="email" name="email" id="email" required placeholder="e.g example@gmail.com" />
+              </label>
+              <div style="flex:1">
+                <button type="button" id="sendOtpBtn" style="margin-top:0">Send code</button>
+              </div>
+            </div>
+          </div>
+          <div id="emailStatus" class="note"></div>
+
+          <label>Country
+            <input name="country" id="country" list="countries" placeholder="Select or type" />
+            <datalist id="countries"></datalist>
+          </label>
+          <label>State
+            <input name="state" id="state" list="ng-states" placeholder="Select or type" disabled />
+            <datalist id="ng-states"></datalist>
+          </label>
+          <label>City/Town
+            <input name="city" id="city" placeholder="e.g. Umuahia" disabled />
+          </label>
+
+          <label>Street Address
+            <input name="address" id="address" placeholder="House number and street" />
+          </label>
+
+          <label>Default Church
+            <select id="churchId" name="churchId">
+              <option value="">Select a church</option>
+            </select>
+            <div id="churchStatus" class="note"></div>
+          </label>
+
+          <div class="avatarSection">
+
+            <div class="avatarRow">
+              <label></label>
+
+              <div class="avatarCircle" id="avatarCircle" title="Click to upload">
+                <svg class="camera" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true">
+                  <path d="M9 4l1.5 2H15a3 3 0 013 3v7a3 3 0 01-3 3H9a3 3 0 01-3-3V9a3 3 0 013-3h.5L9 4z"
+                    stroke="#2CA6FF" stroke-width="1.5" />
+                  <circle cx="12" cy="12" r="3.5" stroke="#2CA6FF" stroke-width="1.5" />
+                </svg>
+                <img id="avatarPreview" alt="" style="display:none" />
+              </div>
+              <input type="file" id="avatarInput" name="avatar" accept="image/*" style="display:none" />
+              <div class="note-under">Upload Image</div>
+            </div>
+          </div>
+
+          <label>Password
+            <div class="password-wrapper">
+              <input type="password" name="password" id="password" required minlength="6" />
+              <span id="togglePassword" class="toggle-password">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye"
+                  viewBox="0 0 16 16">
+                  <path
+                    d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.878 1.482-2.239 2.634-3.832 3.25C9.488 11.68 7.776 12.5 6 12.5c-1.776 0-3.488-.82-4.832-1.75A13.133 13.133 0 0 1 1.173 8z" />
+                  <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z" />
+                </svg>
+              </span>
+            </div>
+          </label>
+          <label> Access Code<input name="bootstrapCode" placeholder="Enter access code " /></label>
+        </div>
+        <br>
+        <button type="submit" id="submitBtn">Register</button>
+        <div id="msg"></div>
+      </form>
+    </section>
+  </main>
+
+  <!-- OTP Modal -->
+  <div class="modal-overlay" id="otpModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="otpTitle">
+      <div class="close-x" id="otpClose">✕</div>
+      <h3 id="otpTitle">Check your email</h3>
+      <p>We sent a 6‑digit verification code to <b id="otpEmailView"></b>. Enter it below to verify your email.</p>
+      <div class="row">
+        <input type="text" id="otpInput" inputmode="numeric" pattern="[0-9]{6}" placeholder="6-digit code" />
+        <button type="button" id="verifyOtpBtn" style="margin-top:0; min-width:110px">Verify</button>
+      </div>
+      <div class="inline" style="margin-top:8px">
+        <button type="button" id="resendBtn">Resend code</button>
+        <div class="note" id="resendNote"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast" id="toast"></div>
+
+  <div id="readPageBtn" class="fab">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-soundwave"
+      viewBox="0 0 16 16">
+      <path fill-rule="evenodd"
+        d="M8.5 2a.5.5 0 0 1 .5.5v11a.5.5 0 0 1-1 0v-11a.5.5 0 0 1 .5-.5zm-2 2a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 .5-.5zm4 0a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 .5-.5zm-6 1.5a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-1 0v-4a.5.5 0 0 1 .5-.5zm8 0a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-1 0v-4a.5.5 0 0 1 .5-.5zm-10 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0v-1a.5.5 0 0 1 .5-.5zm12 0a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0v-1a.5.5 0 0 1 .5-.5z" />
+    </svg>
+  </div>
+   
+
+
+  <footer>
+    <p>&copy; <span id="year"></span> Streams of Joy International. All rights reserved.</p>
+  </footer>
+
+  <script>
+    console.log('Page loaded, initializing registration form...');
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const form = document.getElementById('regForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const msg = document.getElementById('msg');
+    const churchSelect = document.getElementById('churchId');
+    console.log('Form elements found:', {
+      form: !!form,
+      submitBtn: !!submitBtn,
+      msg: !!msg,
+      churchSelect: !!churchSelect
+    });
+    // Email verification flag (must be defined early to avoid ReferenceError before init)
+    let emailVerified = false;
+    let verifiedUserId = null; // Store userId from OTP verification
+    // Toast helper (make available early for church loading feedback)
+    const toast = document.getElementById('toast');
+    function showToast(text, isError = false) {
+      if (!toast) return;
+      const el = document.createElement('div');
+      el.className = 't' + (isError ? ' err' : '');
+      el.textContent = text;
+      toast.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .4s'; setTimeout(() => el.remove(), 450); }, 2600);
+    }
+    const ngStates = [
+      'Abia', 'Adamawa', 'Akwa Ibom', 'Anambra', 'Bauchi', 'Bayelsa', 'Benue', 'Borno', 'Cross River', 'Delta', 'Ebonyi', 'Edo', 'Ekiti', 'Enugu', 'Gombe', 'Imo', 'Jigawa', 'Kaduna', 'Kano', 'Katsina', 'Kebbi', 'Kogi', 'Kwara', 'Lagos', 'Nasarawa', 'Niger', 'Ogun', 'Ondo', 'Osun', 'Oyo', 'Plateau', 'Rivers', 'Sokoto', 'Taraba', 'Yobe', 'Zamfara', 'FCT Abuja'
+    ];
+    const statesDL = document.getElementById('ng-states');
+    if (statesDL) {
+      ngStates.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s;
+        statesDL.appendChild(opt);
+      });
+    }
+
+    // Countries datalist (editable). Keep a concise set; free text allowed.
+    const countries = [
+      // Africa (expanded)
+      'Nigeria', 'Ghana', 'Kenya', 'South Africa', 'Egypt', 'Ethiopia', 'Morocco', 'Algeria', 'Tunisia', 'Uganda', 'Tanzania', 'Rwanda', 'Cameroon', 'Ivory Coast', 'Senegal', 'Somalia', 'Sudan', 'Zimbabwe', 'Zambia', 'Botswana', 'Liberia', 'Sierra Leone', 'Benin', 'Togo', 'Burkina Faso', 'Mali', 'Niger', 'Chad', 'Gabon', 'Equatorial Guinea', 'Eritrea', 'Djibouti', 'Mauritius', 'Seychelles', 'Gambia', 'Mozambique', 'Angola', 'Namibia', 'Lesotho', 'Eswatini',
+      // Americas
+      'United States', 'Canada', 'Mexico', 'Brazil', 'Argentina', 'Chile', 'Colombia', 'Peru', 'Panama', 'Costa Rica', 'Ecuador', 'Uruguay', 'Paraguay', 'Bolivia', 'Venezuela',
+      // Europe
+      'United Kingdom', 'Ireland', 'Germany', 'France', 'Italy', 'Spain', 'Portugal', 'Netherlands', 'Belgium', 'Switzerland', 'Austria', 'Sweden', 'Norway', 'Denmark', 'Finland', 'Poland', 'Czech Republic', 'Slovakia', 'Hungary', 'Romania', 'Bulgaria', 'Greece', 'Ukraine', 'Russia', 'Estonia', 'Latvia', 'Lithuania', 'Iceland',
+      // Middle East & Asia
+      'United Arab Emirates', 'Saudi Arabia', 'Qatar', 'Bahrain', 'Kuwait', 'Oman', 'Turkey', 'Israel', 'Lebanon', 'Jordan', 'China', 'India', 'Japan', 'South Korea', 'Singapore', 'Malaysia', 'Indonesia', 'Philippines', 'Vietnam', 'Thailand', 'Sri Lanka', 'Bangladesh', 'Pakistan', 'Nepal',
+      // Oceania
+      'Australia', 'New Zealand'
+    ];
+    const countriesDL = document.getElementById('countries');
+    if (countriesDL) {
+      countries.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        countriesDL.appendChild(opt);
+      });
+    }
+
+    // Title select: show free text when Other selected
+    const titleSelect = document.getElementById('titleSelect');
+    if (titleSelect) {
+      titleSelect.addEventListener('change', (e) => {
+        if (e.target.value === 'Other') {
+          const input = document.createElement('input');
+          input.name = 'title';
+          input.placeholder = 'Enter title';
+          input.required = true;
+          const label = titleSelect.parentElement;
+          label.replaceChild(input, titleSelect);
+          // re-evaluate submit lock after DOM swap
+          if (typeof updateSubmitLock === 'function') {
+            input.addEventListener('input', updateSubmitLock);
+            input.addEventListener('change', updateSubmitLock);
+            setTimeout(() => updateSubmitLock(), 0);
+          }
+        }
+      });
+    }
+
+    // Enable/disable location inputs based on selection
+    const countryEl = document.getElementById('country');
+    const stateEl = document.getElementById('state');
+    const cityEl = document.getElementById('city');
+    function updateLocLocks() {
+      const hasCountry = (countryEl.value || '').trim().length > 0;
+      stateEl.disabled = !hasCountry;
+      if (!hasCountry) { stateEl.value = ''; cityEl.value = ''; }
+      const hasState = hasCountry && (stateEl.value || '').trim().length > 0;
+      cityEl.disabled = !hasState;
+      if (!hasState) { cityEl.value = ''; }
+      if (typeof updateSubmitLock === 'function') updateSubmitLock();
+    }
+    countryEl.addEventListener('input', updateLocLocks);
+    stateEl.addEventListener('input', updateLocLocks);
+    // Initialize locks
+    updateLocLocks();
+
+    // Auto-fill access code from URL parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    const accessCode = urlParams.get('accessCode');
+    console.log('URL params:', Object.fromEntries(urlParams.entries()));
+    console.log('Access code from URL:', accessCode);
+    if (accessCode) {
+      const accessCodeInput = document.querySelector('input[name="bootstrapCode"]');
+      console.log('Access code input element:', accessCodeInput);
+      if (accessCodeInput) {
+        accessCodeInput.value = accessCode;
+        console.log('Set access code value to:', accessCode);
+        showToast('Access code auto-filled from link');
+      } else {
+        console.log('Access code input not found');
+      }
+    } else {
+      console.log('No access code in URL');
+    }
+    // Populate churches list from public endpoint (compat-friendly, with status + retry)
+    var baseUrl = 'https://streamsofjoyumuahia-api-x4t9.onrender.com';
+    // var baseUrl = 'http://localhost:4000';
+    (function loadChurches(attempt) {
+      attempt = attempt || 1;
+      var statusEl = document.getElementById('churchStatus');
+      console.log('Loading churches, attempt:', attempt);
+      if (statusEl) statusEl.textContent = 'Loading churches…';
+      try {
+        if (churchSelect) {
+          console.log('Church select element found');
+          var loading = document.createElement('option');
+          loading.value = ''; loading.textContent = 'Loading churches…';
+          churchSelect.appendChild(loading);
+        } else {
+          console.log('Church select element not found');
+        }
+        var churchesUrl = baseUrl + '/api/churches/public';
+        console.log('Fetching churches from:', churchesUrl);
+        fetch(churchesUrl, { cache: 'no-store' })
+          .then(function (r) {
+            console.log('Churches fetch response status:', r.status);
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+          })
+          .then(function (j) {
+            console.log('Churches response:', j);
+            var list = [];
+            if (j && Array.isArray(j.churches)) list = j.churches;
+            else if (j && j.data && Array.isArray(j.data.churches)) list = j.data.churches;
+            else if (j && Array.isArray(j.data)) list = j.data;
+            console.log('[register-superadmin] churches/public count:', Array.isArray(list) ? list.length : 'not-array');
+            if (statusEl) statusEl.textContent = Array.isArray(list) ? ('Found ' + list.length + ' church' + (list.length > 1 ? 'es' : '')) : 'Unexpected response';
+            if (churchSelect) {
+              console.log('Populating church select with', list.length, 'churches');
+              if (churchSelect.replaceChildren) churchSelect.replaceChildren(); else churchSelect.innerHTML = '';
+              var placeholder = document.createElement('option');
+              placeholder.value = '';
+              placeholder.textContent = 'Select a church ';
+              placeholder.selected = true;
+              churchSelect.appendChild(placeholder);
+              if (Array.isArray(list) && list.length > 0) {
+                list.forEach(function (ch) {
+                  var opt = document.createElement('option');
+                  var name = ch && (ch.name || ch.slug) || 'Unnamed church';
+                  var id = ch && (ch._id || ch.id || ch.slug) || '';
+                  opt.textContent = name;
+                  opt.value = String(id || '');
+                  if (!opt.value) console.warn('[register-superadmin] church missing id/slug:', ch);
+                  churchSelect.appendChild(opt);
+                });
+                showToast('Loaded ' + list.length + ' church' + (list.length > 1 ? 'es' : ''));
+              } else {
+                var none = document.createElement('option');
+                none.value = '';
+                none.textContent = 'No churches found';
+                churchSelect.appendChild(none);
+              }
+            } else {
+              console.log('Church select element not found when populating');
+            }
+          })
+          .catch(function (err) {
+            console.error('[register-superadmin] churches/public load error', err);
+            if (statusEl) statusEl.textContent = 'Failed to load churches' + (attempt < 2 ? ' – retrying…' : '');
+            showToast('Failed to load churches', true);
+            if (attempt < 2) setTimeout(function () { loadChurches(attempt + 1); }, 800);
+          });
+      } catch (e) {
+        console.error('[register-superadmin] loadChurches exception', e);
+        if (statusEl) statusEl.textContent = 'Failed to load churches (script error)';
+        showToast('Failed to load churches', true);
+      }
+    })(1);
+
+    // Email OTP flow
+    const emailEl = document.getElementById('email');
+    const sendOtpBtn = document.getElementById('sendOtpBtn');
+    const emailStatus = document.getElementById('emailStatus');
+    // Modal
+    const otpModal = document.getElementById('otpModal');
+    const otpClose = document.getElementById('otpClose');
+    const otpEmailView = document.getElementById('otpEmailView');
+    const otpInput = document.getElementById('otpInput');
+    const verifyOtpBtn = document.getElementById('verifyOtpBtn');
+    const resendBtn = document.getElementById('resendBtn');
+    const resendNote = document.getElementById('resendNote');
+
+    const eyePassword = document.getElementById("togglePassword");
+    const passwordInput = document.getElementById("password");
+
+    eyePassword.addEventListener("click", function () {
+      const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
+      passwordInput.setAttribute("type", type);
+
+      const svg = this.querySelector("svg");
+      if(type == "password"){
+        // Show eye icon (password hidden)
+        svg.innerHTML = `<path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.878 1.482-2.239 2.634-3.832 3.25C9.488 11.68 7.776 12.5 6 12.5c-1.776 0-3.488-.82-4.832-1.75A13.133 13.133 0 0 1 1.173 8z"/><path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/>`;
+      }
+      else{
+        // Show eye-slash icon (password visible)
+        svg.innerHTML = `<path d="M13.359 11.238C15.06 9.72 16 8 16 8s-3-5.5-8-5.5a7.028 7.028 0 0 0-2.79.588l.77.771A5.944 5.944 0 0 1 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.134 13.134 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755-.165.165-.337.328-.517.486l.708.709z"/><path d="M11.297 9.176a3.5 3.5 0 0 0-4.474-4.474l.823.823a2.5 2.5 0 0 0 2.829 2.829l.822.822zm-2.943 1.299.822.822a3.5 3.5 0 0 1-4.474-4.474l.823.823a2.5 2.5 0 0 0 2.829 2.829z"/><path d="M3.35 5.47c-.18.16-.353.322-.518.487A13.134 13.134 0 0 0 1.172 8l.195.288c.335.48.83 1.12 1.465 1.755C4.121 11.332 5.881 12.5 8 12.5c.716 0 1.39-.133 2.02-.36l.77.772A7.029 7.029 0 0 1 8 13.5C3 13.5 0 8 0 8s.939-1.721 2.641-3.238l.708.708zm10.296 8.884-12-12 .708-.708 12 12-.708.708z"/>`;
+      }
+    });
+
+    function openOtpModal(email) {
+      otpEmailView.textContent = email;
+      resendNote.textContent = '';
+      otpInput.value = '';
+      otpModal.style.display = 'flex';
+      setTimeout(() => otpInput.focus(), 20);
+    }
+    function closeOtpModal() { otpModal.style.display = 'none'; }
+    otpClose.addEventListener('click', closeOtpModal);
+    otpModal.addEventListener('click', (e) => { if (e.target === otpModal) closeOtpModal(); });
+
+    function setEmailStatus(html, ok) {
+      emailStatus.innerHTML = html;
+      emailStatus.className = ok ? 'badge' : 'note';
+    }
+
+    if (sendOtpBtn) {
+      console.log('Send OTP button found');
+      sendOtpBtn.addEventListener('click', async () => {
+        console.log('Send OTP button clicked');
+        emailVerified = false;
+        setEmailStatus('', false);
+        const email = (emailEl.value || '').trim();
+        if (!email) { setEmailStatus('Enter a valid email first.', false); return; }
+        sendOtpBtn.disabled = true; sendOtpBtn.textContent = 'Sending…';
+        try {
+          console.log('Sending OTP request to:', baseUrl + '/api/send-mail-otp');
+          const r = await fetch(baseUrl + '/api/send-mail-otp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }) });
+          console.log('OTP response status:', r.status);
+          const j = await r.json();
+          console.log('OTP response:', j);
+          // If server reports this email is already verified, mark verified and skip OTP modal
+          if (j && j.ok && (j.status === 'verified' || /already verified/i.test(j.message || ''))) {
+            emailVerified = true;
+            setEmailStatus('Email verified', true);
+            showToast('Email already verified');
+            // Lock the send button to prevent re-sends for verified email
+            sendOtpBtn.disabled = true; sendOtpBtn.textContent = 'Verified';
+            if (typeof updateSubmitLock === 'function') updateSubmitLock();
+            return;
+          }
+          if (!j.ok && j.status !== 'sentDev') throw new Error(j.message || 'Could not send code');
+          setEmailStatus('Code sent. Check your inbox.', false);
+          showToast('OTP sent to ' + email);
+          openOtpModal(email);
+          // Handle throttling info if present
+          if (j.cooldownRemaining) {
+            let remain = j.cooldownRemaining;
+            resendBtn.disabled = true;
+            resendNote.textContent = `You can resend in ${remain}s`;
+            const iv = setInterval(() => {
+              remain -= 1;
+              resendNote.textContent = `You can resend in ${Math.max(remain, 0)}s`;
+              if (remain <= 0) { clearInterval(iv); resendBtn.disabled = false; resendNote.textContent = ''; }
+            }, 1000);
+          } else {
+            resendBtn.disabled = false;
+          }
+        } catch (err) {
+          console.log('OTP send error:', err);
+          setEmailStatus(err.message || 'Failed to send code', false);
+          showToast(err.message || 'Failed to send code', true);
+        } finally {
+          sendOtpBtn.disabled = false; sendOtpBtn.textContent = 'Send code';
+          if (typeof updateSubmitLock === 'function') updateSubmitLock();
+        }
+      });
+    } else {
+      console.log('Send OTP button not found');
+    }
+
+    if (verifyOtpBtn) {
+      console.log('Verify OTP button found');
+      verifyOtpBtn.addEventListener('click', async () => {
+        console.log('Verify OTP button clicked');
+        const email = (emailEl.value || '').trim();
+        const otp = (otpInput.value || '').trim();
+        if (!email || !otp) { setEmailStatus('Enter the 6‑digit code.', false); showToast('Enter the 6‑digit code', true); return; }
+        verifyOtpBtn.disabled = true; verifyOtpBtn.textContent = 'Verifying…';
+        try {
+          console.log('Verifying OTP request to:', baseUrl + '/api/verify-mail-otp');
+          const r = await fetch(baseUrl + '/api/verify-mail-otp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, otp }) });
+          console.log('Verify OTP response status:', r.status);
+          const j = await r.json();
+          console.log('Verify OTP response:', j);
+          if (!j.ok) throw new Error(j.message || 'Invalid code');
+          emailVerified = true;
+          verifiedUserId = j.userId; // Store userId for avatar upload
+          setEmailStatus('Email verified', true);
+          showToast('Email verified');
+          closeOtpModal();
+          // Disable further sends once verified
+          if (sendOtpBtn) { sendOtpBtn.disabled = true; sendOtpBtn.textContent = 'Verified'; }
+        } catch (err) {
+          console.log('OTP verify error:', err);
+          setEmailStatus(err.message || 'Verification failed', false);
+          showToast(err.message || 'Verification failed', true);
+        } finally {
+          verifyOtpBtn.disabled = false; verifyOtpBtn.textContent = 'Verify';
+          if (typeof updateSubmitLock === 'function') updateSubmitLock();
+        }
+      });
+    } else {
+      console.log('Verify OTP button not found');
+    }
+
+    // Resend handler
+    if (resendBtn) {
+      console.log('Resend button found');
+      resendBtn.addEventListener('click', async () => {
+        console.log('Resend button clicked');
+        const email = (emailEl.value || '').trim();
+        if (!email) return;
+        resendBtn.disabled = true;
+        try {
+          console.log('Resending OTP to:', baseUrl + '/api/send-mail-otp');
+          const r = await fetch(baseUrl + '/api/send-mail-otp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }) });
+          console.log('Resend response status:', r.status);
+          const j = await r.json();
+          console.log('Resend response:', j);
+          if (!j.ok && j.status !== 'sentDev') throw new Error(j.message || 'Could not resend');
+          showToast('OTP resent');
+          // Apply throttling countdown if provided
+          let remain = j.cooldownRemaining || 45;
+          resendNote.textContent = `You can resend in ${remain}s`;
+          const iv = setInterval(() => {
+            remain -= 1;
+            resendNote.textContent = `You can resend in ${Math.max(remain, 0)}s`;
+            if (remain <= 0) { clearInterval(iv); resendBtn.disabled = false; resendNote.textContent = ''; }
+          }, 1000);
+        } catch (err) {
+          console.log('Resend error:', err);
+          showToast(err.message || 'Failed to resend code', true);
+          resendBtn.disabled = false;
+        }
+      });
+    } else {
+      console.log('Resend button not found');
+    }
+    // If email changes post-verification, revoke verification and relock submit
+    emailEl.addEventListener('input', () => {
+      if (emailVerified) {
+        emailVerified = false;
+        verifiedUserId = null; // Clear userId
+        setEmailStatus('', false);
+      }
+      // Re-enable send if user edits email
+      if (sendOtpBtn) { sendOtpBtn.disabled = false; sendOtpBtn.textContent = 'Send code'; }
+      if (typeof updateSubmitLock === 'function') updateSubmitLock();
+    });
+
+    // Submit button locking until email verified and fields valid
+    function updateSubmitLock() {
+      const formValid = form.checkValidity();
+      const locOk = (stateEl.disabled || (stateEl.value || '').trim().length > 0) && (cityEl.disabled || (cityEl.value || '').trim().length > 0);
+      submitBtn.disabled = !(emailVerified && formValid && locOk);
+    }
+    // Initialize: locked
+    submitBtn.disabled = true;
+    Array.from(form.querySelectorAll('input,select')).forEach(el => {
+      el.addEventListener('input', updateSubmitLock);
+      el.addEventListener('change', updateSubmitLock);
+    });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.innerHTML = '';
+      if (submitBtn.disabled) return;
+      if (!emailVerified) { msg.innerHTML = '<div class="error">Please verify your email before continuing.</div>'; return; }
+      submitBtn.disabled = true;
+      const original = submitBtn.textContent;
+      submitBtn.textContent = 'Submitting…';
+
+      try {
+        // Upload avatar first if present
+        const fileEl = document.getElementById('avatarInput');
+        console.log('Avatar upload check:', { fileEl: !!fileEl, hasFiles: fileEl && fileEl.files && fileEl.files.length > 0, verifiedUserId });
+        if (fileEl && fileEl.files && fileEl.files[0] && verifiedUserId) {
+          try {
+            console.log('Uploading avatar for userId:', verifiedUserId);
+            const avatarFormData = new FormData();
+            avatarFormData.append('file', fileEl.files[0]);
+            avatarFormData.append('userId', verifiedUserId);
+            const avatarRes = await fetch(baseUrl + '/api/upload/profile', { method: 'POST', body: avatarFormData });
+            console.log('Avatar upload response status:', avatarRes.status);
+            const avatarJ = await avatarRes.json();
+            console.log('Avatar upload response:', avatarJ);
+            if (!avatarJ.ok) {
+              console.warn('Avatar upload failed:', avatarJ.error);
+              // Don't throw, continue with registration
+            }
+          } catch (avatarErr) {
+            console.warn('Avatar upload error:', avatarErr);
+            // Continue with registration
+          }
+        }
+
+        // Prepare form data for JSON submission
+        const fd = new FormData(form);
+        const data = Object.fromEntries(fd.entries());
+        data.userId = verifiedUserId; // Add userId from OTP verification
+
+        // Send JSON data to correct endpoint
+        console.log('Submitting registration to:', baseUrl + '/api/register-superadmin');
+        console.log('Registration data:', data);
+        const res = await fetch(baseUrl + '/api/register-superadmin', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        console.log('Registration response status:', res.status);
+        const j = await res.json();
+        console.log('Registration response:', j);
+        if (!j.ok) throw new Error(j.message || 'Failed');
+        msg.innerHTML = '<div class="success">Registration completed successfully! You can now log in via the app.</div>';
+        form.reset();
+        setEmailStatus('', false);
+        emailVerified = false;
+        verifiedUserId = null;
+        updateLocLocks();
+        updateSubmitLock();
+        // Reset avatar preview and restore camera icon
+        const prev = document.getElementById('avatarPreview'); if (prev) prev.style.display = 'none';
+        const camBack = document.querySelector('#avatarCircle .camera'); if (camBack) camBack.style.display = '';
+      } catch (err) {
+        msg.innerHTML = '<div class="error">' + (err.message || 'Registration failed') + '</div>';
+      } finally { submitBtn.disabled = false; submitBtn.textContent = original; }
+    });
+
+    // Avatar picker logic
+    const avatarCircle = document.getElementById('avatarCircle');
+    const avatarInput = document.getElementById('avatarInput');
+    const avatarPreview = document.getElementById('avatarPreview');
+    console.log('Avatar elements found:', { avatarCircle: !!avatarCircle, avatarInput: !!avatarInput, avatarPreview: !!avatarPreview });
+    if (avatarCircle && avatarInput) {
+      avatarCircle.style.cursor = 'pointer';
+      avatarCircle.addEventListener('click', (e) => {
+        console.log('Avatar circle clicked');
+        e.preventDefault();
+        e.stopPropagation();
+        avatarInput.click();
+      });
+      avatarInput.addEventListener('change', (e) => {
+        console.log('Avatar input changed');
+        const file = avatarInput.files && avatarInput.files[0];
+        if (!file) {
+          console.log('No file selected');
+          return;
+        }
+        console.log('File selected:', file.name);
+        const url = URL.createObjectURL(file);
+        avatarPreview.src = url;
+        avatarPreview.style.display = 'block';
+        // Hide camera icon when preview is visible
+        const cam = avatarCircle.querySelector('.camera');
+        if (cam) cam.style.display = 'none';
+        showToast('Photo selected: ' + (file.name || 'image'));
+      });
+    } else {
+      console.log('Avatar elements not found:', { avatarCircle, avatarInput });
+    }
+
+    //inspect hide
+    document.addEventListener('contextmenu', event => event.preventDefault());
+    document.onkeydown = function (e) {
+      if (e.keyCode == 123) {
+        return false;
+      }
+      if (e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) {
+        return false;
+      }
+      if (e.ctrlKey && e.shiftKey && e.keyCode == 'C'.charCodeAt(0)) {
+        return false;
+      }
+      if (e.ctrlKey && e.shiftKey && e.keyCode == 'J'.charCodeAt(0)) {
+        return false;
+      }
+      if (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) {
+        return false;
+      }
+    }
+
+    console.log('Registration form initialization complete');
+
+    const readPageBtn = document.getElementById('readPageBtn');
+    const fabIcon = readPageBtn.querySelector('svg');
+    let isSpeaking = false;
+
+    readPageBtn.addEventListener('click', () => {
+      if (isSpeaking) {
+        speechSynthesis.cancel();
+        isSpeaking = false;
+        fabIcon.style.animation = 'breathe 2s ease-in-out infinite';
+        return;
+      }
+
+      const summary = `This is the super admin onboarding page for Streams of Joy International. To create your administrative account, please fill in your personal details, including your first name, surname, and title. You will also need to provide your phone number and a valid email address, which you must verify by entering a code sent to your inbox. The form also requires your address information, including country, state, and city. You can select a default church from the list and upload a profile image. Finally, set a strong password and enter the provided access code to complete your registration.`;
+
+      const utterance = new SpeechSynthesisUtterance(summary);
+      utterance.onstart = () => {
+        isSpeaking = true;
+        fabIcon.style.animation = 'none'; // Pause animation while speaking
+      };
+      utterance.onend = () => {
+        isSpeaking = false;
+        fabIcon.style.animation = 'breathe 2s ease-in-out infinite';
+      };
+      utterance.onerror = () => {
+        isSpeaking = false;
+        fabIcon.style.animation = 'breathe 2s ease-in-out infinite';
+      };
+
+      speechSynthesis.speak(utterance);
+    });
+  </script>
+</body>
+
+</html>
