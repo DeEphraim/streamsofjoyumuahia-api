@@ -528,7 +528,7 @@
           console.log('Resend response status:', r.status);
           const j = await r.json();
           console.log('Resend response:', j);
-          if (!j.ok && j.status !== 'sentDev') throw new Error(j.message || 'Could not resend');
+          if (!j.ok && j.status !== 'sentDev') console.log(j.message || 'Could not resend');
           showToast('OTP resent');
           // Apply throttling countdown if provided
           let remain = j.cooldownRemaining || 45;
