@@ -15,28 +15,220 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap');
+
     :root {
       --primary: #349DC5;
-      /* app primary */
-      --ink: #0E2433;
-      --muted: #b9b9b9;
-      --bg: #eeeeee;
-      --card: #ffffff;
-      --danger: #D64541;
-      --success: #93bde0;
+      --primary-dark: #2c87a7;
+      --primary-light: #52b3d1;
+      --secondary: #1e90ff;
+      --accent: #00d4ff;
+      --danger: #ff6b6b;
+      --success: #51cf66;
+      --warning: #ffd93d;
+      --ink: #0f172a;
+      --ink-light: #475569;
+      --muted: #94a3b8;
+      --bg: linear-gradient(135deg, #0f172a 0%, #1a2847 50%, #152238 100%);
+      --bg-light: #1e293b;
+      --card: #1a2642;
+      --card-border: rgba(52, 157, 197, 0.15);
+      --glass: rgba(255, 255, 255, 0.05);
+      /* Futuristic additions */
+      --neon-blue: #00d4ff;
+      --neon-cyan: #00ffff;
+      --neon-purple: #9d4edd;
+      --glass-bg: rgba(255, 255, 255, 0.08);
+      --glass-border: rgba(255, 255, 255, 0.2);
+      --shadow-glow: 0 0 20px rgba(0, 212, 255, 0.3);
+      --dark-bg: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+      --dark-card: rgba(22, 33, 62, 0.8);
+      --dark-glass: rgba(255, 255, 255, 0.03);
+    }
+
+    /* Dark mode variables */
+    [data-theme="dark"] {
+      --bg: var(--dark-bg);
+      --card: var(--dark-card);
+      --glass: var(--dark-glass);
+      --ink: #f8fafc;
+      --ink-light: #cbd5e1;
+      --muted: #64748b;
+      --bg-light: #0f172a;
     }
 
     * {
-      box-sizing: border-box
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     body {
       margin: 0;
       padding-bottom: 12%;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
       background: var(--bg);
-      color: var(--ink);
-      overflow-x: hidden
+      color: #e2e8f0;
+      overflow-x: hidden;
+      letter-spacing: 0.3px;
+      font-weight: 400;
+      position: relative;
+    }
+
+    /* Futuristic particle background */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image:
+        radial-gradient(circle at 20% 80%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(157, 78, 221, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(0, 255, 255, 0.05) 0%, transparent 50%);
+      animation: holographic 20s ease-in-out infinite;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Floating particles */
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--neon-blue);
+      border-radius: 50%;
+      animation: particleFloat 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .particle:nth-child(2n) {
+      animation-delay: -2s;
+      background: var(--neon-purple);
+    }
+
+    .particle:nth-child(3n) {
+      animation-delay: -4s;
+      background: var(--neon-cyan);
+    }
+
+    /* Modern scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(52, 157, 197, 0.05);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #349DC5, #00d4ff);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #2CA6FF, #00e6ff);
+    }
+
+    /* Smooth animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes glow {
+      0%, 100% {
+        box-shadow: 0 0 20px rgba(52, 157, 197, 0.3);
+      }
+      50% {
+        box-shadow: 0 0 40px rgba(52, 157, 197, 0.6);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: -1000px 0;
+      }
+      100% {
+        background-position: 1000px 0;
+      }
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Futuristic animations */
+    @keyframes liquidPulse {
+      0%, 100% {
+        transform: scale(1);
+        filter: blur(0px);
+      }
+      50% {
+        transform: scale(1.02);
+        filter: blur(1px);
+      }
+    }
+
+    @keyframes neonGlow {
+      0%, 100% {
+        text-shadow: 0 0 5px var(--neon-blue), 0 0 10px var(--neon-blue), 0 0 15px var(--neon-blue);
+      }
+      50% {
+        text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan), 0 0 30px var(--neon-cyan);
+      }
+    }
+
+    @keyframes particleFloat {
+      0% { transform: translateY(0px) rotate(0deg); opacity: 0.7; }
+      50% { transform: translateY(-20px) rotate(180deg); opacity: 1; }
+      100% { transform: translateY(0px) rotate(360deg); opacity: 0.7; }
+    }
+
+    @keyframes glassMorph {
+      0%, 100% {
+        border-radius: 16px;
+        backdrop-filter: blur(10px);
+      }
+      50% {
+        border-radius: 24px;
+        backdrop-filter: blur(15px);
+      }
+    }
+
+    @keyframes holographic {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
     }
 
     header {
@@ -45,19 +237,20 @@
       left: 0;
       right: 0;
       z-index: 1000;
-      background: linear-gradient(135deg, rgba(52, 157, 197, 0.95), rgba(58, 171, 214, 0.95), rgba(52, 157, 197, 0.9));
-      border-radius: 0;
-      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(26, 38, 67, 0.92));
+      border-bottom: 1px solid rgba(52, 157, 197, 0.2);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 20px rgba(52, 157, 197, 0.1);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(52, 157, 197, 0.3);
-      border-top: none;
-      border-left: none;
-      border-right: none;
-      color: #fff;
-      transition: all 0.3s ease;
+      color: #e2e8f0;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
       height: 56px;
       overflow-x: hidden;
+      animation: fadeInUp 0.6s ease;
+    }
+
+    header:hover {
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(52, 157, 197, 0.15);
     }
 
     .top {
@@ -67,41 +260,134 @@
       padding: 0 24px;
       max-width: 1200px;
       margin: 0 auto;
-      height: 100%
+      height: 100%;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       font-weight: 800;
-      letter-spacing: .5px;
-      flex-shrink: 0
+      letter-spacing: 1px;
+      flex-shrink: 0;
+      text-transform: uppercase;
+      font-size: 15px;
+      background: linear-gradient(135deg, #00d4ff, #349DC5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: slideInRight 0.7s ease;
     }
 
     .brand img {
       height: 28px;
-      background: linear-gradient(135deg, #fff, #f8fafc);
+      background: linear-gradient(135deg, #349DC5, #00d4ff);
       border-radius: 50%;
       padding: 5px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1)
+      box-shadow: 0 4px 16px rgba(52, 157, 197, 0.4);
+      animation: float 3s ease-in-out infinite;
     }
 
     .brand span {
-      font-size: 16px;
-      background: linear-gradient(135deg, #fff, #f0f4f8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      animation: neonGlow 3s ease-in-out infinite;
     }
 
     .user {
       display: flex;
       align-items: center;
       gap: 12px;
-      flex-shrink: 0
+      flex-shrink: 0;
     }
 
+    /* Dark mode toggle */
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-right: 12px;
+      padding: 6px 12px;
+      background: var(--glass);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .theme-toggle i {
+      font-size: 14px;
+      color: #fff;
+      transition: all 0.3s ease;
+    }
+
+    [data-theme="dark"] .theme-toggle .fa-sun {
+      opacity: 1;
+    }
+
+    [data-theme="dark"] .theme-toggle .fa-moon {
+      opacity: 0.4;
+    }
+
+    .theme-toggle .fa-sun {
+      opacity: 0.4;
+    }
+
+    .theme-toggle .fa-moon {
+      opacity: 1;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #349DC5, #00d4ff);
+      border: 2px solid rgba(52, 157, 197, 0.5);
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(52, 157, 197, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .avatar:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 20px rgba(52, 157, 197, 0.5);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .logout-btn {
+      background: rgba(52, 157, 197, 0.15);
+      border: 1px solid rgba(52, 157, 197, 0.3);
+      color: #e2e8f0;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 8px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .logout-btn:hover {
+      background: rgba(255, 107, 107, 0.2);
+      border-color: rgba(255, 107, 107, 0.5);
+      transform: scale(1.1);
+      box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+    }
+    
     .avatar {
       width: 36px;
       height: 36px;
@@ -397,10 +683,22 @@
     }
 
     .panel {
-      background: #fff;
-      border-radius: 14px;
-      padding: 16px;
-      box-shadow: 0 8px 24px rgba(13, 38, 76, .08)
+      background: var(--glass-bg);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(13, 38, 76, .08);
+      backdrop-filter: blur(15px);
+      border: 1px solid var(--glass-border);
+      animation: fadeInUp 0.6s ease-out;
+      transition: all 0.3s ease;
+    }
+
+    .panel:hover {
+      box-shadow: 0 12px 32px rgba(13, 38, 76, .12);
+    }
+
+    [data-theme="dark"] .panel {
+      background: var(--dark-glass);
     }
 
     .grid {
@@ -428,10 +726,43 @@
     }
 
     .card {
-      background: #fff;
-      border: 1px solid #e6e9ef;
-      border-radius: 12px;
-      padding: 14px
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 20px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      animation: shimmer 3s infinite;
+    }
+
+    .card:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.2),
+        0 0 40px rgba(0, 212, 255, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      animation: liquidPulse 2s ease-in-out infinite;
+    }
+
+    [data-theme="dark"] .card {
+      background: var(--dark-glass);
+      border-color: rgba(255, 255, 255, 0.1);
     }
 
     .kpi {
@@ -461,25 +792,54 @@
     .btn {
       padding: 16px;
       border-radius: 12px;
-      border: 1px solid #bfe2f2;
-      background: #e8f4fb;
-      color: #0c3042;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--ink);
       cursor: pointer;
       font-size: 16px;
       font-weight: 600;
-      transition: all 0.2s ease
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: var(--shadow-glow);
     }
 
     .btn.primary {
-      background: linear-gradient(135deg, #349DC5, #2CA6FF);
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
       color: #fff;
       border-color: transparent;
-      box-shadow: 0 4px 12px rgba(52, 157, 197, 0.3)
+      box-shadow: 0 4px 12px rgba(52, 157, 197, 0.3);
+      animation: glassMorph 4s ease-in-out infinite;
     }
 
     .btn.primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(52, 157, 197, 0.4)
+      transform: translateY(-3px) scale(1.08);
+      box-shadow: 0 8px 24px rgba(52, 157, 197, 0.5);
+    }
+
+    [data-theme="dark"] .btn {
+      color: var(--ink);
+      border-color: rgba(255, 255, 255, 0.2);
     }
 
     .row {
@@ -491,16 +851,28 @@
 
     .input {
       padding: 14px 16px;
-      border: 1px solid #d4dce1;
+      border: 1px solid var(--glass-border);
       border-radius: 12px;
       font-size: 16px;
-      transition: border-color 0.2s ease
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      color: var(--ink);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
     }
 
     .input:focus {
       outline: none;
-      border-color: #349DC5;
-      box-shadow: 0 0 0 3px rgba(52, 157, 197, 0.1)
+      border-color: var(--primary);
+      box-shadow:
+        0 0 0 3px rgba(52, 157, 197, 0.1),
+        0 0 20px rgba(52, 157, 197, 0.2);
+      transform: scale(1.02);
+    }
+
+    [data-theme="dark"] .input {
+      background: var(--dark-glass);
+      color: var(--ink);
     }
 
     .login {
@@ -1469,6 +1841,10 @@
     <div class="top wrap">
       <div class="brand"><img src="/images/streamsofjoy.png" alt="logo" /> <span>SOJ Admin Console</span></div>
       <div class="user">
+        <div class="theme-toggle" onclick="toggleTheme()" title="Toggle Theme">
+          <i class="fas fa-sun"></i>
+          <i class="fas fa-moon"></i>
+        </div>
         <div class="nav-mode-switch">
           <div class="switch-icons">
             <i class="fas fa-desktop desktop-icon"></i>
@@ -1494,6 +1870,18 @@
   </header>
 
   <main id="app" style="display:none">
+    <!-- Floating particles for futuristic effect -->
+    <div class="particle" style="top: 10%; left: 10%;"></div>
+    <div class="particle" style="top: 20%; left: 80%;"></div>
+    <div class="particle" style="top: 60%; left: 20%;"></div>
+    <div class="particle" style="top: 70%; left: 70%;"></div>
+    <div class="particle" style="top: 40%; left: 50%;"></div>
+    <div class="particle" style="top: 80%; left: 30%;"></div>
+    <div class="particle" style="top: 30%; left: 90%;"></div>
+    <div class="particle" style="top: 50%; left: 5%;"></div>
+    <div class="particle" style="top: 15%; left: 60%;"></div>
+    <div class="particle" style="top: 85%; left: 85%;"></div>
+
     <div class="wrap main-content" style="padding-top:72px">
       <div class="tabs desktop-tabs">
         <div class="tab active" data-tab="overview"><i class="fas fa-chart-line"></i> Overview</div>
@@ -3627,6 +4015,21 @@
       loadNavigationMode();
     });
 
+    // Theme toggle functionality
+    function toggleTheme() {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      showToast(`Switched to ${newTheme} mode`, false);
+    }
+
+    // Initialize theme on load
+    function initTheme() {
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+
     // Add error monitoring for app failures
     window.addEventListener('error', function (e) {
       console.error('JavaScript Error:', e.error);
@@ -3637,6 +4040,9 @@
       console.error('Unhandled Promise Rejection:', e.reason);
       // Could send to error logging endpoint
     });
+
+    // Initialize theme on load
+    window.addEventListener('load', initTheme);
 //     document.onkeydown = function (e) {
 //     // Check for Ctrl+E 
 //     if (e.ctrlKey && e.keyCode === 69) {
