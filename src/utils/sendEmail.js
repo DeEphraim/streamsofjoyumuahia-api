@@ -52,5 +52,4 @@ const sendEmail = async (to, subject, html) => {
   }
 };
 
-// sendEmail("ahitubephriam5@gmail.com", "Test Email", "<h1>This is a test email</h1>");
 module.exports = sendEmail;
