@@ -15,14 +15,24 @@ const sendEmail = async (to, subject, html) => {
   const fromEmail = process.env.EMAIL_FROM || 'noreply@streamsofjoyumuahia.org';
   const fromName = process.env.EMAIL_FROM_NAME || 'Streams of Joy';
 
+  // Read SMTP config from environment variables
+  const smtpHost = process.env.SMTP_HOST || 'mail.streamsofjoyumuahia.org';
+  const smtpPort = parseInt(process.env.SMTP_PORT || '587', 10);
+  const smtpSecure = process.env.SMTP_SECURE === 'true'; // true for 465, false for 587
+  const smtpUser = process.env.SMTP_USER || 'noreply@streamsofjoyumuahia.org';
+  const smtpPass = process.env.SMTP_PASS || '';
+
   const transporter = nodemailer.createTransport({
-    host: "server319.web-hosting.com", // use mail.privateemail.com if using Namecheap Private Email
-    port: 465, // 465 for SSL, 587 for TLS
-    secure: true, // true for 465, false for 587
+    host: smtpHost,
+    port: smtpPort,
+    secure: smtpSecure,
     auth: {
-      user: "noreply@streamsofjoyumuahia.org", // your email
-      pass: "EL-ROI2025"// your email password
+      user: smtpUser,
+      pass: smtpPass
     },
+    // Increase timeout for flaky connections
+    connectionTimeout: 10 * 60 * 1000, // 10 minutes
+    socketTimeout: 10 * 60 * 1000,
   });
 
   const mailOptions = {
