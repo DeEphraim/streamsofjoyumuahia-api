@@ -46,6 +46,7 @@ const adminHtmlRoutes = require('./routes/adminHtml');
 const joinRequestsRoutes = require('./routes/joinRequests');
 const notificationsRoutes = require('./routes/notifications');
 const adminFinanceRoutes = require('./routes/adminFinance');
+const locationsRoutes = require('./routes/locations');
 // path already required above
 
 const cloudinary = require('cloudinary').v2;
@@ -228,6 +229,7 @@ app.use('/api', superAdminsRoutes);
 app.use('/api/join-requests', joinRequestsRoutes);
 app.use('/api/notifications', notificationsRoutes);
 app.use('/api/admin-finance', adminFinanceRoutes);
+app.use('/api/locations', locationsRoutes);
 // Admin HTML API (password-protected with x-admin-password)
 app.use('/admin-api', adminHtmlRoutes);
 
