@@ -135,3 +135,27 @@ module.exports.login = async (req, res) => {
     return res.status(500).json({ ok: false, message: 'Login failed', error: e.message });
   }
 };
+
+// POST /api/auth/update-password { userId, email, password }
+module.exports.updatePassword = async (req, res) => {
+  try {
+    const { userId, email, password } = req.body;
+    if (!password) return res.status(400).json({ ok: false, message: 'password required' });
+    if (password.length < 6) return res.status(400).json({ ok: false, message: 'Password must be at least 6 characters' });
+    if (!userId && !email) return res.status(400).json({ ok: false, message: 'user or email required' });
+
+    let user;
+    if (userId) {
+      user = await User.findById(userId);
+    } else if (email) {
+      user = await User.findOne({ email: email.toLowerCase() });
+    }
+    if (!user) return res.status(404).json({ ok: false, message: 'user identity is invalid or unauthorized' });
+
+    user.passwordHash = await bcrypt.hash(password, 10);
+    await user.save();
+    res.json({ ok: true, message: 'Password updated successfully' });
+  } catch (e) {
+    res.status(500).json({ ok: false, message: 'Failed to update password', error: e.message });
+  }
+};

@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const { start, completeSuperAdmin, login, signToken } = require('../controllers/authController');
+const { start, completeSuperAdmin, login, signToken, updatePassword } = require('../controllers/authController');
 const { authMiddleware } = require('../middleware/auth');
 const User = require('../models/User');
 
@@ -9,6 +9,8 @@ router.post('/start', start); // { phone } or { accessCode }
 router.post('/complete-superadmin', completeSuperAdmin);
 // Password login (token issued here)
 router.post('/login', login);
+// Update password for any user (e.g., forgot password)
+router.post('/update-password', updatePassword);
 
 // switch role
 router.post('/switch-role', authMiddleware, async (req, res) => {
