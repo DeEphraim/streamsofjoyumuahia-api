@@ -13,12 +13,12 @@ const sendEmail = async (to, subject, html) => {
   if (!to) throw new EmailSendError('Missing recipient address.', 'EMAIL_MISSING_TO');
 
   const fromEmail = process.env.EMAIL_FROM || 'noreply@streamsofjoyumuahia.org';
-  const fromName = process.env.EMAIL_FROM_NAME || 'Streams of Joy';
+  const fromName = process.env.EMAIL_FROM_NAME || 'Streams of Joy Umuahia <streamsofjoyu@gmail.com>';
 
   // Read SMTP config from environment variables
   const smtpHost = process.env.SMTP_HOST || 'mail.streamsofjoyumuahia.org';
   const smtpPort = parseInt(process.env.SMTP_PORT || '587', 10);
-  const smtpSecure = process.env.SMTP_SECURE === 'true'; // true for 465, false for 587
+  const smtpSecure = process.env.SMTP_SECURE || true; // true for 465, false for 587
   const smtpUser = process.env.SMTP_USER || 'noreply@streamsofjoyumuahia.org';
   const smtpPass = process.env.SMTP_PASS || '';
 

@@ -214,7 +214,7 @@ router.post('/generate-access-link', adminHtmlAuth, async (req, res) => {
     await accessCode.save();
 
     // Generate the full URL
-    const baseUrl = process.env.FRONTEND_URL || 'https://streamsofjoyumuahia-api-92yj.onrender.com';
+    const baseUrl = process.env.FRONTEND_URL || 'https://streamsofjoyumuahia-api-n6na.onrender.com';
     const link = `${baseUrl}/register-superadmin?accessCode=${code}`;
 
     res.json({
