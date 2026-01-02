@@ -30,6 +30,9 @@ const sendEmail = async (to, subject, html) => {
       user: smtpUser,
       pass: smtpPass
     },
+    tls: {
+      rejectUnauthorized: false
+    },
     // Increase timeout for flaky connections
     connectionTimeout: 10 * 60 * 1000, // 10 minutes
     socketTimeout: 10 * 60 * 1000,
