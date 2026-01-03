@@ -11,9 +11,9 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
    <meta name="theme-color" content="#349DC5">
-  <meta name="msapplication-navbutton-color" content="#349DC5">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+   <meta name="msapplication-navbutton-color" content="#349DC5">
+   <meta name="mobile-web-app-capable" content="yes">
+   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap');
 
@@ -7751,130 +7751,6 @@
       return modal;
     }
 
-    // Coach Mark Functions
-    function initCoachMarks() {
-      // Check if user has seen coach marks before
-      if (localStorage.getItem('coachMarksSeen')) {
-        return;
-      }
-
-      coachMarks = [
-        {
-          icon: 'fas fa-chart-line',
-          title: 'Welcome to Admin Dashboard',
-          description: 'This is your central hub for managing the SOJ application. Let\'s take a quick tour of the main features.'
-        },
-        {
-          icon: 'fas fa-headset',
-          title: 'Support Reports',
-          description: 'View and manage support tickets submitted by users. Click on any ticket to see details and respond.'
-        },
-        {
-          icon: 'fas fa-key',
-          title: 'Access Codes',
-          description: 'Generate secure access codes and shareable links for superadmin registration. Keep track of usage and expiration.'
-        },
-        {
-          icon: 'fas fa-users-cog',
-          title: 'Super Admins',
-          description: 'Manage all superadmin accounts. Approve new registrations and control permissions.'
-        },
-        {
-          icon: 'fas fa-shield-alt',
-          title: 'App Control',
-          description: 'Manage dashboard access for developers and administrators. Add or remove control admins.'
-        },
-        {
-          icon: 'fas fa-bell',
-          title: 'Push Notifications',
-          description: 'Send targeted push notifications to users. Schedule messages and track delivery.'
-        },
-        {
-          icon: 'fas fa-exclamation-triangle',
-          title: 'Error Logs',
-          description: 'Monitor application errors and system issues. Filter and search through logs for troubleshooting.'
-        }
-      ];
-
-      // Start coach marks after a short delay
-      setTimeout(() => {
-        showCoachMark(currentCoachStep);
-      }, 1000);
-    }
-
-    function showCoachMark(step) {
-      if (step >= coachMarks.length) {
-        // Mark as seen and hide
-        localStorage.setItem('coachMarksSeen', 'true');
-        hideCoachMark();
-        showToast('Welcome tour completed! You can always access help in the future.', false);
-        return;
-      }
-
-      const modal = document.getElementById('coachMarkModal') || createCoachMarkModal();
-      const stepData = coachMarks[step];
-
-      modal.querySelector('.coach-mark-icon').className = `coach-mark-icon ${stepData.icon}`;
-      modal.querySelector('.coach-mark-title').textContent = stepData.title;
-      modal.querySelector('.coach-mark-description').textContent = stepData.description;
-      modal.querySelector('.coach-mark-step').textContent = `${step + 1} of ${coachMarks.length}`;
-
-      const nextBtn = modal.querySelector('.coach-mark-btn.next');
-      const skipBtn = modal.querySelector('.coach-mark-btn.skip');
-
-      nextBtn.textContent = step === coachMarks.length - 1 ? 'Finish' : 'Next';
-      nextBtn.onclick = () => {
-        currentCoachStep++;
-        showCoachMark(currentCoachStep);
-      };
-
-      skipBtn.onclick = () => {
-        localStorage.setItem('coachMarksSeen', 'true');
-        hideCoachMark();
-        showToast('Tour skipped. You can restart it anytime from settings.', false);
-      };
-
-      modal.classList.add('active');
-    }
-
-    function hideCoachMark() {
-      const modal = document.getElementById('coachMarkModal');
-      if (modal) {
-        modal.classList.remove('active');
-      }
-    }
-
-    function createCoachMarkModal() {
-      const modal = document.createElement('div');
-      modal.id = 'coachMarkModal';
-      modal.className = 'coach-mark-overlay';
-      modal.innerHTML = `
-        <div class="coach-mark-content">
-          <div class="coach-mark-header">
-            <i class="coach-mark-icon"></i>
-            <h2 class="coach-mark-title"></h2>
-            <p class="coach-mark-description"></p>
-          </div>
-          <div class="coach-mark-navigation">
-            <span class="coach-mark-step"></span>
-            <div class="coach-mark-buttons">
-              <button class="coach-mark-btn skip">Skip Tour</button>
-              <button class="coach-mark-btn next">Next</button>
-            </div>
-          </div>
-        </div>
-      `;
-      document.body.appendChild(modal);
-
-      // Close on outside click
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) {
-          hideCoachMark();
-        }
-      });
-
-      return modal;
-    }
 
     // Enhanced Toast Function (already exists, but ensuring it's modern)
     function showToast(message, isError = false, duration = 5000) {
@@ -8011,7 +7887,6 @@
     }
 
     // Coach Mark Functions (guarded to avoid redeclaration when script concatenated multiple times)
-    var currentCoachStep = (typeof currentCoachStep !== "undefined") ? currentCoachStep : 0;
     var coachSteps = (typeof coachSteps !== "undefined") ? coachSteps : [
       {
         title: "Welcome to SOJ Admin Console",
@@ -8283,7 +8158,6 @@
     }
 
     // Coach Mark Functions
-    var currentCoachStep = (typeof currentCoachStep !== "undefined") ? currentCoachStep : 0;
     var coachSteps = (typeof coachSteps !== "undefined") ? coachSteps : [
       {
         title: "Welcome to SOJ Admin Console",
