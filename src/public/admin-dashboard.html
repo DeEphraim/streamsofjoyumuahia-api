@@ -21,7 +21,7 @@
       --primary: #349DC5;
       --primary-dark: #2c87a7;
       --primary-light: #52b3d1;
-      --secondary: #1e90ff;
+      --secondary: #1e90ff; 
       --accent: #00d4ff;
       --danger: #ff6b6b;
       --success: #51cf66;
@@ -388,40 +388,6 @@
       box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
     }
     
-    .avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #fff, #f8fafc);
-      border: 2px solid rgba(255, 255, 255, 0.3);
-      overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15)
-    }
-
-    .avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover
-    }
-
-    .logout-btn {
-      background: none;
-      border: none;
-      color: #fff;
-      cursor: pointer;
-      padding: 6px;
-      border-radius: 6px;
-      transition: all 0.2s ease;
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center
-    }
-
-    .logout-btn:hover {
-      background: rgba(255, 255, 255, 0.15);
-      transform: scale(1.05)
-    }
 
     /* Navigation Mode Switch */
     .nav-mode-switch {
@@ -859,6 +825,8 @@
       color: var(--ink);
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      box-sizing: border-box;
     }
 
     .input:focus {
@@ -870,9 +838,34 @@
       transform: scale(1.02);
     }
 
+    select.input,
+    input[type="select"] {
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23349DC5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 20px;
+      padding-right: 40px;
+      cursor: pointer;
+    }
+
     [data-theme="dark"] .input {
       background: var(--dark-glass);
       color: var(--ink);
+    }
+
+    [data-theme="dark"] select.input {
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    }
+
+    [data-theme="dark"] .login select.input option {
+      background: rgba(15, 23, 42, 0.8);
+      color: #e2e8f0;
+    }
+
+    [data-theme="dark"] .login select.input option {
+      background: rgba(15, 23, 42, 0.8);
+      color: #e2e8f0;
     }
 
     .login {
@@ -885,10 +878,11 @@
 
     .login .panel {
       width: 100%;
-      max-width: 420px;
+        max-width: 480px;
       background: #fff;
       border-radius: 20px;
-      padding: 32px;
+        padding: 56px;
+      overflow: visible;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
       border: 1px solid rgba(255, 255, 255, 0.2);
     }
@@ -906,6 +900,59 @@
       text-align: center;
       min-height: 20px;
       transition: all 0.3s ease;
+
+    /* Login form: ensure consistent field heights and dropdown behavior */
+    .login .panel .input,
+    .login .panel .btn {
+      height: 56px;
+      line-height: 1.2;
+    }
+
+    .login .panel select.input {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      position: relative;
+      z-index: 10000;
+      cursor: pointer;
+    }
+
+    .login .panel .btn {
+      display: block;
+      box-sizing: border-box;
+    }
+
+    .login .input {
+      background: #fff;
+      border: 1px solid #e1e5e9;
+      padding: 20px 24px;
+    }
+
+    .login select.input {
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23349DC5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-size: 24px;
+      background-position: right 16px center;
+      background-repeat: no-repeat;
+      padding-right: 48px;
+    }
+
+    .login select.input option {
+      background: #fff;
+      color: #344054;
+      padding: 12px 24px;
+      border: none;
+      outline: none;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .login .btn {
+      padding: 20px 24px;
+      font-size: 18px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
     }
 
     .login-msg.error {
@@ -1511,7 +1558,7 @@
 
     .tooltip .tooltip-text {
       visibility: hidden;
-      width: 280px;
+      width: 400px;
       background: linear-gradient(135deg, #2c3e50, #34495e);
       color: #fff;
       text-align: center;
@@ -1546,138 +1593,212 @@
       opacity: 1;
     }
 
-    /* Coach Mark Styles */
-    .coach-mark-overlay {
+    /* Coach Mark Styles - Modern Glassmorphism */
+    .coach-mark-spotlight {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(0, 0, 0, 0.8);
-      backdrop-filter: blur(2px);
-      -webkit-backdrop-filter: blur(2px);
       z-index: 9998;
       opacity: 0;
       visibility: hidden;
-      transition: all 0.3s ease;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: all;
     }
 
-    .coach-mark-overlay.active {
+    .coach-mark-spotlight.active {
       opacity: 1;
       visibility: visible;
     }
 
-    .coach-mark-content {
-      position: absolute;
-      background: linear-gradient(135deg, #ffffff, #f8fafc);
-      border-radius: 16px;
-      padding: 24px;
-      max-width: 320px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-      border: 1px solid rgba(52, 157, 197, 0.2);
-      transform: scale(0.9);
-      transition: all 0.3s ease;
+    .coach-mark-card {
+      position: fixed;
       z-index: 9999;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: all;
     }
 
-    .coach-mark-overlay.active .coach-mark-content {
-      transform: scale(1);
+    .coach-mark-card.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .coach-mark-card.fade-in {
+      animation: fadeInCoachCard 0.3s ease-out forwards;
+    }
+
+    .coach-mark-card.fade-out {
+      animation: fadeOutCoachCard 0.3s ease-out forwards;
+    }
+
+    @keyframes fadeInCoachCard {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeOutCoachCard {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(-10px); }
+    }
+
+    @keyframes coachCardPop {
+      0% { transform: scale(0.8) translateY(-20px); opacity: 0; }
+      60% { transform: scale(1.05); }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .coach-mark-card-inner {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.95));
+      border: 1px solid rgba(52, 157, 197, 0.2);
+      border-radius: 16px;
+      padding: 16px;
+      max-width: 330px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3),
+                  0 0 1px rgba(52, 157, 197, 0.5);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
 
     .coach-mark-header {
       display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
     }
 
     .coach-mark-icon {
-      width: 48px;
-      height: 48px;
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
       border-radius: 50%;
       background: linear-gradient(135deg, #349DC5, #2CA6FF);
       display: flex;
       align-items: center;
       justify-content: center;
       box-shadow: 0 4px 12px rgba(52, 157, 197, 0.3);
+      flex-shrink: 0;
     }
 
     .coach-mark-icon i {
-      font-size: 20px;
+      font-size: 14px;
       color: #fff;
     }
 
     .coach-mark-title {
-      font-size: 18px;
+      font-size: 12px;
       font-weight: 700;
       color: #0e2433;
       margin: 0;
+      line-height: 1.2;
+    }
+
+    .coach-mark-close {
+      background: transparent;
+      border: none;
+      color: #9ca3af;
+      cursor: pointer;
+      font-size: 12px;
+      padding: 2px;
+      margin-left: auto;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .coach-mark-close:hover {
+      color: #0e2433;
+      transform: scale(1.1);
     }
 
     .coach-mark-description {
       color: #5d7281;
-      line-height: 1.5;
-      margin-bottom: 20px;
-      font-size: 14px;
+      line-height: 1.3;
+      margin: 0 0 10px 0;
+      font-size: 11px;
     }
 
-    .coach-mark-navigation {
+    .coach-mark-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .coach-mark-step {
-      font-size: 12px;
-      color: #9aa5b1;
+    .coach-mark-progress {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .progress-dots {
+      display: flex;
+      gap: 3px;
+    }
+
+    .progress-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #d1d5db;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .progress-dot.active {
+      background: #349DC5;
+      width: 12px;
+      border-radius: 2px;
+    }
+
+    .progress-text {
+      font-size: 9px;
+      color: #9ca3af;
       font-weight: 500;
     }
 
     .coach-mark-buttons {
       display: flex;
-      gap: 8px;
+      gap: 5px;
     }
 
     .coach-mark-btn {
-      padding: 8px 16px;
-      border-radius: 8px;
+      padding: 5px 10px;
+      border-radius: 5px;
       border: none;
-      font-size: 13px;
+      font-size: 10px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: all 0.2s ease;
+      outline: none;
     }
 
-    .coach-mark-btn.skip {
-      background: #f8f9fa;
+    .coach-mark-btn.skip-btn {
+      background: #f3f4f6;
       color: #6b7280;
-      border: 1px solid #e6e9ef;
+      border: 1px solid #e5e7eb;
     }
 
-    .coach-mark-btn.skip:hover {
-      background: #e9ecef;
+    .coach-mark-btn.skip-btn:hover {
+      background: #e5e7eb;
+      color: #374151;
     }
 
-    .coach-mark-btn.next {
+    .coach-mark-btn.next-btn {
       background: linear-gradient(135deg, #349DC5, #2CA6FF);
       color: #fff;
       box-shadow: 0 4px 12px rgba(52, 157, 197, 0.3);
     }
 
-    .coach-mark-btn.next:hover {
+    .coach-mark-btn.next-btn:hover {
       transform: translateY(-1px);
       box-shadow: 0 6px 16px rgba(52, 157, 197, 0.4);
     }
 
-    .coach-mark-btn.done {
-      background: linear-gradient(135deg, #27ae60, #229954);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
-    }
-
-    .coach-mark-btn.done:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(39, 174, 96, 0.4);
+    .coach-mark-btn.next-btn:active {
+      transform: translateY(0);
     }
 
     /* Confirmation Modal Styles */
@@ -3123,7 +3244,9 @@
       border-radius: 8px;
       font-size: 12px;
       font-weight: 500;
-      white-space: nowrap;
+      white-space: normal;
+      max-width: 280px;
+      overflow-wrap: break-word;
       z-index: 1000;
       transition: all 0.3s ease;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
@@ -3184,15 +3307,13 @@
       color: #cbd5e1;
     }
 
-    [data-theme="dark"] .login input,
-    [data-theme="dark"] .login select {
+    [data-theme="dark"] .login .input {
       background: rgba(15, 23, 42, 0.8);
       border-color: rgba(52, 157, 197, 0.3);
       color: #e2e8f0;
     }
 
-    [data-theme="dark"] .login input:focus,
-    [data-theme="dark"] .login select:focus {
+    [data-theme="dark"] .login .input:focus {
       border-color: #349DC5;
       box-shadow: 0 0 0 3px rgba(52, 157, 197, 0.1);
     }
@@ -3546,7 +3667,9 @@
       padding: 8px 12px;
       border-radius: 6px;
       font-size: 12px;
-      white-space: nowrap;
+      white-space: normal;
+      max-width: 200px;
+      overflow-wrap: break-word;
       opacity: 0;
       visibility: hidden;
       transition: all 0.3s ease;
@@ -5492,24 +5615,26 @@
         </h1>
       </div>
       <div style="margin-bottom:20px">
-        <label style="display:block; font-weight:600; margin-bottom:8px; color:#344054">Username</label>
-        <input id="user" class="input" style="width:100%; padding:14px 16px; border-radius:12px; font-size:16px"
+        <label style="display:block; font-weight:600; margin-bottom:10px; color:#344054; font-size:15px">Username</label>
+          <input id="user" class="input" style="width:100%; padding:20px 24px; border-radius:12px; font-size:17px; box-sizing:border-box; display:block"
           placeholder="Enter username" />
       </div>
       <div style="margin-bottom:20px">
-        <label style="display:block; font-weight:600; margin-bottom:8px; color:#344054">Role</label>
-        <select id="role" class="input" style="width:100%; padding:14px 16px; border-radius:12px; font-size:16px; background-color: white;">
-            <option value="developer">Developer</option>
+        <label style="display:block; font-weight:600; margin-bottom:10px; color:#344054; font-size:15px">Role</label>
+          <select id="role" class="input" style="width:100%; padding:20px 48px 20px 24px; border-radius:12px; font-size:17px; box-sizing:border-box; display:block">
             <option value="admin">Administrator</option>
-        </select>
+                <option value="developer">Developer</option>
+                <option value="viewer">Viewer</option>
+          </select>
+          
       </div>
       <div style="margin-bottom:24px">
-        <label style="display:block; font-weight:600; margin-bottom:8px; color:#344054">Password</label>
-        <input id="pass" type="password" class="input"
-          style="width:100%; padding:14px 16px; border-radius:12px; font-size:16px" placeholder="Enter password" />
+        <label style="display:block; font-weight:600; margin-bottom:10px; color:#344054; font-size:15px">Password</label>
+          <input id="pass" type="password" class="input"
+            style="width:100%; padding:20px 24px; border-radius:12px; font-size:17px; box-sizing:border-box; display:block" placeholder="Enter password" />
       </div>
-      <button class="btn primary" id="loginBtn"
-        style="width:100%; padding:16px; border-radius:12px; font-size:16px; font-weight:600; position:relative">
+        <button class="btn primary" id="loginBtn"
+          style="width:100%; padding:20px 24px; border-radius:12px; font-size:18px; font-weight:700; position:relative; display:block; box-sizing:border-box">
         <span id="loginBtnText">Login</span>
         <div id="loginSpinner" style="display:none; position:absolute; right:16px; top:50%; transform:translateY(-50%); width:20px; height:20px; border:2px solid rgba(255,255,255,0.3); border-top:2px solid #fff; border-radius:50%; animation:spin 1s linear infinite"></div>
       </button>
@@ -6161,11 +6286,11 @@
       // Only trigger if admin or superadmin and hasn't seen marks before
       if (userRole && userRole.toLowerCase() !== 'viewer') {
         const hasSeenCoachMarks = localStorage.getItem('hasSeenCoachMarks');
-        if (!hasSeenCoachMarks) {
+        if (!hasSeenCoachMarks && document.getElementById('app').style.display === 'block') {
           // Wait for dashboard to fully load
           setTimeout(() => {
             initFirstTimeCoachMarks();
-          }, 2500);
+          }, 1000);
         }
       }
     }
@@ -6201,7 +6326,7 @@
             userRole = result.role || ''; // Store role
             loadDashboardData();
             disableFeaturesForViewer(); // Disable controls if viewer
-            triggerCoachMarksAfterLogin(); // Trigger coach marks after login
+            // triggerCoachMarksAfterLogin(); // Disabled: coach marks should not show on login
             return true;
           } else {
             localStorage.removeItem('adminSession');
@@ -6302,7 +6427,7 @@
 
             loadDashboardData();
             if (typeof disableFeaturesForViewer === 'function') disableFeaturesForViewer();
-            if (typeof triggerCoachMarksAfterLogin === 'function') triggerCoachMarksAfterLogin();
+            if (typeof triggerCoachMarksAfterLogin === 'function') triggerCoachMarksAfterLogin(); // Trigger coach marks after dashboard loads
           }, 500);
 
         } else {
@@ -8386,120 +8511,8 @@
     }
 
     // Coach Mark Functions (guarded to avoid redeclaration when script concatenated multiple times)
-    var coachSteps = (typeof coachSteps !== "undefined") ? coachSteps : [
-      {
-        title: "Welcome to SOJ Admin Console",
-        description: "This dashboard helps you manage your church's data efficiently. Let's take a quick tour of the main features.",
-        icon: "fas fa-rocket"
-      },
-      {
-        title: "Overview Tab",
-        description: "Monitor key metrics like total users, active users, churches, and support tickets. Get real-time insights into your church's performance.",
-        icon: "fas fa-chart-line"
-      },
-      {
-        title: "Support Tab",
-        description: "View and manage support reports submitted by app users. Help resolve issues and improve user experience.",
-        icon: "fas fa-headset"
-      },
-      {
-        title: "Access Codes Tab",
-        description: "Generate secure access codes and shareable links for superadmin registration. Control who can join your admin team.",
-        icon: "fas fa-key"
-      },
-      {
-        title: "Super Admins Tab",
-        description: "Manage superadmin accounts and permissions. Approve new admins and maintain your leadership team.",
-        icon: "fas fa-users-cog"
-      },
-      {
-        title: "App Control Tab",
-        description: "Manage dashboard access for developers and administrators. Control who can access different parts of the system.",
-        icon: "fas fa-shield-alt"
-      },
-      {
-        title: "Push Updates Tab",
-        description: "Send push notifications to all users or specific groups. Keep your community informed and engaged.",
-        icon: "fas fa-bell"
-      },
-      {
-        title: "Error Logs Tab",
-        description: "Monitor server and client errors with detailed filtering. Keep track of system health and resolve issues quickly.",
-        icon: "fas fa-exclamation-triangle"
-      },
-      {
-        title: "Navigation Modes",
-        description: "Switch between different navigation styles. Use the toggle in the header to switch between top tabs and side navigation.",
-        icon: "fas fa-th-large"
-      },
-      {
-        title: "Theme Toggle",
-        description: "Switch between light and dark themes for comfortable viewing. Your preference is automatically saved.",
-        icon: "fas fa-moon"
-      }
-    ];
-
-    function showCoachMarks() {
-      if (localStorage.getItem('coachMarksShown')) return;
-
-      currentCoachStep = 0;
-      const modal = document.getElementById('coachMarkModal') || createCoachMarkModal();
-      updateCoachMarkContent();
-      modal.classList.add('active');
-    }
-
-    function hideCoachMarks() {
-      const modal = document.getElementById('coachMarkModal');
-      if (modal) {
-        modal.classList.remove('active');
-        localStorage.setItem('coachMarksShown', 'true');
-      }
-    }
-
-    function nextCoachStep() {
-      currentCoachStep++;
-      if (currentCoachStep >= coachSteps.length) {
-        hideCoachMarks();
-        showToast('Tour completed! Welcome to SOJ Admin Console.', false);
-      } else {
-        updateCoachMarkContent();
-      }
-    }
-
-    function updateCoachMarkContent() {
-      const modal = document.getElementById('coachMarkModal');
-      const step = coachSteps[currentCoachStep];
-      const content = modal.querySelector('.coach-mark-content');
-
-      content.querySelector('.coach-mark-icon').className = `coach-mark-icon ${step.icon}`;
-      content.querySelector('.coach-mark-title').textContent = step.title;
-      content.querySelector('.coach-mark-description').textContent = step.description;
-      content.querySelector('.coach-mark-step').textContent = `${currentCoachStep + 1} of ${coachSteps.length}`;
-    }
-
-    function createCoachMarkModal() {
-      const modal = document.createElement('div');
-      modal.id = 'coachMarkModal';
-      modal.className = 'coach-mark-overlay';
-      modal.innerHTML = `
-        <div class="coach-mark-content">
-          <div class="coach-mark-header">
-            <div class="coach-mark-icon"></div>
-            <div class="coach-mark-title"></div>
-            <div class="coach-mark-description"></div>
-          </div>
-          <div class="coach-mark-navigation">
-            <div class="coach-mark-step"></div>
-            <div class="coach-mark-buttons">
-              <button class="coach-mark-btn skip" onclick="hideCoachMarks()">Skip Tour</button>
-              <button class="coach-mark-btn next" onclick="nextCoachStep()">Next</button>
-            </div>
-          </div>
-        </div>
-      `;
-      document.body.appendChild(modal);
-      return modal;
-    }
+    // OLD COACH MARK CODE - REMOVED (use initFirstTimeCoachMarks instead)
+    // All coach mark functionality has been moved to the modern implementation below
 
     // Enhanced delete functions with confirmation modal
     function deleteAccessCode(id) {
@@ -8657,119 +8670,8 @@
     }
 
     // Coach Mark Functions
-    var coachSteps = (typeof coachSteps !== "undefined") ? coachSteps : [
-      {
-        title: "Welcome to SOJ Admin Console",
-        description: "This dashboard helps you manage your church's data efficiently. Let's take a quick tour of the main features.",
-        icon: "fas fa-rocket"
-      },
-      {
-        title: "Overview Dashboard",
-        description: "Monitor key metrics like total users, active users, churches, and support tickets at a glance.",
-        icon: "fas fa-chart-line"
-      },
-      {
-        title: "Support Management",
-        description: "View and respond to support tickets submitted by app users. Click on any ticket to see details.",
-        icon: "fas fa-headset"
-      },
-      {
-        title: "Access Code Generation",
-        description: "Generate secure access codes and shareable links for new superadmin registrations.",
-        icon: "fas fa-key"
-      },
-      {
-        title: "Super Admin Management",
-        description: "Manage all superadmin accounts, approve new registrations, and control permissions.",
-        icon: "fas fa-users-cog"
-      },
-      {
-        title: "App Control",
-        description: "Grant dashboard access to developers and administrators, and manage their roles.",
-        icon: "fas fa-shield-alt"
-      },
-      {
-        title: "Push Notifications",
-        description: "Send broadcast notifications to all users or specific groups with customizable options.",
-        icon: "fas fa-bell"
-      },
-      {
-        title: "Error Logs",
-        description: "Monitor and filter server/client errors with detailed information for troubleshooting.",
-        icon: "fas fa-exclamation-triangle"
-      }
-    ];
-
-    function initCoachMarks() {
-      const hasSeenCoach = localStorage.getItem('hasSeenCoachMarks');
-      if (!hasSeenCoach) {
-        setTimeout(() => showCoachMark(0), 1000);
-      }
-    }
-
-    function showCoachMark(step) {
-      currentCoachStep = step;
-      const modal = document.getElementById('coachMarkModal') || createCoachMarkModal();
-      const stepData = coachSteps[step];
-
-      modal.querySelector('.coach-mark-title').textContent = stepData.title;
-      modal.querySelector('.coach-mark-description').textContent = stepData.description;
-      modal.querySelector('.coach-mark-icon i').className = stepData.icon;
-      modal.querySelector('.coach-mark-step').textContent = `Step ${step + 1} of ${coachSteps.length}`;
-
-      const nextBtn = modal.querySelector('.coach-mark-btn.next');
-      const skipBtn = modal.querySelector('.coach-mark-btn.skip');
-
-      nextBtn.textContent = step === coachSteps.length - 1 ? 'Get Started' : 'Next';
-      nextBtn.onclick = () => {
-        if (step === coachSteps.length - 1) {
-          hideCoachMark();
-          localStorage.setItem('hasSeenCoachMarks', 'true');
-        } else {
-          showCoachMark(step + 1);
-        }
-      };
-
-      skipBtn.onclick = () => {
-        hideCoachMark();
-        localStorage.setItem('hasSeenCoachMarks', 'true');
-      };
-
-      modal.classList.add('active');
-    }
-
-    function hideCoachMark() {
-      const modal = document.getElementById('coachMarkModal');
-      if (modal) {
-        modal.classList.remove('active');
-      }
-    }
-
-    function createCoachMarkModal() {
-      const modal = document.createElement('div');
-      modal.id = 'coachMarkModal';
-      modal.className = 'coach-mark-overlay';
-      modal.innerHTML = `
-        <div class="coach-mark-content">
-          <div class="coach-mark-header">
-            <div class="coach-mark-icon">
-              <i class="fas fa-rocket"></i>
-            </div>
-            <h2 class="coach-mark-title">Welcome to SOJ Admin Console</h2>
-          </div>
-          <p class="coach-mark-description">This dashboard helps you manage your church's data efficiently. Let's take a quick tour of the main features.</p>
-          <div class="coach-mark-navigation">
-            <span class="coach-mark-step">Step 1 of 8</span>
-            <div class="coach-mark-buttons">
-              <button class="coach-mark-btn skip">Skip Tour</button>
-              <button class="coach-mark-btn next">Next</button>
-            </div>
-          </div>
-        </div>
-      `;
-      document.body.appendChild(modal);
-      return modal;
-    }
+    // OLD COACH MARK CODE - REMOVED (use initFirstTimeCoachMarks instead)
+    // All coach mark functionality has been moved to the modern implementation below
 
     // Tooltip Functions
     function createTooltip(element, text) {
@@ -8851,7 +8753,8 @@
 
     // Initialize all enhancements
     window.addEventListener('load', () => {
-      initCoachMarks();
+      // Only initialize tooltips and other features, NOT coach marks
+      // Coach marks are triggered AFTER successful login
       initTooltips();
       replaceConfirmDialogs();
       fixTextColors();
@@ -8902,123 +8805,9 @@
       return modal;
     }
 
-    // Coach Mark Functions
-    var currentCoachStep = (typeof currentCoachStep !== "undefined") ? currentCoachStep : 0;
-    var coachMarks = (typeof coachMarks !== "undefined") ? coachMarks : [];
 
-    function initCoachMarks() {
-      coachMarks = [
-        {
-          title: 'Welcome to SOJ Admin Console',
-          description: 'This dashboard helps you manage your church administration efficiently. Let\'s take a quick tour of the main features.',
-          icon: 'fas fa-rocket'
-        },
-        {
-          title: 'Overview Dashboard',
-          description: 'Monitor key metrics like total users, active users, churches, and support tickets. Charts provide insights into app performance.',
-          icon: 'fas fa-chart-line'
-        },
-        {
-          title: 'Support Reports',
-          description: 'View and manage support tickets submitted by users. Click on any ticket to see details and respond.',
-          icon: 'fas fa-headset'
-        },
-        {
-          title: 'Access Code Generation',
-          description: 'Generate secure access codes and shareable links for superadmin registration. Control who can join your admin team.',
-          icon: 'fas fa-key'
-        },
-        {
-          title: 'Super Admin Management',
-          description: 'Manage all super administrators, approve new registrations, and control auto-approval settings.',
-          icon: 'fas fa-users-cog'
-        },
-        {
-          title: 'App Control',
-          description: 'Manage dashboard access for developers and administrators. Add new team members and control permissions.',
-          icon: 'fas fa-shield-alt'
-        },
-        {
-          title: 'Push Notifications',
-          description: 'Send broadcast notifications to all users or specific groups. Schedule messages and track delivery.',
-          icon: 'fas fa-bell'
-        },
-        {
-          title: 'Error Logs',
-          description: 'Monitor system errors and issues. Filter logs by level and search for specific problems.',
-          icon: 'fas fa-exclamation-triangle'
-        }
-      ];
-
-      // Check if user has seen coach marks before
-      if (!localStorage.getItem('coachMarksSeen')) {
-        showCoachMark(0);
-      }
-    }
-
-    function showCoachMark(step) {
-      currentCoachStep = step;
-      const mark = coachMarks[step];
-      if (!mark) return;
-
-      const modal = document.getElementById('coachMarkModal') || createCoachMarkModal();
-      const titleEl = modal.querySelector('.coach-mark-title');
-      const descEl = modal.querySelector('.coach-mark-description');
-      const iconEl = modal.querySelector('.coach-mark-icon i');
-      const stepEl = modal.querySelector('.coach-mark-step');
-      const nextBtn = modal.querySelector('.coach-mark-btn.next');
-      const skipBtn = modal.querySelector('.coach-mark-btn.skip');
-
-      titleEl.textContent = mark.title;
-      descEl.textContent = mark.description;
-      iconEl.className = mark.icon;
-      stepEl.textContent = `${step + 1} of ${coachMarks.length}`;
-
-      nextBtn.textContent = step === coachMarks.length - 1 ? 'Get Started' : 'Next';
-      nextBtn.onclick = () => {
-        if (step === coachMarks.length - 1) {
-          modal.classList.remove('active');
-          localStorage.setItem('coachMarksSeen', 'true');
-          showToast('Welcome to SOJ Admin Console!', false);
-        } else {
-          showCoachMark(step + 1);
-        }
-      };
-
-      skipBtn.onclick = () => {
-        modal.classList.remove('active');
-        localStorage.setItem('coachMarksSeen', 'true');
-        showToast('Tour skipped. You can always access help later.', false);
-      };
-
-      modal.classList.add('active');
-    }
-
-    function createCoachMarkModal() {
-      const modal = document.createElement('div');
-      modal.id = 'coachMarkModal';
-      modal.className = 'coach-mark-overlay';
-      modal.innerHTML = `
-        <div class="coach-mark-content">
-          <div class="coach-mark-header">
-            <div class="coach-mark-icon">
-              <i class="fas fa-rocket"></i>
-            </div>
-            <h3 class="coach-mark-title"></h3>
-          </div>
-          <p class="coach-mark-description"></p>
-          <div class="coach-mark-navigation">
-            <span class="coach-mark-step">1 of 8</span>
-            <div class="coach-mark-buttons">
-              <button class="coach-mark-btn skip">Skip Tour</button>
-              <button class="coach-mark-btn next">Next</button>
-            </div>
-          </div>
-        </div>
-      `;
-      document.body.appendChild(modal);
-      return modal;
-    }
+    // Coach Mark Functions - OLD IMPLEMENTATION REMOVED
+    // Use the modern initFirstTimeCoachMarks() instead - see later in the file
 
     // Tooltip Functions
     function createTooltip(element, text) {
@@ -9517,54 +9306,58 @@
 
     // Initialize coach marks for first-time users
     function initFirstTimeCoachMarks() {
+      // Only show if: 1) User is logged in, 2) Dashboard is visible, 3) User hasn't seen it before
       const hasSeenCoachMarks = localStorage.getItem('hasSeenCoachMarks');
-      if (!hasSeenCoachMarks) {
+      const dashboardVisible = document.getElementById('app').style.display === 'block';
+      const loginHidden = document.getElementById('login').style.display === 'none';
+      
+      if (!hasSeenCoachMarks && dashboardVisible && loginHidden) {
         const coachSteps = [
           {
-            title: '👋 Welcome to SOJ Admin Console',
-            description: 'This dashboard helps you manage your church administration efficiently. Let\'s explore the main features.',
+            title: 'Welcome to SOJ Admin',
+            description: 'Let\'s take a quick tour of your dashboard to get you started.',
             icon: 'fas fa-rocket',
             selector: null
           },
           {
-            title: '📊 Overview Tab',
-            description: 'View key metrics and performance indicators for your church operations, including user statistics and system health.',
+            title: 'Overview',
+            description: 'View key metrics, user statistics, and system performance at a glance.',
             icon: 'fas fa-chart-line',
             selector: '.desktop-tabs .tab[data-tab="overview"]'
           },
           {
-            title: '🎫 Support Tab',
-            description: 'Manage support tickets submitted by users. Review, respond to, and organize support requests from your community.',
+            title: 'Support',
+            description: 'Manage user support tickets and resolve issues from your community.',
             icon: 'fas fa-headset',
             selector: '.desktop-tabs .tab[data-tab="support"]'
           },
           {
-            title: '🔑 Access Codes Tab',
-            description: 'Generate secure access codes and shareable links for new superadmin registrations. Control who can join your admin team.',
+            title: 'Access Codes',
+            description: 'Generate codes and links for new superadmin registration.',
             icon: 'fas fa-key',
             selector: '.desktop-tabs .tab[data-tab="access"]'
           },
           {
-            title: '👥 Super Admins Tab',
-            description: 'Manage your superadmin accounts. Approve new registrations and maintain your administrative team.',
+            title: 'Super Admins',
+            description: 'Manage your admin team and approve new registrations.',
             icon: 'fas fa-users-cog',
             selector: '.desktop-tabs .tab[data-tab="admins"]'
           },
           {
-            title: '⚙️ Control Panel',
-            description: 'Control dashboard access for developers and administrators. Manage permissions and user roles.',
-            icon: 'fas fa-sliders-h',
+            title: 'App Control',
+            description: 'Control dashboard access and manage user permissions.',
+            icon: 'fas fa-shield-alt',
             selector: '.desktop-tabs .tab[data-tab="control"]'
           },
           {
-            title: '🔔 Push Notifications',
-            description: 'Send targeted push notifications to users. Schedule announcements, events, and important messages.',
+            title: 'Push Updates',
+            description: 'Send notifications to users. Target all users or specific groups.',
             icon: 'fas fa-bell',
             selector: '.desktop-tabs .tab[data-tab="push"]'
           },
           {
-            title: '📋 Error Logs',
-            description: 'Monitor system errors and issues. Filter and search through error logs to maintain system stability.',
+            title: 'Error Logs',
+            description: 'Monitor system errors and troubleshoot issues as they arise.',
             icon: 'fas fa-bug',
             selector: '.desktop-tabs .tab[data-tab="logs"]'
           }
@@ -9573,9 +9366,9 @@
         setTimeout(() => {
           initCoachMarks(coachSteps, () => {
             localStorage.setItem('hasSeenCoachMarks', 'true');
-            showToast('✨ You\'re all set! Explore the dashboard and happy managing!', false);
+            showToast('✨ Welcome! You\'re all set. Happy managing!', false);
           });
-        }, 1500);
+        }, 1000);
       }
     }
 
