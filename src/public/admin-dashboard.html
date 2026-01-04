@@ -5010,6 +5010,476 @@
         justify-content: space-between;
       }
     }
+
+    /* ╔════════════════════════════════════════════════════════════════╗ */
+    /* ║ MODERN COACH MARK SYSTEM v2.0 - WORLD-CLASS CSS               ║ */
+    /* ╚════════════════════════════════════════════════════════════════╝ */
+
+    /* Spotlight overlay with SVG mask */
+    #coachMarkSpotlight {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 9998;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.6s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+      pointer-events: none;
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+    }
+
+    #coachMarkSpotlight.active {
+      opacity: 1;
+      pointer-events: auto;
+      animation: spotlightFadeIn 0.8s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+
+    /* Glassmorphism card */
+    #coachMarkCard {
+      position: fixed;
+      z-index: 9999;
+      display: none;
+      opacity: 0;
+      transform: scale(0.85) rotate(-8deg);
+      transition: all 0.6s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+      pointer-events: none;
+      width: 340px;
+      max-width: 90vw;
+      will-change: transform, opacity;
+    }
+
+    #coachMarkCard.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #coachMarkCard.fade-in {
+      animation: coachCardPop 0.7s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+    }
+
+    #coachMarkCard.fade-out {
+      animation: coachCardFade 0.4s cubic-bezier(0.4, 0.0, 0.6, 1.0) forwards;
+    }
+
+    .coach-mark-card-inner {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.92) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 24px;
+      border: 1.5px solid rgba(52, 157, 197, 0.3);
+      padding: 32px;
+      box-shadow: 
+        0 20px 60px rgba(52, 157, 197, 0.15),
+        0 0 1px rgba(52, 157, 197, 0.4),
+        inset 0 1px 1px rgba(255, 255, 255, 0.8);
+      animation: coachCardFloat 3.5s cubic-bezier(0.42, 0.0, 0.58, 1.0) infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .coach-mark-card-inner::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 200%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      animation: cardShimmer 3s infinite;
+    }
+
+    .coach-mark-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .coach-mark-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #349DC5 0%, #00d4ff 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 28px;
+      color: white;
+      box-shadow: 
+        0 12px 28px rgba(52, 157, 197, 0.35),
+        0 4px 12px rgba(0, 212, 255, 0.25),
+        inset 0 1px 1px rgba(255, 255, 255, 0.3);
+      position: relative;
+      animation: coachIconGlow 2.2s cubic-bezier(0.42, 0.0, 0.58, 1.0) infinite;
+    }
+
+    .coach-mark-icon::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: linear-gradient(45deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+
+    .coach-mark-title {
+      font-size: 20px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #349DC5, #253252);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 0;
+      line-height: 1.2;
+      flex: 1;
+      letter-spacing: -0.3px;
+    }
+
+    .coach-mark-close {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(52, 157, 197, 0.08);
+      color: #349DC5;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: all 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+      flex-shrink: 0;
+      z-index: 2;
+      border: 1px solid rgba(52, 157, 197, 0.1);
+    }
+
+    .coach-mark-close:hover {
+      background: rgba(52, 157, 197, 0.15);
+      transform: scale(1.15) rotate(90deg);
+      box-shadow: 0 6px 16px rgba(52, 157, 197, 0.2);
+    }
+
+    .coach-mark-close:active {
+      transform: scale(0.95) rotate(90deg);
+    }
+
+    .coach-mark-description {
+      font-size: 15px;
+      color: #475569;
+      line-height: 1.7;
+      margin: 0 0 26px 0;
+      position: relative;
+      z-index: 1;
+      letter-spacing: 0.2px;
+    }
+
+    .coach-mark-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(52, 157, 197, 0.12);
+      position: relative;
+      z-index: 1;
+    }
+
+    .coach-mark-progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .progress-dots {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .progress-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(52, 157, 197, 0.2);
+      transition: all 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+      cursor: pointer;
+      border: 1px solid rgba(52, 157, 197, 0.1);
+    }
+
+    .progress-dot:hover {
+      background: rgba(52, 157, 197, 0.35);
+      transform: scale(1.2);
+    }
+
+    .progress-dot.active {
+      background: linear-gradient(135deg, #349DC5, #00d4ff);
+      width: 28px;
+      border-radius: 4px;
+      box-shadow: 
+        0 4px 16px rgba(52, 157, 197, 0.5),
+        0 0 12px rgba(0, 212, 255, 0.3);
+      border: none;
+      animation: dotPulse 0.6s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+
+    .progress-text {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, rgba(52, 157, 197, 0.08), rgba(0, 212, 255, 0.05));
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(52, 157, 197, 0.12);
+      white-space: nowrap;
+    }
+
+    .coach-mark-buttons {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .coach-mark-btn {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      position: relative;
+      overflow: hidden;
+      will-change: transform;
+    }
+
+    .coach-mark-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateX(-100%);
+      transition: transform 0.4s ease;
+    }
+
+    .coach-mark-btn:hover::before {
+      transform: translateX(100%);
+    }
+
+    .skip-btn {
+      background: rgba(52, 157, 197, 0.1);
+      color: #349DC5;
+      border: 1.5px solid rgba(52, 157, 197, 0.25);
+    }
+
+    .skip-btn:hover {
+      background: rgba(52, 157, 197, 0.18);
+      border-color: rgba(52, 157, 197, 0.45);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(52, 157, 197, 0.2);
+    }
+
+    .skip-btn:active {
+      transform: translateY(0);
+    }
+
+    .next-btn {
+      background: linear-gradient(135deg, #349DC5, #00d4ff);
+      color: white;
+      border: none;
+      box-shadow: 
+        0 6px 20px rgba(52, 157, 197, 0.35),
+        0 0 16px rgba(0, 212, 255, 0.2);
+    }
+
+    .next-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 
+        0 10px 32px rgba(52, 157, 197, 0.5),
+        0 0 24px rgba(0, 212, 255, 0.3);
+    }
+
+    .next-btn:active {
+      transform: translateY(-1px);
+    }
+
+    /* Modern Animations */
+    @keyframes coachCardPop {
+      0% {
+        opacity: 0;
+        transform: scale(0.75) rotate(-12deg) translateY(20px);
+        filter: blur(8px);
+      }
+      50% {
+        transform: scale(1.08) rotate(2deg);
+      }
+      70% {
+        transform: scale(1.02) rotate(0deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg) translateY(0);
+        filter: blur(0px);
+      }
+    }
+
+    @keyframes coachCardFade {
+      0% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(0.8) rotate(-8deg) translateY(-20px);
+      }
+    }
+
+    @keyframes coachCardFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    @keyframes coachIconGlow {
+      0%, 100% {
+        box-shadow: 
+          0 12px 28px rgba(52, 157, 197, 0.35),
+          0 4px 12px rgba(0, 212, 255, 0.25),
+          inset 0 1px 1px rgba(255, 255, 255, 0.3);
+      }
+      50% {
+        box-shadow: 
+          0 16px 40px rgba(52, 157, 197, 0.5),
+          0 8px 20px rgba(0, 212, 255, 0.4),
+          inset 0 1px 1px rgba(255, 255, 255, 0.3);
+      }
+    }
+
+    @keyframes spotlightFadeIn {
+      0% {
+        opacity: 0;
+        backdrop-filter: blur(0px);
+      }
+      100% {
+        opacity: 1;
+        backdrop-filter: blur(2px);
+      }
+    }
+
+    @keyframes cardShimmer {
+      0% {
+        transform: translateX(-100%);
+      }
+      100% {
+        transform: translateX(200%);
+      }
+    }
+
+    @keyframes dotPulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.2);
+      }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      #coachMarkCard {
+        width: calc(100vw - 32px);
+      }
+
+      .coach-mark-card-inner {
+        padding: 24px;
+      }
+
+      .coach-mark-title {
+        font-size: 18px;
+      }
+
+      .coach-mark-description {
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .coach-mark-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 24px;
+      }
+
+      .coach-mark-buttons {
+        flex-direction: column-reverse;
+      }
+
+      .coach-mark-btn {
+        width: 100%;
+        padding: 12px 16px;
+      }
+
+      .coach-mark-close {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #coachMarkCard {
+        width: calc(100vw - 24px);
+      }
+
+      .coach-mark-card-inner {
+        padding: 20px;
+        border-radius: 16px;
+      }
+
+      .coach-mark-header {
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .coach-mark-title {
+        font-size: 16px;
+      }
+
+      .coach-mark-description {
+        font-size: 13px;
+        margin-bottom: 16px;
+      }
+
+      .coach-mark-footer {
+        gap: 14px;
+        padding-top: 14px;
+      }
+
+      .progress-text {
+        font-size: 10px;
+        padding: 4px 8px;
+      }
+
+      .coach-mark-btn {
+        padding: 10px 14px;
+        font-size: 12px;
+      }
+    }
   </style>
 </head>
 
@@ -5686,6 +6156,20 @@
       showToast('Logged in as Viewer. Controls are disabled.', false);
     }
 
+    // Trigger coach marks after successful login
+    function triggerCoachMarksAfterLogin() {
+      // Only trigger if admin or superadmin and hasn't seen marks before
+      if (userRole && userRole.toLowerCase() !== 'viewer') {
+        const hasSeenCoachMarks = localStorage.getItem('hasSeenCoachMarks');
+        if (!hasSeenCoachMarks) {
+          // Wait for dashboard to fully load
+          setTimeout(() => {
+            initFirstTimeCoachMarks();
+          }, 2500);
+        }
+      }
+    }
+
     const loginBtn = document.getElementById('loginBtn');
     const loginMsg = document.getElementById('loginMsg');
     let sessionPass = '';
@@ -5717,6 +6201,7 @@
             userRole = result.role || ''; // Store role
             loadDashboardData();
             disableFeaturesForViewer(); // Disable controls if viewer
+            triggerCoachMarksAfterLogin(); // Trigger coach marks after login
             return true;
           } else {
             localStorage.removeItem('adminSession');
@@ -5742,87 +6227,101 @@
     }
 
     // Check session on page load
-    window.addEventListener('load', async () => {
-      const hasSession = await checkExistingSession();
-      if (!hasSession) { // Only attach listener if no session found
-        loginBtn.addEventListener('click', async () => {
-          const u = (document.getElementById('user').value || '').trim();
-          const p = (document.getElementById('pass').value || '').trim();
-          const r = (document.getElementById('role').value || '').trim();
+   window.addEventListener('load', async () => {
+  // 1. Get references to your UI elements safely
+  const loginSection = document.getElementById('login');
+  
+  // 2. Immediate Session Check
+  const hasSession = await checkExistingSession();
+  
+  if (hasSession) {
+    // If user is already logged in, hide login and show app immediately
+    if (loginSection) loginSection.style.display = 'none';
+    document.getElementById('appHeader').style.display = 'block';
+    document.getElementById('app').style.display = 'block';
+    
+    // Attempt to recover user info from storage or session
+    const storedUser = localStorage.getItem('adminUser') || 'Admin';
+    document.getElementById('profName').textContent = storedUser;
+    
+    loadDashboardData();
+    return; // Stop here, no need to attach login listener
+  }
 
-          // Clear previous messages
-          showLoginMessage('');
+  // 3. Attach Login Listener (Only if no session)
+  if (loginBtn) {
+    loginBtn.addEventListener('click', async () => {
+      const uEl = document.getElementById('user');
+      const pEl = document.getElementById('pass');
+      const rEl = document.getElementById('role');
+      const btnText = document.getElementById('loginBtnText');
+      const spinner = document.getElementById('loginSpinner');
 
-          // Validation
-          if (!u) {
-            showLoginMessage('Please enter a username.', 'error');
-            return;
-          }
-          if (!p) {
-            showLoginMessage('Please enter a password.', 'error');
-            return;
-          }
+      const u = (uEl?.value || '').trim();
+      const p = (pEl?.value || '').trim();
+      const r = (rEl?.value || '').trim();
 
-          // Show loading state
-          loginBtn.disabled = true;
-          document.getElementById('loginBtnText').innerText = 'Logging in...';
-          document.getElementById('loginSpinner').style.display = 'block';
-          showLoginMessage('Authenticating...', 'info');
+      showLoginMessage('');
 
-          try {
-            const response = await fetch('/admin-api/login', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ username: u, password: p, role: r })
-            });
+      if (!u || !p) {
+        showLoginMessage('Please enter both username and password.', 'error');
+        return;
+      }
 
-            if (!response.ok) {
-              throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-            }
+      // Update UI to Loading State
+      loginBtn.disabled = true;
+      if (btnText) btnText.innerText = 'Logging in...';
+      if (spinner) spinner.style.display = 'block';
+      showLoginMessage('Authenticating...', 'info');
 
-            const result = await response.json();
+      try {
+        const response = await fetch('/admin-api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: u, password: p, role: r })
+        });
 
-            if (result.ok && result.token) {
-              // Store session token in localStorage
-              localStorage.setItem('adminSession', result.token);
+        const result = await response.json();
 
-              // Show success message
-              showLoginMessage('Login successful! Loading dashboard...', 'success');
+        if (response.ok && result.ok && result.token) {
+          // Success Path
+          localStorage.setItem('adminSession', result.token);
+          localStorage.setItem('adminUser', u); // Store for persistence
 
-              // Small delay for UX
-              setTimeout(() => {
-                // Show dashboard
-                document.getElementById('login').style.display = 'none';
-                document.getElementById('appHeader').style.display = 'block';
-                document.getElementById('app').style.display = 'block';
-                document.getElementById('profName').textContent = u;
-                document.getElementById('profRole').textContent = result.role || 'Administrator';
-                userRole = result.role || ''; // Store role
+          showLoginMessage('Login successful! Loading...', 'success');
 
-                // Load initial data
-                loadDashboardData();
-                disableFeaturesForViewer(); // Disable controls if viewer
-              }, 500);
+          setTimeout(() => {
+            if (loginSection) loginSection.style.display = 'none';
+            document.getElementById('appHeader').style.display = 'block';
+            document.getElementById('app').style.display = 'block';
+            document.getElementById('profName').textContent = u;
+            document.getElementById('profRole').textContent = result.role || 'Administrator';
+            
+            // Global variable check (if defined elsewhere in your script)
+            if (typeof userRole !== 'undefined') userRole = result.role || '';
 
-            } else {
-              showLoginMessage(result.error || 'Invalid credentials. Please check your username and password.', 'error');
-            }
-          } catch (error) {
-            console.error('Login error:', error);
-            if (error.message.includes('fetch')) {
-              showLoginMessage('Network error. Please check your connection and try again.', 'error');
-            } else {
-              showLoginMessage('Login failed. Please try again.', 'error');
-            }
-          } finally {
-            // Reset button state
-            loginBtn.disabled = false;
-            document.getElementById('loginBtnText').textContent = 'Login';
-            document.getElementById('loginSpinner').style.display = 'none';
-          }
-        }); // End of loginBtn.addEventListener
+            loadDashboardData();
+            if (typeof disableFeaturesForViewer === 'function') disableFeaturesForViewer();
+            if (typeof triggerCoachMarksAfterLogin === 'function') triggerCoachMarksAfterLogin();
+          }, 500);
+
+        } else {
+          // Failure Path (Server responded with error)
+          showLoginMessage(result.error || 'Invalid credentials. Please try again.', 'error');
+        }
+      } catch (error) {
+        // Network/Connection Errors
+        console.error('Login error:', error);
+        showLoginMessage('Connection error. Is the server running?', 'error');
+      } finally {
+        // Always reset button state
+        loginBtn.disabled = false;
+        if (btnText) btnText.textContent = 'Login';
+        if (spinner) spinner.style.display = 'none';
       }
     });
+  }
+});
 
     // Tabs - Handle desktop, mobile, and side navigation
     const desktopTabs = Array.from(document.querySelectorAll('.desktop-tabs .tab'));
@@ -5935,7 +6434,7 @@
           }
 
           // Show loading state
-          _loginBtn.disabled = true;
+          loginBtn.disabled = true;
           document.getElementById('loginBtnText').innerText = 'Logging in...';
           document.getElementById('loginSpinner').style.display = 'block';
           showLoginMessage('Authenticating...', 'info');
@@ -5985,7 +6484,7 @@
             }
           } finally {
             // Reset button state
-            _loginBtn.disabled = false;
+            loginBtn.disabled = false;
             document.getElementById('loginBtnText').textContent = 'Login';
             document.getElementById('loginSpinner').style.display = 'none';
           }
@@ -7511,7 +8010,7 @@
 
     // Initialize responsive features
     function initResponsiveFeatures() {
-      // Show/hide navigation based on screen size
+      // Show/hide navigation based on screen size 
       const desktopTabs = document.querySelector('.desktop-tabs');
       const mobileNav = document.querySelector('.mobile-nav');
       const sideNav = document.getElementById('desktopSideNav');
@@ -8730,84 +9229,290 @@
       return modal;
     }
 
-    // Coach Mark Functions
-    let currentCoachStep = 0;
-    let coachMarks = [];
-    let coachMarkCallback = null;
+    // ╔══════════════════════════════════════════════════════════════════════════╗
+    // ║ WORLD-CLASS MODERN COACH MARK SYSTEM v2.0                              ║
+    // ║ Features: Spotlight overlay, Glassmorphism UI, Auto-positioning         ║
+    // ║ Smooth physics-based animations, Non-blocking overlay                   ║
+    // ╚══════════════════════════════════════════════════════════════════════════╝
+    
+    var coachMarkState = (typeof coachMarkState !== "undefined") ? coachMarkState : {
+      currentStep: 0,
+      steps: [],
+      onComplete: null,
+      isActive: false,
+      overlayEl: null,
+      spotlightEl: null,
+      cardEl: null,
+      svgMaskEl: null
+    };
 
-    function initCoachMarks(steps, onComplete = null) {
-      coachMarks = steps;
-      currentCoachStep = 0;
-      coachMarkCallback = onComplete;
-      showCoachMark();
-    }
-
-    function showCoachMark() {
-      if (currentCoachStep >= coachMarks.length) {
-        hideCoachMark();
-        if (coachMarkCallback) coachMarkCallback();
-        return;
-      }
-
-      const step = coachMarks[currentCoachStep];
-      const modal = document.getElementById('coachMarkModal') || createCoachMarkModal();
-      const titleEl = modal.querySelector('.coach-mark-title');
-      const descEl = modal.querySelector('.coach-mark-description');
-      const stepEl = modal.querySelector('.coach-mark-step');
-      const nextBtn = modal.querySelector('.coach-mark-btn.next');
-      const skipBtn = modal.querySelector('.coach-mark-btn.skip');
-
-      titleEl.textContent = step.title;
-      descEl.textContent = step.description;
-      stepEl.textContent = `Step ${currentCoachStep + 1} of ${coachMarks.length}`;
-
-      nextBtn.textContent = currentCoachStep === coachMarks.length - 1 ? 'Finish' : 'Next';
-      skipBtn.style.display = currentCoachStep === 0 ? 'block' : 'none';
-
-      modal.classList.add('active');
-    }
-
-    function hideCoachMark() {
-      const modal = document.getElementById('coachMarkModal');
-      if (modal) {
-        modal.classList.remove('active');
-      }
-    }
-
-    function nextCoachMark() {
-      currentCoachStep++;
-      showCoachMark();
-    }
-
-    function skipCoachMarks() {
-      hideCoachMark();
-      if (coachMarkCallback) coachMarkCallback();
-    }
-
-    function createCoachMarkModal() {
-      const modal = document.createElement('div');
-      modal.id = 'coachMarkModal';
-      modal.className = 'coach-mark-overlay';
-      modal.innerHTML = `
-        <div class="coach-mark-content">
+    function createCoachMarkDOM() {
+      // Spotlight overlay with SVG mask
+      const overlay = document.createElement('div');
+      overlay.id = 'coachMarkSpotlight';
+      overlay.className = 'coach-mark-spotlight';
+      
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('width', '100%');
+      svg.setAttribute('height', '100%');
+      svg.setAttribute('viewBox', `0 0 ${window.innerWidth} ${window.innerHeight}`);
+      svg.setAttribute('style', 'position: absolute; top: 0; left: 0;');
+      
+      const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+      const mask = document.createElementNS('http://www.w3.org/2000/svg', 'mask');
+      mask.setAttribute('id', 'spotlightMask');
+      
+      // White background (opaque)
+      const bgRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      bgRect.setAttribute('width', '100%');
+      bgRect.setAttribute('height', '100%');
+      bgRect.setAttribute('fill', 'white');
+      mask.appendChild(bgRect);
+      
+      // Black spotlight (transparent hole)
+      const spotlight = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      spotlight.setAttribute('id', 'spotlightCircle');
+      spotlight.setAttribute('r', '60');
+      spotlight.setAttribute('fill', 'black');
+      mask.appendChild(spotlight);
+      
+      defs.appendChild(mask);
+      svg.appendChild(defs);
+      
+      // Apply mask to overlay rectangle
+      const maskRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      maskRect.setAttribute('width', '100%');
+      maskRect.setAttribute('height', '100%');
+      maskRect.setAttribute('fill', 'rgba(0, 0, 0, 0.6)');
+      maskRect.setAttribute('mask', 'url(#spotlightMask)');
+      svg.appendChild(maskRect);
+      
+      overlay.appendChild(svg);
+      
+      // Glassmorphism card
+      const card = document.createElement('div');
+      card.id = 'coachMarkCard';
+      card.className = 'coach-mark-card';
+      card.innerHTML = `
+        <div class="coach-mark-card-inner">
           <div class="coach-mark-header">
             <div class="coach-mark-icon">
-              <i class="fas fa-lightbulb"></i>
+              <i class="fas fa-sparkles"></i>
             </div>
-            <h2 class="coach-mark-title"></h2>
+            <h2 class="coach-mark-title">Welcome</h2>
+            <button class="coach-mark-close" onclick="finishTour()">
+              <i class="fas fa-times"></i>
+            </button>
           </div>
-          <p class="coach-mark-description"></p>
-          <div class="coach-mark-navigation">
-            <span class="coach-mark-step"></span>
+          
+          <p class="coach-mark-description">Discover the features of your admin dashboard.</p>
+          
+          <div class="coach-mark-footer">
+            <div class="coach-mark-progress">
+              <div class="progress-dots" id="progressDots"></div>
+              <span class="progress-text"><span id="stepCounter">1</span>/<span id="totalSteps">8</span></span>
+            </div>
+            
             <div class="coach-mark-buttons">
-              <button class="coach-mark-btn skip" onclick="skipCoachMarks()">Skip Tour</button>
-              <button class="coach-mark-btn next" onclick="nextCoachMark()"></button>
+              <button class="coach-mark-btn skip-btn" onclick="finishTour()">Skip</button>
+              <button class="coach-mark-btn next-btn" onclick="nextCoachStep()">Next</button>
             </div>
           </div>
         </div>
       `;
-      document.body.appendChild(modal);
-      return modal;
+      
+      document.body.appendChild(overlay);
+      document.body.appendChild(card);
+      
+      coachMarkState.overlayEl = overlay;
+      coachMarkState.cardEl = card;
+      coachMarkState.svgMaskEl = svg;
+      
+      return { overlay, card, svg };
+    }
+
+    function calculateOptimalPosition(targetRect, cardWidth = 340, cardHeight = 300) {
+      const margin = 20;
+      const viewportWidth = window.innerWidth;
+      const viewportHeight = window.innerHeight;
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      
+      const targetCenterX = targetRect.left + targetRect.width / 2;
+      const targetCenterY = targetRect.top + targetRect.height / 2;
+      
+      let position = { x: 0, y: 0, alignment: 'bottom' };
+      
+      // Try bottom first
+      if (targetRect.bottom + margin + cardHeight <= viewportHeight) {
+        position.y = targetRect.bottom + margin;
+        position.alignment = 'bottom';
+      } 
+      // Try top
+      else if (targetRect.top - margin - cardHeight >= 0) {
+        position.y = targetRect.top - margin - cardHeight;
+        position.alignment = 'top';
+      } 
+      // Try right
+      else if (targetRect.right + margin + cardWidth <= viewportWidth) {
+        position.y = targetCenterY - cardHeight / 2;
+        position.x = targetRect.right + margin;
+        position.alignment = 'right';
+      } 
+      // Default to bottom-left
+      else {
+        position.y = targetRect.bottom + margin;
+        position.alignment = 'bottom';
+      }
+      
+      // Horizontal centering for bottom/top
+      if (position.alignment === 'bottom' || position.alignment === 'top') {
+        position.x = Math.max(margin, Math.min(targetCenterX - cardWidth / 2, viewportWidth - cardWidth - margin));
+      }
+      
+      // Add scroll offset
+      position.y += scrollTop;
+      
+      return position;
+    }
+
+    function updateSpotlight(targetElement) {
+      if (!targetElement || !coachMarkState.svgMaskEl) return;
+      
+      const rect = targetElement.getBoundingClientRect();
+      const spotlight = coachMarkState.svgMaskEl.querySelector('#spotlightCircle');
+      
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const radius = Math.max(rect.width, rect.height) / 2 + 12;
+      
+      spotlight.setAttribute('cx', centerX);
+      spotlight.setAttribute('cy', centerY);
+      spotlight.setAttribute('r', radius);
+      
+      // Smooth animation
+      spotlight.style.transition = 'all 0.6s cubic-bezier(0.18, 0.89, 0.32, 1.28)';
+    }
+
+    function positionCard(targetElement) {
+      if (!targetElement || !coachMarkState.cardEl) return;
+      
+      const rect = targetElement.getBoundingClientRect();
+      const pos = calculateOptimalPosition(rect, 340, 320);
+      
+      coachMarkState.cardEl.style.position = 'fixed';
+      coachMarkState.cardEl.style.left = pos.x + 'px';
+      coachMarkState.cardEl.style.top = pos.y + 'px';
+      coachMarkState.cardEl.style.animation = 'coachCardPop 0.6s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards';
+    }
+
+    function initCoachMarks(steps, onComplete = null) {
+      if (!steps || steps.length === 0) return;
+      
+      coachMarkState.steps = steps;
+      coachMarkState.currentStep = 0;
+      coachMarkState.onComplete = onComplete;
+      coachMarkState.isActive = true;
+      
+      // Create DOM if not exists
+      if (!coachMarkState.overlayEl) {
+        createCoachMarkDOM();
+      }
+      
+      // Show and animate in
+      coachMarkState.overlayEl.style.display = 'block';
+      coachMarkState.cardEl.style.display = 'block';
+      
+      setTimeout(() => {
+        coachMarkState.overlayEl.classList.add('active');
+        coachMarkState.cardEl.classList.add('active');
+      }, 10);
+      
+      showCoachStep(0);
+    }
+
+    function showCoachStep(stepIndex) {
+      if (stepIndex < 0 || stepIndex >= coachMarkState.steps.length) {
+        finishTour();
+        return;
+      }
+      
+      coachMarkState.currentStep = stepIndex;
+      const step = coachMarkState.steps[stepIndex];
+      
+      // Update content
+      const titleEl = coachMarkState.cardEl.querySelector('.coach-mark-title');
+      const descEl = coachMarkState.cardEl.querySelector('.coach-mark-description');
+      const stepCounterEl = document.getElementById('stepCounter');
+      const totalStepsEl = document.getElementById('totalSteps');
+      const nextBtn = coachMarkState.cardEl.querySelector('.next-btn');
+      const skipBtn = coachMarkState.cardEl.querySelector('.skip-btn');
+      const iconEl = coachMarkState.cardEl.querySelector('.coach-mark-icon i');
+      
+      titleEl.textContent = step.title;
+      descEl.textContent = step.description;
+      stepCounterEl.textContent = stepIndex + 1;
+      totalStepsEl.textContent = coachMarkState.steps.length;
+      nextBtn.textContent = stepIndex === coachMarkState.steps.length - 1 ? 'Finish' : 'Next';
+      skipBtn.style.display = stepIndex === 0 ? 'block' : 'none';
+      
+      // Update icon
+      if (step.icon) {
+        iconEl.className = step.icon;
+      }
+      
+      // Update progress dots
+      const dotsContainer = document.getElementById('progressDots');
+      dotsContainer.innerHTML = coachMarkState.steps.map((_, i) => 
+        `<span class="progress-dot ${i === stepIndex ? 'active' : ''}"></span>`
+      ).join('');
+      
+      // Position spotlight and card
+      if (step.selector) {
+        const targetEl = document.querySelector(step.selector);
+        if (targetEl) {
+          updateSpotlight(targetEl);
+          positionCard(targetEl);
+          
+          // Scroll element into view if needed
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      } else {
+        // No specific element, center the card
+        coachMarkState.cardEl.style.position = 'fixed';
+        coachMarkState.cardEl.style.left = '50%';
+        coachMarkState.cardEl.style.top = '50%';
+        coachMarkState.cardEl.style.transform = 'translate(-50%, -50%)';
+      }
+      
+      // Fade in content
+      coachMarkState.cardEl.classList.remove('fade-out');
+      coachMarkState.cardEl.classList.add('fade-in');
+    }
+
+    function nextCoachStep() {
+      coachMarkState.cardEl.classList.remove('fade-in');
+      coachMarkState.cardEl.classList.add('fade-out');
+      
+      setTimeout(() => {
+        showCoachStep(coachMarkState.currentStep + 1);
+      }, 300);
+    }
+
+    function finishTour() {
+      if (!coachMarkState.overlayEl) return;
+      
+      coachMarkState.overlayEl.classList.remove('active');
+      coachMarkState.cardEl.classList.remove('active');
+      coachMarkState.isActive = false;
+      
+      setTimeout(() => {
+        if (coachMarkState.overlayEl) coachMarkState.overlayEl.style.display = 'none';
+        if (coachMarkState.cardEl) coachMarkState.cardEl.style.display = 'none';
+        
+        if (coachMarkState.onComplete) {
+          coachMarkState.onComplete();
+        }
+      }, 500);
     }
 
     // Initialize coach marks for first-time users
@@ -8816,45 +9521,61 @@
       if (!hasSeenCoachMarks) {
         const coachSteps = [
           {
-            title: 'Welcome to SOJ Admin Console',
-            description: 'This dashboard helps you manage your church administration efficiently. Let\'s take a quick tour of the main features.'
+            title: '👋 Welcome to SOJ Admin Console',
+            description: 'This dashboard helps you manage your church administration efficiently. Let\'s explore the main features.',
+            icon: 'fas fa-rocket',
+            selector: null
           },
           {
-            title: 'Overview Tab',
-            description: 'View key metrics and performance indicators for your church operations, including user statistics and system health.'
+            title: '📊 Overview Tab',
+            description: 'View key metrics and performance indicators for your church operations, including user statistics and system health.',
+            icon: 'fas fa-chart-line',
+            selector: '.desktop-tabs .tab[data-tab="overview"]'
           },
           {
-            title: 'Support Tab',
-            description: 'Manage support tickets submitted by users. Review, respond to, and organize support requests from your community.'
+            title: '🎫 Support Tab',
+            description: 'Manage support tickets submitted by users. Review, respond to, and organize support requests from your community.',
+            icon: 'fas fa-headset',
+            selector: '.desktop-tabs .tab[data-tab="support"]'
           },
           {
-            title: 'Access Codes Tab',
-            description: 'Generate secure access codes and shareable links for new superadmin registrations. Control who can join your admin team.'
+            title: '🔑 Access Codes Tab',
+            description: 'Generate secure access codes and shareable links for new superadmin registrations. Control who can join your admin team.',
+            icon: 'fas fa-key',
+            selector: '.desktop-tabs .tab[data-tab="access"]'
           },
           {
-            title: 'Super Admins Tab',
-            description: 'Manage your superadmin accounts. Approve new registrations and maintain your administrative team.'
+            title: '👥 Super Admins Tab',
+            description: 'Manage your superadmin accounts. Approve new registrations and maintain your administrative team.',
+            icon: 'fas fa-users-cog',
+            selector: '.desktop-tabs .tab[data-tab="admins"]'
           },
           {
-            title: 'App Control Tab',
-            description: 'Control dashboard access for developers and administrators. Manage permissions and user roles.'
+            title: '⚙️ Control Panel',
+            description: 'Control dashboard access for developers and administrators. Manage permissions and user roles.',
+            icon: 'fas fa-sliders-h',
+            selector: '.desktop-tabs .tab[data-tab="control"]'
           },
           {
-            title: 'Push Updates Tab',
-            description: 'Send targeted push notifications to users. Schedule announcements, events, and important messages.'
+            title: '🔔 Push Notifications',
+            description: 'Send targeted push notifications to users. Schedule announcements, events, and important messages.',
+            icon: 'fas fa-bell',
+            selector: '.desktop-tabs .tab[data-tab="push"]'
           },
           {
-            title: 'Error Logs Tab',
-            description: 'Monitor system errors and issues. Filter and search through error logs to maintain system stability.'
+            title: '📋 Error Logs',
+            description: 'Monitor system errors and issues. Filter and search through error logs to maintain system stability.',
+            icon: 'fas fa-bug',
+            selector: '.desktop-tabs .tab[data-tab="logs"]'
           }
         ];
 
         setTimeout(() => {
           initCoachMarks(coachSteps, () => {
             localStorage.setItem('hasSeenCoachMarks', 'true');
-            showToast('Welcome! You can always access help by clicking the info icons.', false);
+            showToast('✨ You\'re all set! Explore the dashboard and happy managing!', false);
           });
-        }, 2000);
+        }, 1500);
       }
     }
 
@@ -9016,7 +9737,7 @@
     // Initialize tooltips and coach marks on load
     window.addEventListener('load', () => {
       addTooltips();
-      initFirstTimeCoachMarks();
+      // Coach marks will be triggered after user login (see disableFeaturesForViewer function)
     });
 
     // Custom Confirmation Modal Functions
@@ -9127,94 +9848,7 @@
         icon: "fas fa-exclamation-triangle"
       }
     ];
-    let coachMarkModal = null;
-
-    function initCoachMarks() {
-      // Check if user has seen coach marks before
-      const hasSeenCoachMarks = localStorage.getItem('hasSeenCoachMarks');
-      if (!hasSeenCoachMarks) {
-        // Delay showing coach marks to allow page to load
-        setTimeout(() => showCoachMark(0), 1500);
-      }
-    }
-
-    function showCoachMark(step) {
-      currentCoachStep = step;
-
-      // Remove existing modal
-      if (coachMarkModal) {
-        coachMarkModal.remove();
-      }
-
-      // Create coach mark modal
-      coachMarkModal = document.createElement('div');
-      coachMarkModal.className = 'coach-mark-overlay';
-      coachMarkModal.innerHTML = `
-        <div class="coach-mark-content">
-          <div class="coach-mark-header">
-            <div class="coach-mark-icon">
-              <i class="${coachMarkSteps[step].icon}"></i>
-            </div>
-            <h3 class="coach-mark-title">${coachMarkSteps[step].title}</h3>
-          </div>
-          <p class="coach-mark-description">${coachMarkSteps[step].description}</p>
-          <div class="coach-mark-navigation">
-            <div class="coach-mark-step">Step ${step + 1} of ${coachMarkSteps.length}</div>
-            <div class="coach-mark-buttons">
-              <button class="coach-mark-btn skip" onclick="skipCoachMarks()">Skip Tour</button>
-              <button class="coach-mark-btn next" onclick="nextCoachMark()">
-                ${step === coachMarkSteps.length - 1 ? 'Get Started' : 'Next'}
-              </button>
-            </div>
-          </div>
-        </div>
-      `;
-
-      document.body.appendChild(coachMarkModal);
-
-      // Show modal with animation
-      setTimeout(() => coachMarkModal.classList.add('active'), 10);
-
-      // Handle keyboard navigation
-      coachMarkModal.addEventListener('keydown', handleCoachMarkKeydown);
-    }
-
-    function nextCoachMark() {
-      if (currentCoachStep < coachMarkSteps.length - 1) {
-        showCoachMark(currentCoachStep + 1);
-      } else {
-        finishCoachMarks();
-      }
-    }
-
-    function skipCoachMarks() {
-      finishCoachMarks();
-    }
-
-    function finishCoachMarks() {
-      // Mark as seen
-      localStorage.setItem('hasSeenCoachMarks', 'true');
-
-      // Close modal
-      if (coachMarkModal) {
-        coachMarkModal.classList.remove('active');
-        setTimeout(() => {
-          coachMarkModal.remove();
-          coachMarkModal = null;
-        }, 400);
-      }
-
-      // Show success toast
-      showToast('Welcome to SOJ Admin Console! You can always access help in the future.', false);
-    }
-
-    function handleCoachMarkKeydown(e) {
-      if (e.key === 'Escape') {
-        skipCoachMarks();
-      } else if (e.key === 'Enter' || e.key === ' ') {
-        nextCoachMark();
-      }
-    }
+    // OLD COACH MARK SYSTEM REMOVED - Using new modern v2.0 system above
 
     // Enhanced Tooltip System
     function createTooltip(element, text) {
