@@ -1142,6 +1142,122 @@
       font-weight: 500
     }
 
+    /* Mobile Coach Mark Styles */
+    @media (max-width: 768px) {
+      .tab-switcher-content {
+        width: 95%;
+        max-width: none;
+        margin: 20px;
+        padding: 20px;
+      }
+
+      .tab-switcher-header {
+        padding: 10px 0;
+      }
+
+      .tab-switcher-header h2 {
+        font-size: 20px !important;
+      }
+
+      .tab-switcher-header p {
+        font-size: 14px !important;
+        line-height: 1.4 !important;
+      }
+
+      .tab-switcher-grid {
+        gap: 8px;
+      }
+
+      .tab-switcher-grid .btn {
+        padding: 12px 16px;
+        font-size: 14px;
+      }
+    }
+
+    /* Glow animation for highlighting tabs during mobile tour */
+    @keyframes glow {
+      0%, 100% {
+        box-shadow: 0 0 5px rgba(52, 157, 197, 0.3);
+      }
+      50% {
+        box-shadow: 0 0 20px rgba(52, 157, 197, 0.8), 0 0 30px rgba(52, 157, 197, 0.4);
+      }
+    }
+
+    /* Mobile-specific coach mark adjustments */
+    @media (max-width: 768px) {
+      .coach-mark-card-inner {
+        padding: 12px;
+        max-width: 280px;
+      }
+
+      .coach-mark-header {
+        margin-bottom: 6px;
+      }
+
+      .coach-mark-icon {
+        width: 28px;
+        height: 28px;
+        min-width: 28px;
+        font-size: 12px;
+      }
+
+      .coach-mark-title {
+        font-size: 10px;
+        font-weight: 600;
+        margin: 0;
+        line-height: 1.2;
+      }
+
+      .coach-mark-description {
+        font-size: 9px;
+        line-height: 1.2;
+        margin: 0 0 8px 0;
+      }
+
+      .coach-mark-footer {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .coach-mark-progress {
+        order: 1;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .progress-dots {
+        gap: 2px;
+      }
+
+      .progress-dot {
+        width: 4px;
+        height: 4px;
+      }
+
+      .progress-dot.active {
+        width: 10px;
+        border-radius: 1px;
+      }
+
+      .progress-text {
+        font-size: 8px;
+      }
+
+      .coach-mark-buttons {
+        order: 2;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .coach-mark-btn {
+        padding: 4px 8px;
+        font-size: 9px;
+        font-weight: 500;
+        border-radius: 4px;
+      }
+    }
+
     /* Navigation Mode Switch Responsiveness */
     @media (min-width: 769px) {
       .nav-mode-switch {
@@ -6122,7 +6238,7 @@
           </div>
           <div style="margin-bottom:14px">
             <label style="display:block; font-weight:600; margin-bottom:6px">Target Audience</label>
-            <select id="pushTarget" class="input" style="width:100%; padding:12px 14px">
+            <select id="pushTarget" class="input" style="width:100%; padding:12px 14px; color:#fff">
               <option value="all">All Users</option>
               <option value="members">Unit Members</option>
               <option value="leaders">Unit Leaders</option>
@@ -6133,7 +6249,7 @@
           </div>
           <div style="margin-bottom:14px">
             <label style="display:block; font-weight:600; margin-bottom:6px">Notification Type</label>
-            <select id="pushType" class="input" style="width:100%; padding:12px 14px">
+            <select id="pushType" class="input" style="width:100%; padding:12px 14px;color: #fff;">
               <option value="announcement">Announcement</option>
               <option value="event">Event</option>
               <option value="message">Message</option>
@@ -6144,7 +6260,7 @@
           </div>
           <div style="margin-bottom:14px">
             <label style="display:block; font-weight:600; margin-bottom:6px">Priority</label>
-            <select id="pushPriority" class="input" style="width:100%; padding:12px 14px">
+            <select id="pushPriority" class="input" style="width:100%; padding:12px 14px; color:#fff">
               <option value="high">High (Instant Delivery)</option>
               <option value="normal">Normal</option>
               <option value="low">Low</option>
@@ -9336,64 +9452,270 @@
       const loginHidden = document.getElementById('login').style.display === 'none';
       
       if (!hasSeenCoachMarks && dashboardVisible && loginHidden) {
-        const coachSteps = [
-          {
-            title: 'Welcome to SOJ Admin',
-            description: 'Let\'s take a quick tour of your dashboard to get you started.',
-            icon: 'fas fa-rocket',
-            selector: null
-          },
-          {
-            title: 'Overview',
-            description: 'View key metrics, user statistics, and system performance at a glance.',
-            icon: 'fas fa-chart-line',
-            selector: '.desktop-tabs .tab[data-tab="overview"]'
-          },
-          {
-            title: 'Support',
-            description: 'Manage user support tickets and resolve issues from your community.',
-            icon: 'fas fa-headset',
-            selector: '.desktop-tabs .tab[data-tab="support"]'
-          },
-          {
-            title: 'Access Codes',
-            description: 'Generate codes and links for new superadmin registration.',
-            icon: 'fas fa-key',
-            selector: '.desktop-tabs .tab[data-tab="access"]'
-          },
-          {
-            title: 'Super Admins',
-            description: 'Manage your admin team and approve new registrations.',
-            icon: 'fas fa-users-cog',
-            selector: '.desktop-tabs .tab[data-tab="admins"]'
-          },
-          {
-            title: 'App Control',
-            description: 'Control dashboard access and manage user permissions.',
-            icon: 'fas fa-shield-alt',
-            selector: '.desktop-tabs .tab[data-tab="control"]'
-          },
-          {
-            title: 'Push Updates',
-            description: 'Send notifications to users. Target all users or specific groups.',
-            icon: 'fas fa-bell',
-            selector: '.desktop-tabs .tab[data-tab="push"]'
-          },
-          {
-            title: 'Error Logs',
-            description: 'Monitor system errors and troubleshoot issues as they arise.',
-            icon: 'fas fa-bug',
-            selector: '.desktop-tabs .tab[data-tab="logs"]'
-          }
-        ];
+        // Enhanced mobile detection with better Android support
+        const isMobile = isAndroidDevice() || window.innerWidth <= 768;
+        
+        // Add mobile detection function
+        function isAndroidDevice() {
+          const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+          return /android/i.test(userAgent) ||
+                 /Android\s[0-9]+\.[0-9]+(\.[0-9]+)?/i.test(userAgent);
+        }
+        
+        if (isMobile) {
+          // Mobile: Use tab switcher modal for tour
+          initMobileCoachMarks();
+        } else {
+          // Desktop: Use SVG spotlight system
+          const coachSteps = [
+            {
+              title: 'Welcome to SOJ Admin',
+              description: 'Let\'s take a quick tour of your dashboard to get you started.',
+              icon: 'fas fa-rocket',
+              selector: null
+            },
+            {
+              title: 'Overview',
+              description: 'View key metrics, user statistics, and system performance at a glance.',
+              icon: 'fas fa-chart-line',
+              selector: '.desktop-tabs .tab[data-tab="overview"]'
+            },
+            {
+              title: 'Support',
+              description: 'Manage user support tickets and resolve issues from your community.',
+              icon: 'fas fa-headset',
+              selector: '.desktop-tabs .tab[data-tab="support"]'
+            },
+            {
+              title: 'Access Codes',
+              description: 'Generate codes and links for new superadmin registration.',
+              icon: 'fas fa-key',
+              selector: '.desktop-tabs .tab[data-tab="access"]'
+            },
+            {
+              title: 'Super Admins',
+              description: 'Manage your admin team and approve new registrations.',
+              icon: 'fas fa-users-cog',
+              selector: '.desktop-tabs .tab[data-tab="admins"]'
+            },
+            {
+              title: 'App Control',
+              description: 'Control dashboard access and manage user permissions.',
+              icon: 'fas fa-shield-alt',
+              selector: '.desktop-tabs .tab[data-tab="control"]'
+            },
+            {
+              title: 'Push Updates',
+              description: 'Send targeted push notifications to users.',
+              icon: 'fas fa-bell',
+              selector: '.desktop-tabs .tab[data-tab="push"]'
+            },
+            {
+              title: 'Error Logs',
+              description: 'Monitor system errors and troubleshoot issues.',
+              icon: 'fas fa-bug',
+              selector: '.desktop-tabs .tab[data-tab="logs"]'
+            }
+          ];
 
-        setTimeout(() => {
-          initCoachMarks(coachSteps, () => {
-            localStorage.setItem('hasSeenCoachMarks', 'true');
-            showToast('✨ Welcome! You\'re all set. Happy managing!', false);
-          });
-        }, 1000);
+          setTimeout(() => {
+            initCoachMarks(coachSteps, () => {
+              localStorage.setItem('hasSeenCoachMarks', 'true');
+              showToast('✨ Welcome! You\'re all set. Happy managing!', false);
+            });
+          }, 1000);
+        }
+        
+        if (isMobile) {
+          // Mobile: Use enhanced tab switcher modal for tour
+          initEnhancedMobileCoachMarks();
+        } else {
+          // Desktop: Use SVG spotlight system
+          const coachSteps = [
+            {
+              title: 'Welcome to SOJ Admin',
+              description: 'Let\'s take a quick tour of your dashboard to get you started.',
+              icon: 'fas fa-rocket',
+              selector: null
+            },
+            {
+              title: 'Overview',
+              description: 'View key metrics, user statistics, and system performance at a glance.',
+              icon: 'fas fa-chart-line',
+              selector: '.desktop-tabs .tab[data-tab="overview"]'
+            },
+            {
+              title: 'Support',
+              description: 'Manage user support tickets and resolve issues from your community.',
+              icon: 'fas fa-headset',
+              selector: '.desktop-tabs .tab[data-tab="support"]'
+            },
+            {
+              title: 'Access Codes',
+              description: 'Generate codes and links for new superadmin registration.',
+              icon: 'fas fa-key',
+              selector: '.desktop-tabs .tab[data-tab="access"]'
+            },
+            {
+              title: 'Super Admins',
+              description: 'Manage your admin team and approve new registrations.',
+              icon: 'fas fa-users-cog',
+              selector: '.desktop-tabs .tab[data-tab="admins"]'
+            },
+            {
+              title: 'App Control',
+              description: 'Control dashboard access and manage user permissions.',
+              icon: 'fas fa-shield-alt',
+              selector: '.desktop-tabs .tab[data-tab="control"]'
+            },
+            {
+              title: 'Push Updates',
+              description: 'Send notifications to users. Target all users or specific groups.',
+              icon: 'fas fa-bell',
+              selector: '.desktop-tabs .tab[data-tab="push"]'
+            },
+            {
+              title: 'Error Logs',
+              description: 'Monitor system errors and troubleshoot issues as they arise.',
+              icon: 'fas fa-bug',
+              selector: '.desktop-tabs .tab[data-tab="logs"]'
+            }
+          ];
+
+          setTimeout(() => {
+            initCoachMarks(coachSteps, () => {
+              localStorage.setItem('hasSeenCoachMarks', 'true');
+              showToast('✨ Welcome! You\'re all set. Happy managing!', false);
+            });
+          }, 1000);
+        }
       }
+    }
+
+    // Mobile coach marks using tab switcher modal
+    function initMobileCoachMarks() {
+      const tourSteps = [
+        {
+          title: 'Welcome to SOJ Admin',
+          description: 'Let\'s take a quick tour of your dashboard. We\'ll show you all the main features.',
+          icon: 'fas fa-rocket'
+        },
+        {
+          title: 'Overview Dashboard',
+          description: 'View key metrics, user statistics, and system performance at a glance.',
+          icon: 'fas fa-chart-line',
+          tab: 'overview'
+        },
+        {
+          title: 'Support Management',
+          description: 'Manage user support tickets and resolve issues from your community.',
+          icon: 'fas fa-headset',
+          tab: 'support'
+        },
+        {
+          title: 'Access Code Generation',
+          description: 'Generate secure codes and links for new superadmin registrations.',
+          icon: 'fas fa-key',
+          tab: 'access'
+        },
+        {
+          title: 'Super Admin Management',
+          description: 'Manage admin accounts, approve registrations, and control permissions.',
+          icon: 'fas fa-users-cog',
+          tab: 'admins'
+        },
+        {
+          title: 'App Control',
+          description: 'Grant dashboard access and manage user roles and permissions.',
+          icon: 'fas fa-shield-alt',
+          tab: 'control'
+        },
+        {
+          title: 'Push Notifications',
+          description: 'Send targeted notifications to users. Schedule and customize messages.',
+          icon: 'fas fa-bell',
+          tab: 'push'
+        },
+        {
+          title: 'Error Monitoring',
+          description: 'Monitor system errors, filter logs, and maintain system health.',
+          icon: 'fas fa-exclamation-triangle',
+          tab: 'logs'
+        }
+      ];
+
+      let currentTourStep = 0;
+
+      function showMobileTourStep(stepIndex) {
+        if (stepIndex >= tourSteps.length) {
+          // Tour complete
+          document.getElementById('tabSwitcherModal').classList.remove('active');
+          localStorage.setItem('hasSeenCoachMarks', 'true');
+          showToast('✨ Welcome! You\'re all set. Happy managing!', false);
+          return;
+        }
+
+        const step = tourSteps[stepIndex];
+        const modal = document.getElementById('tabSwitcherModal');
+        const header = modal.querySelector('.tab-switcher-header');
+        const grid = modal.querySelector('.tab-switcher-grid');
+
+        // Update modal header for tour
+        header.innerHTML = `
+          <div style="text-align: center; padding: 20px 0;">
+            <div style="font-size: 48px; color: #349DC5; margin-bottom: 16px;">
+              <i class="${step.icon}"></i>
+            </div>
+            <h2 style="margin: 0; color: #0e2433; font-size: 24px; font-weight: 700;">${step.title}</h2>
+            <p style="margin: 16px 0 0 0; color: #5d7281; line-height: 1.6; font-size: 16px;">${step.description}</p>
+            <div style="margin-top: 20px; font-size: 14px; color: #9aa5b1;">
+              Step ${stepIndex + 1} of ${tourSteps.length}
+            </div>
+          </div>
+        `;
+
+        // Update grid to show tour navigation
+        grid.innerHTML = `
+          <div style="grid-column: span 2; display: flex; gap: 12px; justify-content: center; margin-top: 20px;">
+            <button class="btn" onclick="closeTabSwitcherModal()" style="background: #f8f9fa; color: #6b7280; border: 1px solid #e6e9ef;">Skip Tour</button>
+            <button class="btn primary" onclick="nextMobileTourStep()" style="flex: 1; max-width: 120px;">
+              ${stepIndex === tourSteps.length - 1 ? 'Finish' : 'Next'}
+            </button>
+          </div>
+        `;
+
+        // Highlight the current tab if applicable
+        if (step.tab) {
+          setTimeout(() => {
+            const tabElement = document.querySelector(`[data-tab="${step.tab}"]`);
+            if (tabElement) {
+              tabElement.style.animation = 'glow 2s ease-in-out infinite';
+              setTimeout(() => {
+                tabElement.style.animation = '';
+              }, 2000);
+            }
+          }, 500);
+        }
+
+        // Show modal
+        modal.classList.add('active');
+      }
+
+      // Make functions global for onclick handlers
+      window.nextMobileTourStep = function() {
+        currentTourStep++;
+        showMobileTourStep(currentTourStep);
+      };
+
+      window.closeTabSwitcherModal = function() {
+        document.getElementById('tabSwitcherModal').classList.remove('active');
+        localStorage.setItem('hasSeenCoachMarks', 'true');
+      };
+
+      // Start tour
+      setTimeout(() => {
+        showMobileTourStep(0);
+      }, 1000);
     }
 
     // Enhanced delete functions with confirmation modals
