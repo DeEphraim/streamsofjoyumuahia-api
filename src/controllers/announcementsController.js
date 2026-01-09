@@ -32,6 +32,7 @@ async function createAnnouncement(req, res) {
   // Persist Notification documents for affected users so clients can fetch them
   try {
     let userQuery = { deleted: { $ne: true } };
+    console.log('[createAnnouncement] targetAudience:', targetAudience);
     if (targetAudience && targetAudience !== 'all') {
       // Reuse basic targeting logic similar to push util
       if (targetAudience === 'superadmins') {
@@ -45,8 +46,10 @@ async function createAnnouncement(req, res) {
         if (role) userQuery = { activeRole: role, deleted: { $ne: true } };
       }
     }
+    console.log('[createAnnouncement] userQuery:', userQuery);
 
     const recipients = await User.find(userQuery).select('_id').lean();
+    console.log('[createAnnouncement] recipients count:', recipients.length);
     if (recipients && recipients.length) {
       const notifications = recipients.map(u => ({
         user: u._id,
@@ -56,6 +59,9 @@ async function createAnnouncement(req, res) {
         data: { announcementId: a._id.toString() }
       }));
       await Notification.insertMany(notifications);
+      console.log('[createAnnouncement] notifications created:', notifications.length);
+    } else {
+      console.log('[createAnnouncement] no recipients found');
     }
   } catch (err) {
     console.error('[createAnnouncement] failed to persist notifications', err && err.stack ? err.stack : err);

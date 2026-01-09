@@ -7,7 +7,9 @@ async function listNotifications(req, res) {
     if (!user) return res.status(401).json({ ok: false, message: 'Unauthorized' });
     const q = { user: user._id };
     if (req.query.unread === 'true') q.read = false;
+    console.log('[listNotifications] query:', q, 'user:', user._id);
     const items = await Notification.find(q).sort({ createdAt: -1 }).limit(100);
+    console.log('[listNotifications] found items:', items.length);
     return res.json({ ok: true, notifications: items });
   } catch (e) {
     console.error('listNotifications error', e);

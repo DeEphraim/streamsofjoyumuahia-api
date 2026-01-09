@@ -126,13 +126,34 @@ async function listConversations(req, res){
     // Collate to conversations: key by userId or unitId
     const map = new Map();
     for(const m of msgs){
-      const key = m.toUnit ? `unit:${m.toUnit._id}` : `user:${m.from && String(m.from._id)!==me ? m.from._id : m.to._id}`;
+      let key;
+      if (m.toUnit) {
+        key = `unit:${m.toUnit._id}`;
+      } else {
+        // Direct message
+        const fromId = m.from ? String(m.from._id) : null;
+        const toId = m.to ? String(m.to._id) : null;
+        if (fromId === me) {
+          key = toId ? `user:${toId}` : null;
+        } else {
+          key = fromId ? `user:${fromId}` : null;
+        }
+        if (!key) continue; // skip if both from and to are null
+      }
+      if (!key) continue;
       const entry = map.get(key) || { latest: null, unread: 0, peer: null, isUnit: !!m.toUnit };
       if(!entry.latest) entry.latest = m; // first one since sorted desc
       // unread: messages not sent by me and not in readBy
-      if (String(m.from._id) !== me && !(m.readBy||[]).map(String).includes(me)) entry.unread += 1;
+      const fromId = m.from ? String(m.from._id) : null;
+      if (fromId && fromId !== me && !(m.readBy||[]).map(String).includes(me)) entry.unread += 1;
       // peer data
-      entry.peer = m.toUnit ? { _id: m.toUnit._id, name: m.toUnit.name } : (String(m.from._id)!==me ? m.from : m.to);
+      if (m.toUnit) {
+        entry.peer = { _id: m.toUnit._id, name: m.toUnit.name };
+      } else {
+        const fromId = m.from ? String(m.from._id) : null;
+        const toId = m.to ? String(m.to._id) : null;
+        entry.peer = (fromId !== me && m.from) ? m.from : m.to;
+      }
       map.set(key, entry);
     }
     const conversations = Array.from(map.entries()).map(([id, v])=> ({ id, latest: v.latest, unread: v.unread, peer: v.peer, isUnit: v.isUnit }));
