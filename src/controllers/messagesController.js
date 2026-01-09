@@ -90,13 +90,18 @@ async function sendMessage(req, res) {
 // GET /api/messages/conversations  -> list latest per conversation (user or unit), with unread counts
 async function listConversations(req, res){
   try {
+    console.log('[listConversations] start for user:', req.user._id);
     const me = String(req.user._id);
-    const churchId = req.user.church ? String(req.user.church) : null;
+    const churchId = req.user.church && mongoose.Types.ObjectId.isValid(String(req.user.church)) ? String(req.user.church) : null;
+    console.log('[listConversations] churchId:', churchId);
     // Fetch recent messages involving the user (direct) or their units (group)
     // For group visibility we include any message to a unit the user belongs to; SuperAdmin and MinistryAdmin can see within church scope
-    const myRoleUnits = (req.user.roles||[]).filter(r=>['UnitLeader','Member'].includes(r.role) && r.unit).map(r=>String(r.unit));
+    const mongoose = require('mongoose');
+    const myRoleUnits = (req.user.roles||[]).filter(r=>['UnitLeader','Member'].includes(r.role) && r.unit && mongoose.Types.ObjectId.isValid(String(r.unit))).map(r=>String(r.unit));
+    console.log('[listConversations] myRoleUnits:', myRoleUnits);
     const isSuper = (req.user.roles||[]).some(r=>r.role==='SuperAdmin') || req.user.activeRole==='SuperAdmin';
     const isMinAdmin = (req.user.roles||[]).some(r=>r.role==='MinistryAdmin') || req.user.activeRole==='MinistryAdmin';
+    console.log('[listConversations] isSuper:', isSuper, 'isMinAdmin:', isMinAdmin);
 
     let unitFilter = { _id: { $in: myRoleUnits } };
     if ((isSuper || isMinAdmin) && churchId) {
@@ -105,8 +110,11 @@ async function listConversations(req, res){
       const churchUnits = await Unit.find({ church: churchId }).select('_id');
       unitFilter = { _id: { $in: churchUnits.map(u=>String(u._id)) } };
     }
+    console.log('[listConversations] unitFilter:', unitFilter);
     const units = await Unit.find(unitFilter).select('_id name').lean();
+    console.log('[listConversations] units found:', units.length);
     const unitIds = units.map(u=>String(u._id));
+    console.log('[listConversations] unitIds:', unitIds);
 
     const msgs = await Message.find({
       $or: [
@@ -157,6 +165,7 @@ async function listConversations(req, res){
       map.set(key, entry);
     }
     const conversations = Array.from(map.entries()).map(([id, v])=> ({ id, latest: v.latest, unread: v.unread, peer: v.peer, isUnit: v.isUnit }));
+    console.log('[listConversations] conversations:', conversations.length);
     return res.json({ ok:true, conversations });
   } catch(e){
     console.error('listConversations error', e && e.stack ? e.stack : e);
