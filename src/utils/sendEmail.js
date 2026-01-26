@@ -1,4 +1,6 @@
-const nodemailer = require("nodemailer");
+const { Resend } = require('resend');
+
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 class EmailSendError extends Error {
   constructor(message, errorCode, original) {
@@ -12,46 +14,27 @@ class EmailSendError extends Error {
 const sendEmail = async (to, subject, html) => {
   if (!to) throw new EmailSendError('Missing recipient address.', 'EMAIL_MISSING_TO');
 
-  const fromEmail = process.env.EMAIL_FROM || 'noreply@streamsofjoyumuahia.org';
-  const fromName = process.env.EMAIL_FROM_NAME || 'Streams of Joy Umuahia <streamsofjoyu@gmail.com>';
-
-  // Read SMTP config from environment variables
-  const smtpHost = process.env.SMTP_HOST || 'mail.streamsofjoyumuahia.org';
-  const smtpPort = parseInt(process.env.SMTP_PORT || '587', 10);
-  const smtpSecure = process.env.SMTP_SECURE || true; // true for 465, false for 587
-  const smtpUser = process.env.SMTP_USER || 'noreply@streamsofjoyumuahia.org';
-  const smtpPass = process.env.SMTP_PASS || '';
-
-  const transporter = nodemailer.createTransport({
-    host: smtpHost,
-    port: smtpPort,
-    secure: smtpSecure,
-    auth: {
-      user: smtpUser,
-      pass: smtpPass
-    },
-    tls: {
-      rejectUnauthorized: false
-    },
-    // Increase timeout for flaky connections
-    connectionTimeout: 10 * 60 * 1000, // 10 minutes
-    socketTimeout: 10 * 60 * 1000,
-  });
-
-  const mailOptions = {
-    from: `"${fromName}" <${fromEmail}>`,
-    to: to || "ahitubephriam5@gmail.com",
-    subject: subject || 'No Subject',
-    html: html || '<p>No Content</p>',
-  };
+  const fromEmail = process.env.EMAIL_FROM || 'support@streamsofjoyumuahia.org';
+  const fromName = process.env.EMAIL_FROM_NAME || 'Streams of Joy Support';
 
   try {
-    const info = await transporter.sendMail(mailOptions);
-    console.log('[email] OTP sent via Nodemailer', { to, messageId: info.messageId });
-    return { provider: 'nodemailer', id: info.messageId, from: mailOptions.from };
+    const { data, error } = await resend.emails.send({
+      from: `"${fromName}" <${fromEmail}>`,
+      to: [to],
+      subject: subject || 'No Subject',
+      html: html || '<p>No Content</p>',
+    });
+
+    if (error) {
+      throw new EmailSendError('Email delivery failed (Resend).', 'RESEND_ERROR', error);
+    }
+
+    console.log('[email] Email sent via Resend', { to, id: data.id });
+    return { provider: 'resend', id: data.id, from: `"${fromName}" <${fromEmail}>` };
   } catch (err) {
-    console.error('[email] Nodemailer send failed:', err.message, err);
-    throw new EmailSendError('Email delivery failed (Nodemailer).', 'NODEMAILER_ERROR', err);
+    if (err instanceof EmailSendError) throw err;
+    console.error('[email] Resend send failed:', err.message, err);
+    throw new EmailSendError('Email delivery failed (Resend).', 'RESEND_ERROR', err);
   }
 };
 
