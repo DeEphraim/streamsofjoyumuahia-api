@@ -90,11 +90,12 @@ const searchLocations = async (req, res) => {
   try {
     const { type, query, country, state } = req.query;
 
-    if (!type || !query) {
-      return res.status(400).json({ ok: false, error: 'Type and query required' });
+    if (!type) {
+      return res.status(400).json({ ok: false, error: 'Type required' });
     }
 
     let results = [];
+    const searchQuery = query ? query.toLowerCase() : '';
 
     switch (type) {
       case 'state':
@@ -103,21 +104,38 @@ const searchLocations = async (req, res) => {
         }
         const states = await getStatesOfCountry(country.toUpperCase());
         results = states
-          .filter(s => s.name.toLowerCase().includes(query.toLowerCase()))
+          .filter(s => !searchQuery || s.name.toLowerCase().includes(searchQuery))
           .map(s => ({
             label: s.name,
-            value: s.iso2 || s.name,
+            // Use name as value to support NaijaStates LGA lookup which likely expects state names, 
+            // and it's generally safer for display-based dependent fields.
+            value: s.name,
             name: s.name
           }));
         break;
 
       case 'city':
+      case 'locality_postalcode':
+        // Map locality_postalcode to cities for now as we don't have a granular town API
         if (!country || !state) {
-          return res.status(400).json({ ok: false, error: 'Country and state required for city search' });
+          // If state is missing, we can't fetch cities efficiently or at all with current lib
+          return res.status(400).json({ ok: false, error: 'Country and state required for city/locality search' });
         }
-        const cities = await getCitiesOfState(country.toUpperCase(), state);
+        // State here is expected to be the ISO code for getCitiesOfState usually?
+        // Wait, getCitiesOfState expects (countryCode, stateCode). 
+        // We changed 'state' value to be 'name' above.
+        // We need to find the stateCode matching the name if strict ISO is needed.
+        // However, looking at 'getStatesOfCountry' output, it has isoCode.
+        // If the frontend sends the Name, we might need to find the code.
+
+        // Let's first fetch states to find the code if 'state' param is a name.
+        const allStates = await getStatesOfCountry(country.toUpperCase());
+        const stateObj = allStates.find(s => s.name.toLowerCase() === state.toLowerCase() || s.iso2 === state);
+        const stateCode = stateObj ? stateObj.iso2 : state;
+
+        const cities = await getCitiesOfState(country.toUpperCase(), stateCode);
         results = cities
-          .filter(c => c.name.toLowerCase().includes(query.toLowerCase()))
+          .filter(c => !searchQuery || c.name.toLowerCase().includes(searchQuery))
           .map(c => ({
             label: c.name,
             value: c.name,
@@ -129,22 +147,17 @@ const searchLocations = async (req, res) => {
         if (!state) {
           return res.status(400).json({ ok: false, error: 'State required for LGA search' });
         }
+        // NaijaStates works with State Names.
         const stateData = NaijaStates.lgas(state);
         if (stateData && stateData.lgas) {
           results = stateData.lgas
-            .filter(lga => lga.toLowerCase().includes(query.toLowerCase()))
+            .filter(lga => !searchQuery || lga.toLowerCase().includes(searchQuery))
             .map(lga => ({
               label: lga,
               value: lga,
               name: lga
             }));
         }
-        break;
-
-      case 'locality_postalcode':
-        // For now, return empty array as this would require a more complex geocoding service
-        // In a real implementation, you might use Google Places API or similar
-        results = [];
         break;
 
       default:
